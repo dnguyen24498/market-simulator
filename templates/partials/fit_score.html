@@ -1,13 +1,14 @@
+{% load i18n %}
 <div class="score-panel">
   <div class="score-value">{% if value %}{{ value|floatformat:1 }}%{% else %}—{% endif %}</div>
-  <div class="score-label">Overall fit score — preview only</div>
+  <div class="score-label">{% translate "Overall fit score — preview only" %}</div>
 
   <ul class="score-list">
     {% for score in scores %}
       <li>
         <span class="segment-name">
           {{ score.segment_name }}
-          {% if score.is_target %}<span class="segment-target">Target</span>{% endif %}
+          {% if score.is_target %}<span class="segment-target">{% translate "Target" %}</span>{% endif %}
         </span>
         <span class="segment-score">{{ score.display_score|floatformat:3 }}</span>
       </li>

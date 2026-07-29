@@ -1,0 +1,1229 @@
+# Vietnamese translations for Market Simulator
+msgid ""
+msgstr ""
+"Project-Id-Version: Market Simulator\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-29 00:00+0000\n"
+"PO-Revision-Date: 2026-07-29 00:00+0700\n"
+"Last-Translator: \n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# ============================================================
+# PUBLIC PAGES
+# ============================================================
+
+#: templates/pages/home.html
+msgid "Market Simulator — Business Simulation Platform"
+msgstr "Mô Phỏng Thị Trường — Nền Tảng Mô Phỏng Kinh Doanh"
+
+msgid "University business simulation"
+msgstr "Mô phỏng kinh doanh đại học"
+
+msgid "Experience strategic decision-making in a competitive market"
+msgstr "Trải nghiệm ra quyết định chiến lược trong thị trường cạnh tranh"
+
+msgid "Build your footwear company, design products, analyze customer segments, and compete with other teams in a realistic business simulation designed for the classroom."
+msgstr "Xây dựng công ty giày dép của bạn, thiết kế sản phẩm, phân tích phân khúc khách hàng và cạnh tranh với các đội khác trong mô phỏng kinh doanh thực tế được thiết kế cho lớp học."
+
+msgid "Player portal"
+msgstr "Cổng người chơi"
+
+msgid "Access your team dashboard, work through round decisions, design products, and review your company's performance."
+msgstr "Truy cập bảng điều khiển của đội, thực hiện các quyết định vòng thi, thiết kế sản phẩm và đánh giá hiệu suất công ty của bạn."
+
+msgid "Facilitator workspace"
+msgstr "Không gian giảng viên"
+
+msgid "Manage simulation sessions, monitor team progress, control round timing, publish results, and provide guidance to students."
+msgstr "Quản lý phiên mô phỏng, theo dõi tiến độ đội, kiểm soát thời gian vòng thi, công bố kết quả và hướng dẫn sinh viên."
+
+msgid "Administration"
+msgstr "Quản trị"
+
+msgid "Platform administration — manage users, configure simulation templates, import datasets, and review audit logs."
+msgstr "Quản trị nền tảng — quản lý người dùng, cấu hình mẫu mô phỏng, nhập dữ liệu và xem nhật ký kiểm tra."
+
+msgid "Enter simulation"
+msgstr "Vào mô phỏng"
+
+msgid "Open workspace"
+msgstr "Mở không gian làm việc"
+
+msgid "Open admin"
+msgstr "Mở quản trị"
+
+msgid "Market Simulator — A business education platform for university classrooms"
+msgstr "Mô Phỏng Thị Trường — Nền tảng giáo dục kinh doanh cho lớp học đại học"
+
+# ============================================================
+# LOGIN PAGE
+# ============================================================
+
+#: templates/pages/login.html
+msgid "Sign in — Market Simulator"
+msgstr "Đăng nhập — Mô Phỏng Thị Trường"
+
+msgid "Welcome back"
+msgstr "Chào mừng trở lại"
+
+msgid "Sign in to continue your simulation"
+msgstr "Đăng nhập để tiếp tục mô phỏng"
+
+msgid "Sign in failed"
+msgstr "Đăng nhập thất bại"
+
+msgid "The email or password you entered is incorrect. Please try again."
+msgstr "Email hoặc mật khẩu bạn nhập không chính xác. Vui lòng thử lại."
+
+msgid "Email or username"
+msgstr "Email hoặc tên đăng nhập"
+
+msgid "Enter your email or username"
+msgstr "Nhập email hoặc tên đăng nhập"
+
+msgid "Enter your password"
+msgstr "Nhập mật khẩu"
+
+msgid "Forgot your password?"
+msgstr "Quên mật khẩu?"
+
+msgid "Need access? Contact your instructor for an invitation."
+msgstr "Cần quyền truy cập? Liên hệ giảng viên để nhận lời mời."
+
+msgid "Password"
+msgstr "Mật khẩu"
+
+msgid "Username"
+msgstr "Tên đăng nhập"
+
+msgid "Sign in"
+msgstr "Đăng nhập"
+
+# ============================================================
+# 403 PAGE
+# ============================================================
+
+#: templates/pages/403.html
+msgid "Access Denied — Market Simulator"
+msgstr "Truy Cập Bị Từ Chối — Mô Phỏng Thị Trường"
+
+msgid "Access denied"
+msgstr "Truy cập bị từ chối"
+
+msgid "You do not have permission to access this area. The facilitator workspace is restricted to Manager, Facilitator, and Platform Admin roles only."
+msgstr "Bạn không có quyền truy cập khu vực này. Không gian giảng viên chỉ dành cho các vai trò Quản lý, Giảng viên và Quản trị viên nền tảng."
+
+msgid "If you believe this is a mistake, please contact your simulation administrator or facilitator for access."
+msgstr "Nếu bạn cho rằng đây là nhầm lẫn, vui lòng liên hệ quản trị viên hoặc giảng viên để được cấp quyền."
+
+msgid "Go to Player Dashboard"
+msgstr "Đến Bảng Điều Khiển Người Chơi"
+
+msgid "Back to Home"
+msgstr "Về Trang Chủ"
+
+msgid "Error 403"
+msgstr "Lỗi 403"
+
+# ============================================================
+# LAYOUTS
+# ============================================================
+
+#: templates/layouts/base.html
+msgid "Market Simulator"
+msgstr "Mô Phỏng Thị Trường"
+
+msgid "Toggle navigation"
+msgstr "Chuyển đổi điều hướng"
+
+msgid "Sign out"
+msgstr "Đăng xuất"
+
+# ============================================================
+# SIDEBARS
+# ============================================================
+
+#: Player sidebar
+msgid "Simulation"
+msgstr "Mô phỏng"
+
+msgid "Decisions"
+msgstr "Quyết định"
+
+msgid "Review & submit"
+msgstr "Xem lại & nộp"
+
+msgid "Player"
+msgstr "Người chơi"
+
+msgid "Dashboard"
+msgstr "Bảng điều khiển"
+
+msgid "Team"
+msgstr "Đội"
+
+msgid "Help"
+msgstr "Trợ giúp"
+
+#: Facilitator sidebar
+msgid "Facilitation"
+msgstr "Điều hành"
+
+msgid "Simulations"
+msgstr "Mô phỏng"
+
+msgid "Teams"
+msgstr "Các đội"
+
+msgid "Round control"
+msgstr "Điều khiển vòng"
+
+msgid "Configuration"
+msgstr "Cấu hình"
+
+msgid "Results"
+msgstr "Kết quả"
+
+msgid "Audit log"
+msgstr "Nhật ký kiểm tra"
+
+# ============================================================
+# TOPBAR
+# ============================================================
+
+#: templates/components/navigation/topbar.html
+msgid "English"
+msgstr "Tiếng Anh"
+
+msgid "Tiếng Việt"
+msgstr "Tiếng Việt"
+
+# ============================================================
+# PARTIALS: autosave_status
+# ============================================================
+
+#: templates/partials/autosave_status.html
+msgid "Saved"
+msgstr "Đã lưu"
+
+msgid "Unsaved changes"
+msgstr "Thay đổi chưa lưu"
+
+# ============================================================
+# PARTIALS: fit_score
+# ============================================================
+
+#: templates/partials/fit_score.html
+msgid "Overall fit score — preview only"
+msgstr "Điểm phù hợp tổng thể — chỉ xem trước"
+
+msgid "Target"
+msgstr "Mục tiêu"
+
+# ============================================================
+# STEPPER
+# ============================================================
+
+#: templates/components/stepper.html
+msgid "Round 1 steps"
+msgstr "Các bước vòng 1"
+
+msgid "Completed"
+msgstr "Hoàn thành"
+
+msgid "In progress"
+msgstr "Đang thực hiện"
+
+msgid "Active"
+msgstr "Đang chạy"
+
+# ============================================================
+# PLAYER: dashboard
+# ============================================================
+
+#: templates/player/dashboard.html
+msgid "Round submitted"
+msgstr "Vòng đã nộp"
+
+msgid "Your decisions have been submitted and are being reviewed."
+msgstr "Quyết định của bạn đã được nộp và đang được xem xét."
+
+msgid "Make strategic decisions for your footwear company — from product design to store selection."
+msgstr "Đưa ra quyết định chiến lược cho công ty giày dép của bạn — từ thiết kế sản phẩm đến chọn địa điểm."
+
+msgid "steps"
+msgstr "bước"
+
+msgid "Continue round"
+msgstr "Tiếp tục vòng"
+
+msgid "Start round"
+msgstr "Bắt đầu vòng"
+
+msgid "View results"
+msgstr "Xem kết quả"
+
+msgid "Round progress"
+msgstr "Tiến độ vòng"
+
+msgid "Round tasks"
+msgstr "Nhiệm vụ vòng"
+
+msgid "Company overview"
+msgstr "Tổng quan công ty"
+
+msgid "of"
+msgstr "trên"
+
+msgid "steps completed"
+msgstr "bước hoàn thành"
+
+msgid "Committed costs"
+msgstr "Chi phí đã cam kết"
+
+msgid "Best fit score"
+msgstr "Điểm phù hợp tốt nhất"
+
+msgid "Company status"
+msgstr "Trạng thái công ty"
+
+msgid "Review market segments and customer needs"
+msgstr "Xem xét phân khúc thị trường và nhu cầu khách hàng"
+
+msgid "Set your company name and target segment"
+msgstr "Đặt tên công ty và phân khúc mục tiêu"
+
+msgid "Configure your footwear product"
+msgstr "Cấu hình sản phẩm giày dép"
+
+msgid "Choose your sales location"
+msgstr "Chọn địa điểm bán hàng"
+
+msgid "Final review and submission"
+msgstr "Xem xét cuối cùng và nộp"
+
+msgid "Company name"
+msgstr "Tên công ty"
+
+msgid "Unit cost"
+msgstr "Đơn giá"
+
+msgid "Getting started"
+msgstr "Bắt đầu"
+
+msgid "Review the market overview first, then set your company identity and target segment before designing your product. Each choice affects your fit score."
+msgstr "Xem tổng quan thị trường trước, sau đó đặt định danh công ty và phân khúc mục tiêu trước khi thiết kế sản phẩm. Mỗi lựa chọn ảnh hưởng đến điểm phù hợp của bạn."
+
+msgid "Good morning"
+msgstr "Chào buổi sáng"
+
+msgid "Good afternoon"
+msgstr "Chào buổi chiều"
+
+msgid "Good evening"
+msgstr "Chào buổi tối"
+
+msgid "Continue Round"
+msgstr "Tiếp tục vòng"
+
+msgid "Round workspace"
+msgstr "Không gian vòng"
+
+# ============================================================
+# PLAYER: market overview
+# ============================================================
+
+#: templates/player/market_overview.html
+msgid "Understand the footwear market landscape before making strategic decisions"
+msgstr "Hiểu bối cảnh thị trường giày dép trước khi đưa ra quyết định chiến lược"
+
+msgid "Learning objective"
+msgstr "Mục tiêu học tập"
+
+msgid "Analyze the market composition, understand customer segments, and identify key preferences that will guide your product and strategy decisions."
+msgstr "Phân tích thành phần thị trường, hiểu phân khúc khách hàng và xác định sở thích chính sẽ hướng dẫn quyết định sản phẩm và chiến lược của bạn."
+
+msgid "Customer segments"
+msgstr "Phân khúc khách hàng"
+
+msgid "Style-conscious consumers who value design, premium materials, and brand appeal. They prefer fashionable colors and modern aesthetics."
+msgstr "Người tiêu dùng quan tâm đến phong cách, coi trọng thiết kế, vật liệu cao cấp và sức hấp dẫn thương hiệu. Họ thích màu sắc thời trang và thẩm mỹ hiện đại."
+
+msgid "Performance-oriented athletes who prioritize cushioning, durability, and technical features. They need reliable footwear for active lifestyles."
+msgstr "Vận động viên hướng đến hiệu suất, ưu tiên đệm, độ bền và tính năng kỹ thuật. Họ cần giày dép đáng tin cậy cho lối sống năng động."
+
+msgid "Price-sensitive shoppers looking for affordable, practical footwear. They value durability and basic comfort without premium pricing."
+msgstr "Người mua nhạy cảm với giá, tìm kiếm giày dép giá rẻ, thiết thực. Họ coi trọng độ bền và thoải mái cơ bản không cần giá cao."
+
+msgid "segment"
+msgstr "phân khúc"
+
+msgid "Distinct preferences"
+msgstr "Sở thích riêng biệt"
+
+msgid "No segment data available."
+msgstr "Không có dữ liệu phân khúc."
+
+msgid "Regional market potential"
+msgstr "Tiềm năng thị trường khu vực"
+
+msgid "Market share"
+msgstr "Thị phần"
+
+msgid "Region"
+msgstr "Khu vực"
+
+msgid "Segment"
+msgstr "Phân khúc"
+
+msgid "Customers"
+msgstr "Khách hàng"
+
+msgid "Market composition chart"
+msgstr "Biểu đồ thành phần thị trường"
+
+msgid "What to notice"
+msgstr "Điều cần lưu ý"
+
+msgid "The Fashion segment values style and premium materials, Sport prioritizes performance and cushioning, while Budget seeks affordability and durability. Your product design choices should align with your chosen target segment."
+msgstr "Phân khúc Thời trang coi trọng phong cách và vật liệu cao cấp, Thể thao ưu tiên hiệu suất và đệm, trong khi Ngân sách tìm kiếm giá rẻ và độ bền. Lựa chọn thiết kế sản phẩm của bạn nên phù hợp với phân khúc mục tiêu đã chọn."
+
+msgid "Continue to product design"
+msgstr "Tiếp tục đến thiết kế sản phẩm"
+
+msgid "Market overview"
+msgstr "Tổng quan thị trường"
+
+# ============================================================
+# PLAYER: company identity
+# ============================================================
+
+#: templates/player/company_identity.html
+msgid "Choose a unique company name"
+msgstr "Chọn tên công ty duy nhất"
+
+msgid "Current company name"
+msgstr "Tên công ty hiện tại"
+
+msgid "Your company is currently registered as"
+msgstr "Công ty của bạn hiện được đăng ký là"
+
+msgid "You can change it below."
+msgstr "Bạn có thể thay đổi bên dưới."
+
+msgid "e.g. Urban Stride Footwear"
+msgstr "vd: Giày Dép Bước Đi Đô Thị"
+
+msgid "Pick a name that reflects your brand mission and target audience."
+msgstr "Chọn tên phản ánh sứ mệnh thương hiệu và đối tượng mục tiêu của bạn."
+
+msgid "Save company name"
+msgstr "Lưu tên công ty"
+
+msgid "Naming strategy"
+msgstr "Chiến lược đặt tên"
+
+msgid "Your company name represents your brand identity in the simulation. Choose a name that reflects your target market strategy."
+msgstr "Tên công ty đại diện cho bản sắc thương hiệu của bạn trong mô phỏng. Chọn tên phản ánh chiến lược thị trường mục tiêu."
+
+msgid "Company identity"
+msgstr "Định danh công ty"
+
+# ============================================================
+# PLAYER: target segment
+# ============================================================
+
+#: templates/player/target_segment.html
+msgid "Select the customer segment your company will target"
+msgstr "Chọn phân khúc khách hàng mà công ty bạn sẽ nhắm đến"
+
+msgid "Current selection"
+msgstr "Lựa chọn hiện tại"
+
+msgid "Your target segment is set to"
+msgstr "Phân khúc mục tiêu của bạn được đặt là"
+
+msgid "Fashion"
+msgstr "Thời trang"
+
+msgid "Style-conscious consumers who value design, premium materials, and brand appeal."
+msgstr "Người tiêu dùng quan tâm phong cách, coi trọng thiết kế, vật liệu cao cấp và sức hấp dẫn thương hiệu."
+
+msgid "Sport"
+msgstr "Thể thao"
+
+msgid "Performance-oriented athletes who prioritize cushioning, durability, and technical features."
+msgstr "Vận động viên hướng hiệu suất, ưu tiên đệm, độ bền và tính năng kỹ thuật."
+
+msgid "Budget"
+msgstr "Ngân sách"
+
+msgid "Price-sensitive shoppers looking for affordable, practical footwear with good value."
+msgstr "Người mua nhạy cảm giá, tìm giày dép giá rẻ, thiết thực với giá trị tốt."
+
+msgid "Choosing your segment"
+msgstr "Chọn phân khúc của bạn"
+
+msgid "Your target segment determines which customer preferences matter most to your product fit score. Each segment has distinct needs — Fashion customers value aesthetics and premium materials, Sport customers demand performance and durability, and Budget customers seek affordability and value. Align your product design with your chosen segment to maximize your fit score."
+msgstr "Phân khúc mục tiêu quyết định sở thích khách hàng nào quan trọng nhất với điểm phù hợp sản phẩm. Mỗi phân khúc có nhu cầu riêng — Thời trang coi trọng thẩm mỹ và vật liệu cao cấp, Thể thao yêu cầu hiệu suất và độ bền, Ngân sách tìm giá rẻ và giá trị. Căn chỉnh thiết kế sản phẩm với phân khúc đã chọn để tối đa hóa điểm phù hợp."
+
+msgid "Target segment"
+msgstr "Phân khúc mục tiêu"
+
+# ============================================================
+# PLAYER: customer needs
+# ============================================================
+
+#: templates/player/customer_needs.html
+msgid "Review customer needs and preferences by segment"
+msgstr "Xem nhu cầu và sở thích khách hàng theo phân khúc"
+
+msgid "How to read this table"
+msgstr "Cách đọc bảng này"
+
+msgid "Higher scores indicate stronger preference for a given attribute. A need marked as primary is most important for that customer type and has the greatest impact on your fit score."
+msgstr "Điểm cao hơn cho thấy sở thích mạnh hơn đối với thuộc tính đó. Nhu cầu được đánh dấu là chính là quan trọng nhất với loại khách hàng đó và có tác động lớn nhất đến điểm phù hợp."
+
+msgid "Need comparison by segment"
+msgstr "So sánh nhu cầu theo phân khúc"
+
+msgid "Need"
+msgstr "Nhu cầu"
+
+msgid "No customer need data available."
+msgstr "Không có dữ liệu nhu cầu khách hàng."
+
+msgid "Understanding primary needs"
+msgstr "Hiểu nhu cầu chính"
+
+msgid "When a need is marked as primary for a segment, it means this attribute is most important for that customer type. Designing your product to address the primary need of your target segment will yield the highest fit score impact. A colored dot indicates a primary need for that segment."
+msgstr "Khi một nhu cầu được đánh dấu là chính cho phân khúc, điều đó có nghĩa thuộc tính này quan trọng nhất với loại khách hàng đó. Thiết kế sản phẩm để đáp ứng nhu cầu chính của phân khúc mục tiêu sẽ mang lại tác động điểm phù hợp cao nhất. Chấm màu chỉ ra nhu cầu chính cho phân khúc đó."
+
+msgid "Customer needs"
+msgstr "Nhu cầu khách hàng"
+
+# ============================================================
+# PLAYER: product design
+# ============================================================
+
+#: templates/player/product_design.html
+msgid "Configure your footwear product by selecting one option from each attribute group"
+msgstr "Cấu hình sản phẩm giày dép bằng cách chọn một tùy chọn từ mỗi nhóm thuộc tính"
+
+msgid "Select one option from each of the five attribute groups below. Your choices determine the unit cost and fit scores for each customer segment."
+msgstr "Chọn một tùy chọn từ mỗi trong năm nhóm thuộc tính bên dưới. Lựa chọn của bạn quyết định đơn giá và điểm phù hợp cho từng phân khúc khách hàng."
+
+msgid "Current:"
+msgstr "Hiện tại:"
+
+msgid "(required)"
+msgstr "(bắt buộc)"
+
+msgid "Design tip"
+msgstr "Mẹo thiết kế"
+
+msgid "Match your attribute choices to your target segment's preferences. Fashion customers prefer premium materials, while Budget customers prioritize affordable options. Your fit score reflects how well your product matches each segment."
+msgstr "Kết hợp lựa chọn thuộc tính với sở thích phân khúc mục tiêu. Khách Thời trang thích vật liệu cao cấp, trong khi khách Ngân sách ưu tiên tùy chọn giá rẻ. Điểm phù hợp phản ánh mức độ sản phẩm của bạn phù hợp với từng phân khúc."
+
+msgid "Review fit score"
+msgstr "Xem điểm phù hợp"
+
+msgid "Select all five attributes to see your fit score preview."
+msgstr "Chọn tất cả năm thuộc tính để xem điểm phù hợp dự kiến."
+
+msgid "Product design"
+msgstr "Thiết kế sản phẩm"
+
+msgid "Instructions"
+msgstr "Hướng dẫn"
+
+msgid "Current"
+msgstr "Hiện tại"
+
+# ============================================================
+# PLAYER: store selection
+# ============================================================
+
+#: templates/player/store_selection.html
+msgid "Select an initial sales location for your footwear business"
+msgstr "Chọn địa điểm bán hàng ban đầu cho doanh nghiệp giày dép của bạn"
+
+msgid "Choose one of the available store locations. Each location has different opening costs, recurring costs, and access to customer segments. You may select only one initial location."
+msgstr "Chọn một trong các địa điểm cửa hàng có sẵn. Mỗi địa điểm có chi phí mở cửa, chi phí định kỳ và khả năng tiếp cận phân khúc khách hàng khác nhau. Bạn chỉ được chọn một địa điểm ban đầu."
+
+msgid "potential customers in this market"
+msgstr "khách hàng tiềm năng tại thị trường này"
+
+msgid "Opening cost"
+msgstr "Chi phí mở cửa"
+
+msgid "Monthly cost"
+msgstr "Chi phí hàng tháng"
+
+msgid "No store locations available."
+msgstr "Không có địa điểm cửa hàng."
+
+msgid "Location strategy"
+msgstr "Chiến lược địa điểm"
+
+msgid "Consider the trade-off between opening cost and market access. Larger cities offer more customers but require higher investment. Your remaining capital will be used for production and other expenses in future rounds."
+msgstr "Cân nhắc đánh đổi giữa chi phí mở cửa và khả năng tiếp cận thị trường. Thành phố lớn cung cấp nhiều khách hàng hơn nhưng đòi hỏi đầu tư cao hơn. Vốn còn lại sẽ được dùng cho sản xuất và chi phí khác trong các vòng tiếp theo."
+
+msgid "Continue to fit score"
+msgstr "Tiếp tục đến điểm phù hợp"
+
+msgid "Store location"
+msgstr "Vị trí cửa hàng"
+
+# ============================================================
+# PLAYER: fit score review
+# ============================================================
+
+#: templates/player/fit_score_review.html
+msgid "Analyze how well your product design matches each customer segment"
+msgstr "Phân tích mức độ phù hợp của thiết kế sản phẩm với từng phân khúc khách hàng"
+
+msgid "How fit scores work"
+msgstr "Cách điểm phù hợp hoạt động"
+
+msgid "Fit scores range from 0.0 to 1.0 and measure how well your product attributes match each segment's preferences. A higher score means better alignment. Your target segment is highlighted."
+msgstr "Điểm phù hợp dao động từ 0.0 đến 1.0 và đo lường mức độ thuộc tính sản phẩm phù hợp với sở thích từng phân khúc. Điểm cao hơn nghĩa là phù hợp tốt hơn. Phân khúc mục tiêu của bạn được tô sáng."
+
+msgid "Fit score comparison"
+msgstr "So sánh điểm phù hợp"
+
+msgid "Segment performance radar"
+msgstr "Biểu đồ radar hiệu suất phân khúc"
+
+msgid "Attribute contribution matrix"
+msgstr "Ma trận đóng góp thuộc tính"
+
+msgid "Group"
+msgstr "Nhóm"
+
+msgid "Option"
+msgstr "Tùy chọn"
+
+msgid "Interpreting your fit score"
+msgstr "Diễn giải điểm phù hợp"
+
+msgid "Each attribute contributes equally to your fit score. A score of 1.0 means perfect alignment. Scores above 0.7 are strong, while scores below 0.4 suggest your product may not appeal to that segment. Focus on your target segment but be aware of cross-segment appeal."
+msgstr "Mỗi thuộc tính đóng góp như nhau vào điểm phù hợp. Điểm 1.0 nghĩa là hoàn toàn phù hợp. Điểm trên 0.7 là mạnh, trong khi dưới 0.4 gợi ý sản phẩm có thể không hấp dẫn phân khúc đó. Tập trung vào phân khúc mục tiêu nhưng lưu ý sức hấp dẫn chéo giữa các phân khúc."
+
+msgid "Back to design"
+msgstr "Quay lại thiết kế"
+
+msgid "Continue to store selection"
+msgstr "Tiếp tục đến chọn địa điểm"
+
+msgid "Fit score review"
+msgstr "Đánh giá điểm phù hợp"
+
+# ============================================================
+# PLAYER: decision review
+# ============================================================
+
+#: templates/player/decision_review.html
+msgid "Review all your decisions before final submission"
+msgstr "Xem lại tất cả quyết định trước khi nộp cuối cùng"
+
+msgid "Important"
+msgstr "Quan trọng"
+
+msgid "Once submitted, your decisions become locked and cannot be changed unless the facilitator reopens the round. Please verify all values carefully."
+msgstr "Sau khi nộp, quyết định của bạn bị khóa và không thể thay đổi trừ khi giảng viên mở lại vòng. Vui lòng kiểm tra cẩn thận tất cả giá trị."
+
+msgid "Your decisions have been submitted successfully. Results will be available once the facilitator processes them."
+msgstr "Quyết định của bạn đã được nộp thành công. Kết quả sẽ có sau khi giảng viên xử lý."
+
+msgid "Complete"
+msgstr "Hoàn tất"
+
+msgid "Edit product"
+msgstr "Sửa sản phẩm"
+
+msgid "Edit location"
+msgstr "Sửa địa điểm"
+
+msgid "Financial overview"
+msgstr "Tổng quan tài chính"
+
+msgid "Submit round decisions"
+msgstr "Nộp quyết định vòng"
+
+msgid "Are you sure you want to submit your decisions? Once submitted, they cannot be changed."
+msgstr "Bạn có chắc muốn nộp quyết định? Sau khi nộp, không thể thay đổi."
+
+msgid "Review"
+msgstr "Xem lại"
+
+msgid "Company profile"
+msgstr "Hồ sơ công ty"
+
+msgid "Product configuration"
+msgstr "Cấu hình sản phẩm"
+
+msgid "Financial summary"
+msgstr "Tóm tắt tài chính"
+
+msgid "Opening capital"
+msgstr "Vốn ban đầu"
+
+msgid "Unit product cost"
+msgstr "Đơn giá sản phẩm"
+
+msgid "Available cash"
+msgstr "Tiền khả dụng"
+
+msgid "Review and submit"
+msgstr "Xem lại và nộp"
+
+# ============================================================
+# PLAYER: results
+# ============================================================
+
+#: templates/player/results.html
+msgid "Submitted on"
+msgstr "Đã nộp vào"
+
+msgid "Review your round 1 outcomes"
+msgstr "Xem kết quả vòng 1 của bạn"
+
+msgid "Your decisions have been received. Review the summary below for your product fit scores and financial position."
+msgstr "Quyết định của bạn đã được tiếp nhận. Xem tóm tắt bên dưới về điểm phù hợp sản phẩm và tình hình tài chính."
+
+msgid "Round 1 strategy submitted"
+msgstr "Đã nộp chiến lược vòng 1"
+
+msgid "Back to dashboard"
+msgstr "Về bảng điều khiển"
+
+msgid "VND per unit"
+msgstr "VND mỗi đơn vị"
+
+msgid "Fit score gauge"
+msgstr "Đồng hồ điểm phù hợp"
+
+msgid "segment alignment"
+msgstr "phù hợp phân khúc"
+
+msgid "Score calculation pending"
+msgstr "Đang tính điểm"
+
+msgid "Your fit scores are being calculated. Results will appear once the facilitator processes your submission."
+msgstr "Điểm phù hợp đang được tính. Kết quả sẽ hiển thị sau khi giảng viên xử lý bài nộp của bạn."
+
+msgid "Your Round 1 product design"
+msgstr "Thiết kế sản phẩm vòng 1"
+
+msgid "Your company identity and strategy"
+msgstr "Định danh và chiến lược công ty"
+
+msgid "Your capital position after Round 1 commitments"
+msgstr "Vị thế vốn sau cam kết vòng 1"
+
+msgid "No product configured"
+msgstr "Chưa cấu hình sản phẩm"
+
+msgid "No company profile configured"
+msgstr "Chưa cấu hình hồ sơ công ty"
+
+msgid "Looking ahead"
+msgstr "Nhìn về phía trước"
+
+msgid "Your remaining capital will be available for production, marketing, and expansion in future rounds. Consider how your product fit score and target segment strategy will evolve as the market dynamics change."
+msgstr "Vốn còn lại sẽ dùng cho sản xuất, tiếp thị và mở rộng trong các vòng tiếp theo. Cân nhắc cách điểm phù hợp sản phẩm và chiến lược phân khúc mục tiêu sẽ phát triển khi động lực thị trường thay đổi."
+
+msgid "Round 1 results"
+msgstr "Kết quả vòng 1"
+
+msgid "Round 1 submitted"
+msgstr "Đã nộp vòng 1"
+
+msgid "Round 1 complete"
+msgstr "Vòng 1 hoàn tất"
+
+msgid "Submitted"
+msgstr "Đã nộp"
+
+# ============================================================
+# PLAYER: simulation overview
+# ============================================================
+
+#: templates/player/simulation_overview.html
+msgid "Simulation overview"
+msgstr "Tổng quan mô phỏng"
+
+msgid "Session details"
+msgstr "Chi tiết phiên"
+
+msgid "Quick actions"
+msgstr "Hành động nhanh"
+
+msgid "Your team"
+msgstr "Đội của bạn"
+
+msgid "Current round"
+msgstr "Vòng hiện tại"
+
+msgid "About this simulation"
+msgstr "Về mô phỏng này"
+
+msgid "You are participating in a competitive footwear market simulation. Work through each round's steps carefully — your decisions will impact your company's performance in future rounds."
+msgstr "Bạn đang tham gia mô phỏng thị trường giày dép cạnh tranh. Thực hiện cẩn thận từng bước của mỗi vòng — quyết định của bạn sẽ ảnh hưởng đến hiệu suất công ty trong các vòng tiếp theo."
+
+# ============================================================
+# PLAYER: initial capital
+# ============================================================
+
+#: templates/player/initial_capital.html
+msgid "Review your starting capital and understand how to allocate it"
+msgstr "Xem vốn khởi đầu và hiểu cách phân bổ"
+
+msgid "Your starting balance for building your footwear business"
+msgstr "Số dư khởi đầu để xây dựng doanh nghiệp giày dép"
+
+msgid "Set company identity"
+msgstr "Đặt định danh công ty"
+
+msgid "Capital allocation"
+msgstr "Phân bổ vốn"
+
+msgid "Your initial capital of 500,000,000 VND is provided to start your business. In Round 1, you can use it for product development and store setup. Remaining capital will be available for future rounds."
+msgstr "Vốn ban đầu 500.000.000 VND được cấp để khởi nghiệp. Trong Vòng 1, bạn có thể dùng cho phát triển sản phẩm và thiết lập cửa hàng. Vốn còn lại sẽ dùng cho các vòng tiếp theo."
+
+msgid "Capital breakdown"
+msgstr "Phân tích vốn"
+
+msgid "Store opening cost"
+msgstr "Chi phí mở cửa hàng"
+
+msgid "Committed upon selection"
+msgstr "Cam kết khi chọn"
+
+msgid "Determined by design choices"
+msgstr "Xác định bởi lựa chọn thiết kế"
+
+msgid "Remaining available cash"
+msgstr "Tiền khả dụng còn lại"
+
+msgid "Capital management"
+msgstr "Quản lý vốn"
+
+msgid "Plan your spending wisely. Store locations with higher opening costs provide access to more customers, while premium product materials increase your unit cost but may improve fit scores for certain segments. Balance your investment decisions to maximize your return across all rounds of the simulation."
+msgstr "Lên kế hoạch chi tiêu khôn ngoan. Địa điểm có chi phí mở cửa cao cung cấp nhiều khách hàng hơn, trong khi vật liệu cao cấp tăng đơn giá nhưng có thể cải thiện điểm phù hợp cho một số phân khúc. Cân bằng quyết định đầu tư để tối đa hóa lợi nhuận qua tất cả các vòng."
+
+msgid "Initial capital"
+msgstr "Vốn ban đầu"
+
+# ============================================================
+# FACILITATOR: dashboard
+# ============================================================
+
+#: templates/facilitator/dashboard.html
+msgid "Monitor simulation sessions and team progress"
+msgstr "Theo dõi phiên mô phỏng và tiến độ đội"
+
+msgid "Active sessions"
+msgstr "Phiên đang chạy"
+
+msgid "total"
+msgstr "tổng"
+
+msgid "Active teams"
+msgstr "Đội đang hoạt động"
+
+msgid "Submissions today"
+msgstr "Lượt nộp hôm nay"
+
+msgid "last 24 hours"
+msgstr "24 giờ qua"
+
+msgid "system running"
+msgstr "hệ thống đang chạy"
+
+msgid "View all"
+msgstr "Xem tất cả"
+
+msgid "Recent submissions"
+msgstr "Lượt nộp gần đây"
+
+msgid "Recent activity"
+msgstr "Hoạt động gần đây"
+
+msgid "Session"
+msgstr "Phiên"
+
+msgid "Code"
+msgstr "Mã"
+
+msgid "Action"
+msgstr "Hành động"
+
+msgid "Revision"
+msgstr "Phiên bản"
+
+msgid "Time"
+msgstr "Thời gian"
+
+msgid "Event"
+msgstr "Sự kiện"
+
+msgid "User"
+msgstr "Người dùng"
+
+msgid "Manage"
+msgstr "Quản lý"
+
+msgid "Full audit log"
+msgstr "Nhật ký kiểm tra đầy đủ"
+
+msgid "No sessions yet"
+msgstr "Chưa có phiên"
+
+msgid "Create your first simulation session to get started."
+msgstr "Tạo phiên mô phỏng đầu tiên để bắt đầu."
+
+msgid "No submissions yet"
+msgstr "Chưa có lượt nộp"
+
+msgid "Team submissions will appear here once rounds begin."
+msgstr "Lượt nộp của đội sẽ xuất hiện khi vòng bắt đầu."
+
+msgid "Create session"
+msgstr "Tạo phiên"
+
+msgid "Draft"
+msgstr "Nháp"
+
+msgid "Rev "
+msgstr "Lần "
+
+msgid "System"
+msgstr "Hệ thống"
+
+msgid "Facilitator dashboard"
+msgstr "Bảng điều khiển giảng viên"
+
+msgid "Status"
+msgstr "Trạng thái"
+
+# ============================================================
+# FACILITATOR: simulation list
+# ============================================================
+
+#: templates/facilitator/simulation_list.html
+msgid "Manage your simulation sessions"
+msgstr "Quản lý phiên mô phỏng"
+
+msgid "New simulation"
+msgstr "Phiên mới"
+
+msgid "Title"
+msgstr "Tiêu đề"
+
+msgid "Join code"
+msgstr "Mã tham gia"
+
+msgid "Rounds"
+msgstr "Vòng"
+
+msgid "Created"
+msgstr "Đã tạo"
+
+msgid "No simulations found"
+msgstr "Không tìm thấy mô phỏng"
+
+msgid "Create new session"
+msgstr "Tạo phiên mới"
+
+msgid "Facilitator"
+msgstr "Giảng viên"
+
+# ============================================================
+# FACILITATOR: team management
+# ============================================================
+
+#: templates/facilitator/team_management.html
+msgid "Team management"
+msgstr "Quản lý đội"
+
+msgid "View and manage participating teams"
+msgstr "Xem và quản lý đội tham gia"
+
+msgid "Add team"
+msgstr "Thêm đội"
+
+msgid "Progress"
+msgstr "Tiến độ"
+
+msgid "No teams enrolled"
+msgstr "Chưa có đội đăng ký"
+
+msgid "Teams will appear here once they join a simulation session."
+msgstr "Đội sẽ xuất hiện khi tham gia phiên mô phỏng."
+
+# ============================================================
+# FACILITATOR: round control
+# ============================================================
+
+#: templates/facilitator/round_control.html
+msgid "Manage the active round state and processing"
+msgstr "Quản lý trạng thái và xử lý vòng đang chạy"
+
+msgid "submitted,"
+msgstr "đã nộp,"
+
+msgid "open"
+msgstr "mở"
+
+msgid "Lock"
+msgstr "Khóa"
+
+msgid "Calculate"
+msgstr "Tính toán"
+
+msgid "Publish"
+msgstr "Công bố"
+
+msgid "View"
+msgstr "Xem"
+
+msgid "No rounds configured"
+msgstr "Chưa cấu hình vòng"
+
+msgid "Configure rounds for your simulation sessions to get started."
+msgstr "Cấu hình vòng cho phiên mô phỏng để bắt đầu."
+
+msgid "Configure rounds"
+msgstr "Cấu hình vòng"
+
+# ============================================================
+# FACILITATOR: result review
+# ============================================================
+
+#: templates/facilitator/result_review.html
+msgid "Result review"
+msgstr "Xem kết quả"
+
+msgid "Review and publish simulation results"
+msgstr "Xem và công bố kết quả mô phỏng"
+
+msgid "Calculate results"
+msgstr "Tính kết quả"
+
+msgid "Publish results"
+msgstr "Công bố kết quả"
+
+msgid "Submitted by"
+msgstr "Nộp bởi"
+
+msgid "Submitted at"
+msgstr "Nộp lúc"
+
+msgid "No submissions found"
+msgstr "Không tìm thấy lượt nộp"
+
+msgid "Team submissions will appear here once teams submit their round decisions."
+msgstr "Lượt nộp của đội sẽ xuất hiện khi đội nộp quyết định vòng."
+
+# ============================================================
+# FACILITATOR: audit log
+# ============================================================
+
+#: templates/facilitator/audit_log.html
+msgid "Trace all significant actions across the simulation"
+msgstr "Theo dõi tất cả hành động quan trọng trong mô phỏng"
+
+msgid "Domain Events"
+msgstr "Sự kiện miền"
+
+msgid "Audit Log"
+msgstr "Nhật ký kiểm tra"
+
+msgid "Facilitator Actions"
+msgstr "Hành động giảng viên"
+
+msgid "Event type"
+msgstr "Loại sự kiện"
+
+msgid "Aggregate"
+msgstr "Tổng hợp"
+
+msgid "Actor"
+msgstr "Người thực hiện"
+
+msgid "Occurred at"
+msgstr "Xảy ra lúc"
+
+msgid "Reason"
+msgstr "Lý do"
+
+msgid "Action type"
+msgstr "Loại hành động"
+
+msgid "Performed by"
+msgstr "Thực hiện bởi"
+
+msgid "Target team"
+msgstr "Đội mục tiêu"
+
+msgid "Performed at"
+msgstr "Thực hiện lúc"
+
+msgid "No domain events"
+msgstr "Không có sự kiện miền"
+
+msgid "Domain events will appear as simulation activity occurs."
+msgstr "Sự kiện miền sẽ xuất hiện khi hoạt động mô phỏng diễn ra."
+
+msgid "No audit entries"
+msgstr "Không có mục kiểm tra"
+
+msgid "Audit log entries will appear as users interact with the system."
+msgstr "Mục nhật ký kiểm tra sẽ xuất hiện khi người dùng tương tác với hệ thống."
+
+msgid "No facilitator actions"
+msgstr "Không có hành động giảng viên"
+
+msgid "Facilitator actions will appear as you manage simulations."
+msgstr "Hành động giảng viên sẽ xuất hiện khi bạn quản lý mô phỏng."
+
+# ============================================================
+# FACILITATOR: simulation setup
+# ============================================================
+
+#: templates/facilitator/simulation_setup.html
+msgid "Simulation setup"
+msgstr "Thiết lập mô phỏng"
+
+msgid "Create and configure a new simulation session"
+msgstr "Tạo và cấu hình phiên mô phỏng mới"
+
+msgid "Create new simulation"
+msgstr "Tạo mô phỏng mới"
+
+msgid "Simulation template"
+msgstr "Mẫu mô phỏng"
+
+msgid "Maximum teams"
+msgstr "Số đội tối đa"
+
+msgid "Members per team"
+msgstr "Thành viên mỗi đội"
+
+msgid "Dataset version"
+msgstr "Phiên bản dữ liệu"
+
+msgid "Ruleset version"
+msgstr "Phiên bản quy tắc"
+
+msgid "A descriptive name for your simulation session."
+msgstr "Tên mô tả cho phiên mô phỏng."
+
+msgid "Select the simulation template to use for this session."
+msgstr "Chọn mẫu mô phỏng cho phiên này."
+
+msgid "e.g. Fall 2026 Market Simulation"
+msgstr "vd: Mô Phỏng Thị Trường Kỳ 2026"
+
+msgid "Footwear Market Simulation — Round 1"
+msgstr "Mô Phỏng Thị Trường Giày Dép — Vòng 1"
+
+msgid "v1.0 — Default Round 1 Dataset"
+msgstr "v1.0 — Dữ Liệu Vòng 1 Mặc Định"
+
+msgid "v1.0 — Default Round 1 Rules"
+msgstr "v1.0 — Quy Tắc Vòng 1 Mặc Định"
+
+msgid "Create simulation"
+msgstr "Tạo mô phỏng"
+
+msgid "Cancel"
+msgstr "Hủy"
+
+# ============================================================
+# FACILITATOR: round configuration
+# ============================================================
+
+#: templates/facilitator/round_configuration.html
+msgid "Round configuration"
+msgstr "Cấu hình vòng"
+
+msgid "Configure round steps, visibility, and settings"
+msgstr "Cấu hình bước vòng, hiển thị và cài đặt"
+
+msgid "Round settings"
+msgstr "Cài đặt vòng"
+
+msgid "Round status"
+msgstr "Trạng thái vòng"
+
+msgid "Submission deadline"
+msgstr "Hạn nộp"
+
+msgid "Require all steps for submission"
+msgstr "Yêu cầu tất cả bước để nộp"
+
+msgid "Enable store location selection"
+msgstr "Bật chọn địa điểm cửa hàng"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Locked"
+msgstr "Đã khóa"
+
+msgid "Closed"
+msgstr "Đã đóng"
+
+msgid "Save configuration"
+msgstr "Lưu cấu hình"
+
+msgid "Reset"
+msgstr "Đặt lại"
+
+msgid "Step ordering"
+msgstr "Thứ tự bước"
+
+msgid "Fit score evaluation"
+msgstr "Đánh giá điểm phù hợp"
+
+msgid "Sales location"
+msgstr "Địa điểm bán hàng"
+
+# ============================================================
+# COMMON
+# ============================================================
+
+msgid "Back"
+msgstr "Quay lại"
+
+msgid "Continue"
+msgstr "Tiếp tục"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Submit"
+msgstr "Nộp"
+
+msgid "Edit"
+msgstr "Sửa"
+
+msgid "Save draft"
+msgstr "Lưu nháp"
+
+msgid "Submit round"
+msgstr "Nộp vòng"
+
+msgid "VND"
+msgstr "VND"
+
+msgid "Back to home"
+msgstr "Về trang chủ"

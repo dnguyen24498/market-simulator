@@ -1,7 +1,8 @@
 {% extends 'layouts/base.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block title %}Access Denied — Market Simulator{% endblock %}
+{% block title %}{% translate "Access Denied — Market Simulator" %}{% endblock %}
 
 {% block body %}
 <div class="forbidden-page">
@@ -21,9 +22,11 @@
     </div>
 
     <div class="forbidden-code">403</div>
-    <h1 class="forbidden-title">Access denied</h1>
+    <h1 class="forbidden-title">{% translate "Access denied" %}</h1>
     <p class="forbidden-message">
-      You do not have permission to access this area. The facilitator workspace is restricted to <strong>Manager</strong>, <strong>Facilitator</strong>, and <strong>Platform Admin</strong> roles only.
+      {% blocktranslate trimmed %}
+        You do not have permission to access this area. The facilitator workspace is restricted to <strong>Manager</strong>, <strong>Facilitator</strong>, and <strong>Platform Admin</strong> roles only.
+      {% endblocktranslate %}
     </p>
 
     <div class="forbidden-divider"></div>
@@ -32,22 +35,22 @@
       <div class="forbidden-info-icon">
         <i class="bi bi-info-circle-fill"></i>
       </div>
-      <p>If you believe this is a mistake, please contact your simulation administrator or facilitator for access.</p>
+      <p>{% translate "If you believe this is a mistake, please contact your simulation administrator or facilitator for access." %}</p>
     </div>
 
     <div class="forbidden-actions">
       <a href="{% url 'player_dashboard' %}" class="btn btn-primary btn-lg forbidden-btn-primary">
-        <i class="bi bi-rocket-takeoff-fill"></i> Go to Player Dashboard
+        <i class="bi bi-rocket-takeoff-fill"></i> {% translate "Go to Player Dashboard" %}
       </a>
       <a href="{% url 'home' %}" class="btn btn-tertiary forbidden-btn-secondary">
-        <i class="bi bi-house-fill"></i> Back to Home
+        <i class="bi bi-house-fill"></i> {% translate "Back to Home" %}
       </a>
     </div>
 
     <div class="forbidden-footer">
-      <span class="forbidden-footer-text">Market Simulator</span>
+      <span class="forbidden-footer-text">{% translate "Market Simulator" %}</span>
       <span class="forbidden-footer-sep">&middot;</span>
-      <span class="forbidden-footer-text">Error 403</span>
+      <span class="forbidden-footer-text">{% translate "Error 403" %}</span>
     </div>
   </div>
 </div>

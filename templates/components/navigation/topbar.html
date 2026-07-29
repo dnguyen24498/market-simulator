@@ -1,6 +1,6 @@
-<header class="app-topbar">
+{% load i18n %}<header class="app-topbar">
   <div class="topbar-left">
-    <button class="mobile-menu-toggle" @click="sidebarOpen = !sidebarOpen" aria-label="Toggle navigation">
+    <button class="mobile-menu-toggle" @click="sidebarOpen = !sidebarOpen" aria-label="{% translate 'Toggle navigation' %}">
       <i class="bi bi-list"></i>
     </button>
     <div>
@@ -10,6 +10,21 @@
   </div>
 
   <div class="topbar-right">
+    <form action="{% url 'set_language' %}" method="post" class="language-switcher">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button type="submit" name="language" value="en"
+              class="pill-btn pill-btn-sm {% if request.LANGUAGE_CODE == 'en' or not request.LANGUAGE_CODE %}active{% endif %}"
+              title="English">
+        EN
+      </button>
+      <button type="submit" name="language" value="vi"
+              class="pill-btn pill-btn-sm {% if request.LANGUAGE_CODE == 'vi' %}active{% endif %}"
+              title="Tiếng Việt">
+        VI
+      </button>
+    </form>
+
     <span class="topbar-badge topbar-badge-mobile">
       <span class="badge-online-dot"></span>
       <i class="bi bi-people-fill"></i>
@@ -23,7 +38,7 @@
 
     {% if submitted %}
       <span class="badge badge-success topbar-badge-mobile">
-        <i class="bi bi-check-circle-fill"></i> <span>Submitted</span>
+        <i class="bi bi-check-circle-fill"></i> <span>{% translate "Submitted" %}</span>
       </span>
     {% endif %}
 
@@ -34,9 +49,9 @@
       {{ request.user.display_name|default:request.user.username }}
     </span>
 
-    <a href="{% url 'logout' %}" class="topbar-logout-btn" title="Sign out">
+    <a href="{% url 'logout' %}" class="topbar-logout-btn" title="{% translate 'Sign out' %}">
       <i class="bi bi-box-arrow-right"></i>
-      <span class="topbar-logout-text">Sign out</span>
+      <span class="topbar-logout-text">{% translate "Sign out" %}</span>
     </a>
   </div>
 </header>

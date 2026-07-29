@@ -1,10 +1,11 @@
+{% load i18n %}
 <div id="product-sidebar">
   {% if scores %}
     {% include 'partials/fit_score.html' with scores=scores %}
   {% else %}
     <div class="card">
-      <div class="card-title mb-4">Fit score</div>
-      <p class="text-muted text-sm">Select all five attributes to see your fit score preview.</p>
+      <div class="card-title mb-4">{% translate "Fit score" %}</div>
+      <p class="text-muted text-sm">{% translate "Select all five attributes to see your fit score preview." %}</p>
     </div>
   {% endif %}
   <div class="mt-4">

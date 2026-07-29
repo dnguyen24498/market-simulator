@@ -1,51 +1,51 @@
-<aside class="app-sidebar" id="app-sidebar" :class="{ open: sidebarOpen }">
+{% load i18n %}<aside class="app-sidebar" id="app-sidebar" :class="{ open: sidebarOpen }">
   <a href="{% url 'home' %}" class="sidebar-brand">
     <div class="sidebar-brand-icon">
       <i class="bi bi-easel-fill"></i>
     </div>
-    <span class="sidebar-brand-text">Market Simulator</span>
+    <span class="sidebar-brand-text">{% translate "Market Simulator" %}</span>
   </a>
 
   <nav class="sidebar-nav" @click="sidebarOpen = false">
-    <div class="sidebar-nav-group-label">Facilitation</div>
+    <div class="sidebar-nav-group-label">{% translate "Facilitation" %}</div>
 
     <a href="{% url 'facilitator_dashboard' %}" class="sidebar-nav-item {% if request.resolver_match.url_name == 'facilitator_dashboard' %}active{% endif %}">
       <i class="bi bi-grid-1x2-fill"></i>
-      Dashboard
+      {% translate "Dashboard" %}
     </a>
 
     <a href="{% url 'facilitator_simulation_list' %}" class="sidebar-nav-item {% if request.resolver_match.url_name == 'facilitator_simulation_list' %}active{% endif %}">
       <i class="bi bi-collection"></i>
-      Simulations
+      {% translate "Simulations" %}
     </a>
 
     <a href="{% url 'facilitator_team_management' %}" class="sidebar-nav-item {% if request.resolver_match.url_name == 'facilitator_team_management' %}active{% endif %}">
       <i class="bi bi-people-fill"></i>
-      Teams
+      {% translate "Teams" %}
     </a>
 
-    <div class="sidebar-nav-group-label">Round control</div>
+    <div class="sidebar-nav-group-label">{% translate "Round control" %}</div>
 
     <a href="{% url 'facilitator_round_control' %}" class="sidebar-nav-item {% if request.resolver_match.url_name == 'facilitator_round_control' %}active{% endif %}">
       <i class="bi bi-play-circle"></i>
-      Round control
+      {% translate "Round control" %}
     </a>
 
     <a href="{% url 'facilitator_round_configuration' %}" class="sidebar-nav-item {% if request.resolver_match.url_name == 'facilitator_round_configuration' %}active{% endif %}">
       <i class="bi bi-sliders2"></i>
-      Configuration
+      {% translate "Configuration" %}
     </a>
 
-    <div class="sidebar-nav-group-label">Review</div>
+    <div class="sidebar-nav-group-label">{% translate "Review" %}</div>
 
     <a href="{% url 'facilitator_result_review' %}" class="sidebar-nav-item {% if request.resolver_match.url_name == 'facilitator_result_review' %}active{% endif %}">
       <i class="bi bi-clipboard-data-fill"></i>
-      Results
+      {% translate "Results" %}
     </a>
 
     <a href="{% url 'facilitator_audit_log' %}" class="sidebar-nav-item {% if request.resolver_match.url_name == 'facilitator_audit_log' %}active{% endif %}">
       <i class="bi bi-journal-text"></i>
-      Audit log
+      {% translate "Audit log" %}
     </a>
   </nav>
 
@@ -55,7 +55,7 @@
         <div class="sidebar-avatar">{{ request.user.display_name|default:request.user.username|slice:":2"|upper }}</div>
         <div class="sidebar-user-info">
           <div class="sidebar-user-name">{{ request.user.display_name|default:request.user.username }}</div>
-          <div class="sidebar-user-role">Facilitator</div>
+          <div class="sidebar-user-role">{% translate "Facilitator" %}</div>
         </div>
       </div>
     </div>

@@ -1,17 +1,18 @@
 {% extends 'layouts/lecturer_layout.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block page_title %}Team management{% endblock %}
+{% block page_title %}{% translate "Team management" %}{% endblock %}
 
 {% block content %}
 <div class="page-header">
   <div class="d-flex justify-between items-center">
     <div>
-      <h1>Team management</h1>
-      <p class="page-subtitle">View and manage participating teams</p>
+      <h1>{% translate "Team management" %}</h1>
+      <p class="page-subtitle">{% translate "View and manage participating teams" %}</p>
     </div>
     <button class="btn btn-primary">
-      <i class="bi bi-plus-lg"></i> Add team
+      <i class="bi bi-plus-lg"></i> {% translate "Add team" %}
     </button>
   </div>
 </div>
@@ -23,14 +24,14 @@
       <table class="table">
         <thead>
           <tr>
-            <th>Team</th>
-            <th>Session</th>
-            <th>Company name</th>
-            <th>Target segment</th>
-            <th>Current round</th>
-            <th>Progress</th>
-            <th>Submitted</th>
-            <th>Status</th>
+            <th>{% translate "Team" %}</th>
+            <th>{% translate "Session" %}</th>
+            <th>{% translate "Company name" %}</th>
+            <th>{% translate "Target segment" %}</th>
+            <th>{% translate "Current round" %}</th>
+            <th>{% translate "Progress" %}</th>
+            <th>{% translate "Submitted" %}</th>
+            <th>{% translate "Status" %}</th>
           </tr>
         </thead>
         <tbody>
@@ -51,9 +52,9 @@
               </td>
               <td>
                 {% if t.submitted %}
-                  <span class="badge badge-success">Submitted</span>
+                  <span class="badge badge-success">{% translate "Submitted" %}</span>
                 {% else %}
-                  <span class="badge badge-muted">Draft</span>
+                  <span class="badge badge-muted">{% translate "Draft" %}</span>
                 {% endif %}
               </td>
               <td>
@@ -82,9 +83,9 @@
 <div class="card">
   <div class="empty-state">
     <div class="empty-state-icon"><i class="bi bi-people"></i></div>
-    <h4 class="empty-state-title">No teams enrolled</h4>
-    <p class="empty-state-desc">Teams will appear here once they join a simulation session.</p>
-    <button class="btn btn-primary btn-sm">Add team</button>
+    <h4 class="empty-state-title">{% translate "No teams enrolled" %}</h4>
+    <p class="empty-state-desc">{% translate "Teams will appear here once they join a simulation session." %}</p>
+    <button class="btn btn-primary btn-sm">{% translate "Add team" %}</button>
   </div>
 </div>
 {% endif %}

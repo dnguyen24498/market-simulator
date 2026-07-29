@@ -1,25 +1,26 @@
 {% extends 'layouts/player_layout.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block page_title %}Initial capital{% endblock %}
+{% block page_title %}{% translate "Initial capital" %}{% endblock %}
 
 {% block content %}
 <div class="workspace-layout">
   <div class="card card-sm">
-    <div class="card-title mb-4" style="font-size:14px;">Round 1 steps</div>
+    <div class="card-title mb-4" style="font-size:14px;">{% translate "Round 1 steps" %}</div>
     {% include 'components/stepper/step_navigator.html' %}
   </div>
 
   <div class="page-initial-capital">
     <div class="page-header">
-      <h1>Initial capital</h1>
-      <p class="page-subtitle">Review your starting capital and understand how to allocate it</p>
+      <h1>{% translate "Initial capital" %}</h1>
+      <p class="page-subtitle">{% translate "Review your starting capital and understand how to allocate it" %}</p>
     </div>
 
     <div class="hero-panel mb-6">
       <div class="hero-body">
-        <div class="hero-title">Opening capital</div>
-        <div class="hero-subtitle">Your starting balance for building your footwear business</div>
+        <div class="hero-title">{% translate "Opening capital" %}</div>
+        <div class="hero-subtitle">{% translate "Your starting balance for building your footwear business" %}</div>
         <div class="hero-meta">
           <span class="badge badge-teal">
             <i class="bi bi-cash-stack"></i> 500,000,000 VND
@@ -28,7 +29,7 @@
       </div>
       <div class="hero-action">
         <a href="{% url 'company_identity' %}" class="btn btn-primary btn-lg">
-          <i class="bi bi-play-fill"></i> Set company identity
+          <i class="bi bi-play-fill"></i> {% translate "Set company identity" %}
         </a>
       </div>
     </div>
@@ -37,29 +38,29 @@
       <div class="alert alert-info">
         <div class="alert-icon"><i class="bi bi-info-circle-fill"></i></div>
         <div class="alert-body">
-          <div class="alert-title">Capital allocation</div>
-          <div>Your initial capital of 500,000,000 VND is provided to start your business. In Round 1, you can use it for product development and store setup. Remaining capital will be available for future rounds.</div>
+          <div class="alert-title">{% translate "Capital allocation" %}</div>
+          <div>{% translate "Your initial capital of 500,000,000 VND is provided to start your business. In Round 1, you can use it for product development and store setup. Remaining capital will be available for future rounds." %}</div>
         </div>
       </div>
     </div>
 
     <div class="card mb-4">
-      <div class="card-title mb-4">Capital breakdown</div>
+      <div class="card-title mb-4">{% translate "Capital breakdown" %}</div>
       <div class="dl">
         <div class="dl-item">
-          <span class="dl-label">Opening capital</span>
+          <span class="dl-label">{% translate "Opening capital" %}</span>
           <span class="dl-value tabular-nums">500,000,000 VND</span>
         </div>
         <div class="dl-item">
-          <span class="dl-label">Store opening cost</span>
-          <span class="dl-value tabular-nums text-muted">Committed upon selection</span>
+          <span class="dl-label">{% translate "Store opening cost" %}</span>
+          <span class="dl-value tabular-nums text-muted">{% translate "Committed upon selection" %}</span>
         </div>
         <div class="dl-item">
-          <span class="dl-label">Product unit cost</span>
-          <span class="dl-value tabular-nums text-muted">Determined by design choices</span>
+          <span class="dl-label">{% translate "Product unit cost" %}</span>
+          <span class="dl-value tabular-nums text-muted">{% translate "Determined by design choices" %}</span>
         </div>
         <div class="dl-item">
-          <span class="dl-label">Remaining available cash</span>
+          <span class="dl-label">{% translate "Remaining available cash" %}</span>
           <span class="dl-value tabular-nums fw-semibold">500,000,000 VND</span>
         </div>
       </div>
@@ -68,17 +69,17 @@
     <div class="learning-tip mb-6">
       <div class="learning-tip-icon"><i class="bi bi-lightbulb-fill"></i></div>
       <div class="learning-tip-body">
-        <h4>Capital management</h4>
-        <p>Plan your spending wisely. Store locations with higher opening costs provide access to more customers, while premium product materials increase your unit cost but may improve fit scores for certain segments. Balance your investment decisions to maximize your return across all rounds of the simulation.</p>
+        <h4>{% translate "Capital management" %}</h4>
+        <p>{% translate "Plan your spending wisely. Store locations with higher opening costs provide access to more customers, while premium product materials increase your unit cost but may improve fit scores for certain segments. Balance your investment decisions to maximize your return across all rounds of the simulation." %}</p>
       </div>
     </div>
 
     <div class="d-flex justify-end gap-3">
       <a href="{% url 'round_workspace' %}" class="btn btn-secondary">
-        <i class="bi bi-arrow-left"></i> Back
+        <i class="bi bi-arrow-left"></i> {% translate "Back" %}
       </a>
       <a href="{% url 'company_identity' %}" class="btn btn-primary">
-        Continue <i class="bi bi-arrow-right"></i>
+        {% translate "Continue" %} <i class="bi bi-arrow-right"></i>
       </a>
     </div>
   </div>

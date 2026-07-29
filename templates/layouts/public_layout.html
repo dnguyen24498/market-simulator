@@ -1,5 +1,6 @@
 {% extends 'layouts/base.html' %}
 {% load static %}
+{% load i18n %}
 
 {% block body %}
 <main class="login-page">
@@ -8,8 +9,8 @@
       <div class="login-illustration-icon">
         <i class="bi bi-building"></i>
       </div>
-      <h2>Market Simulator</h2>
-      <p>Experience strategic decision-making in a competitive footwear market. Build your company, design products, and compete with other teams.</p>
+      <h2>{% translate "Market Simulator" %}</h2>
+      <p>{% translate "Experience strategic decision-making in a competitive footwear market. Build your company, design products, and compete with other teams." %}</p>
     </div>
   </div>
   <div class="login-form-container">

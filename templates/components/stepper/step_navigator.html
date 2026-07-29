@@ -1,3 +1,4 @@
+{% load i18n %}
 <div class="step-nav">
   {% for step in steps %}
     {% if step.url and step.url != '#' %}
@@ -23,7 +24,7 @@
       <div class="step-body">
         <div class="step-title">{{ step.title }}</div>
         <div class="step-status-tag">
-          {% if step.is_completed %}Completed{% elif step.has_warning %}In progress{% elif step.is_active %}Active{% else %}—{% endif %}
+          {% if step.is_completed %}{% translate "Completed" %}{% elif step.has_warning %}{% translate "In progress" %}{% elif step.is_active %}{% translate "Active" %}{% else %}—{% endif %}
         </div>
       </div>
     {% if step.url and step.url != '#' %}

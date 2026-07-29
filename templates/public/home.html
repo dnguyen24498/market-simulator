@@ -1,7 +1,8 @@
 {% extends 'layouts/base.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block title %}Market Simulator — Business Simulation Platform{% endblock %}
+{% block title %}{% translate "Market Simulator — Business Simulation Platform" %}{% endblock %}
 
 {% block body %}
 <div class="home-page">
@@ -16,7 +17,7 @@
       <div class="home-logo-icon">
         <i class="bi bi-building"></i>
       </div>
-      <span class="home-logo-text">Market Simulator</span>
+      <span class="home-logo-text">{% translate "Market Simulator" %}</span>
     </a>
 
     {% if user.is_authenticated %}
@@ -26,22 +27,22 @@
           {{ user.display_name|default:user.username }}
         </span>
         <a href="{% url 'logout' %}" class="btn btn-secondary btn-sm">
-          <i class="bi bi-box-arrow-right"></i> Sign out
+          <i class="bi bi-box-arrow-right"></i> {% translate "Sign out" %}
         </a>
       </div>
     {% else %}
       <div class="home-header-actions">
-        <a href="{% url 'login' %}" class="btn btn-tertiary">Sign in</a>
+        <a href="{% url 'login' %}" class="btn btn-tertiary">{% translate "Sign in" %}</a>
       </div>
     {% endif %}
   </header>
 
   <section class="home-hero">
     <div class="home-hero-kicker">
-      <i class="bi bi-mortarboard-fill"></i> University business simulation
+      <i class="bi bi-mortarboard-fill"></i> {% translate "University business simulation" %}
     </div>
-    <h1>Experience strategic decision-making in a competitive market</h1>
-    <p>Build your footwear company, design products, analyze customer segments, and compete with other teams in a realistic business simulation designed for the classroom.</p>
+    <h1>{% translate "Experience strategic decision-making in a competitive market" %}</h1>
+    <p>{% translate "Build your footwear company, design products, analyze customer segments, and compete with other teams in a realistic business simulation designed for the classroom." %}</p>
   </section>
 
   <section class="home-routes">
@@ -50,10 +51,10 @@
       <div class="route-card-icon primary">
         <i class="bi bi-rocket-takeoff-fill"></i>
       </div>
-      <h2>Player portal</h2>
-      <p>Access your team dashboard, work through round decisions, design products, and review your company's performance.</p>
+      <h2>{% translate "Player portal" %}</h2>
+      <p>{% translate "Access your team dashboard, work through round decisions, design products, and review your company's performance." %}</p>
       <span class="route-card-arrow">
-        Enter simulation <i class="bi bi-arrow-right"></i>
+        {% translate "Enter simulation" %} <i class="bi bi-arrow-right"></i>
       </span>
     </a>
 
@@ -62,10 +63,10 @@
       <div class="route-card-icon teal">
         <i class="bi bi-easel-fill"></i>
       </div>
-      <h2>Facilitator workspace</h2>
-      <p>Manage simulation sessions, monitor team progress, control round timing, publish results, and provide guidance to students.</p>
+      <h2>{% translate "Facilitator workspace" %}</h2>
+      <p>{% translate "Manage simulation sessions, monitor team progress, control round timing, publish results, and provide guidance to students." %}</p>
       <span class="route-card-arrow">
-        Open workspace <i class="bi bi-arrow-right"></i>
+        {% translate "Open workspace" %} <i class="bi bi-arrow-right"></i>
       </span>
     </a>
 
@@ -74,16 +75,16 @@
       <div class="route-card-icon amber">
         <i class="bi bi-shield-lock-fill"></i>
       </div>
-      <h2>Administration</h2>
-      <p>Platform administration — manage users, configure simulation templates, import datasets, and review audit logs.</p>
+      <h2>{% translate "Administration" %}</h2>
+      <p>{% translate "Platform administration — manage users, configure simulation templates, import datasets, and review audit logs." %}</p>
       <span class="route-card-arrow">
-        Open admin <i class="bi bi-arrow-right"></i>
+        {% translate "Open admin" %} <i class="bi bi-arrow-right"></i>
       </span>
     </a>
   </section>
 
   <footer class="home-footer">
-    Market Simulator &mdash; A business education platform for university classrooms
+    {% translate "Market Simulator — A business education platform for university classrooms" %}
   </footer>
 </div>
 {% endblock %}

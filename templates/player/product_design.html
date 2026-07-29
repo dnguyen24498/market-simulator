@@ -1,19 +1,19 @@
 {% extends 'layouts/player_layout.html' %}
-{% load static %}
+{% load static i18n %}
 
-{% block page_title %}Product design{% endblock %}
+{% block page_title %}{% translate "Product design" %}{% endblock %}
 
 {% block content %}
 <div class="workspace-layout">
   <div class="card card-sm">
-    <div class="card-title mb-4" style="font-size:14px;">Round 1 steps</div>
+    <div class="card-title mb-4" style="font-size:14px;">{% translate "Round 1 steps" %}</div>
     {% include 'components/stepper/step_navigator.html' %}
   </div>
 
   <div class="page-product-design">
     <div class="page-header">
-      <h1>Product design</h1>
-      <p class="page-subtitle">Configure your footwear product by selecting one option from each attribute group</p>
+      <h1>{% translate "Product design" %}</h1>
+      <p class="page-subtitle">{% translate "Configure your footwear product by selecting one option from each attribute group" %}</p>
     </div>
 
     {% include 'partials/autosave_status.html' with saved=saved %}
@@ -22,8 +22,8 @@
       <div class="alert alert-info">
         <div class="alert-icon"><i class="bi bi-info-circle-fill"></i></div>
         <div class="alert-body">
-          <div class="alert-title">Instructions</div>
-          <div>Select one option from each of the five attribute groups below. Your choices determine the unit cost and fit scores for each customer segment.</div>
+          <div class="alert-title">{% translate "Instructions" %}</div>
+          <div>{% translate "Select one option from each of the five attribute groups below. Your choices determine the unit cost and fit scores for each customer segment." %}</div>
         </div>
       </div>
     </div>
@@ -40,10 +40,10 @@
             <div>
               <div class="card-title">{{ group.name }}</div>
               <div class="card-subtitle">
-                Choose {{ group.code|lower }} option{% if group.required %} <span class="text-error">(required)</span>{% endif %}
+                {% blocktranslate with code=group.code|lower %}Choose {{ code }} option{% endblocktranslate %}{% if group.required %} <span class="text-error">{% translate "(required)" %}</span>{% endif %}
               </div>
             </div>
-            <span class="badge badge-muted">Current: {{ group.selected_name }}</span>
+            <span class="badge badge-muted">{% blocktranslate with name=group.selected_name %}Current: {{ name }}{% endblocktranslate %}</span>
           </div>
 
           <div class="choice-card-grid">
@@ -56,7 +56,7 @@
                 <div class="choice-card-body">
                   <div class="choice-card-title">{{ opt.name }}</div>
                   <div class="choice-card-desc">{{ opt.description }}</div>
-                  <div class="choice-card-cost">{{ opt.cost }} VND</div>
+                  <div class="choice-card-cost">{{ opt.cost }} {% translate "VND" %}</div>
                 </div>
                 <div class="choice-card-check">
                   {% if opt.selected %}<i class="bi bi-check-lg"></i>{% endif %}
@@ -71,17 +71,17 @@
     <div class="learning-tip mb-6">
       <div class="learning-tip-icon"><i class="bi bi-lightbulb-fill"></i></div>
       <div class="learning-tip-body">
-        <h4>Design tip</h4>
-        <p>Match your attribute choices to your target segment's preferences. Fashion customers prefer premium materials, while Budget customers prioritize affordable options. Your fit score reflects how well your product matches each segment.</p>
+        <h4>{% translate "Design tip" %}</h4>
+        <p>{% translate "Match your attribute choices to your target segment's preferences. Fashion customers prefer premium materials, while Budget customers prioritize affordable options. Your fit score reflects how well your product matches each segment." %}</p>
       </div>
     </div>
 
     <div class="d-flex justify-end gap-3">
       <a href="{% url 'round_workspace' %}" class="btn btn-secondary">
-        <i class="bi bi-arrow-left"></i> Back
+        <i class="bi bi-arrow-left"></i> {% translate "Back" %}
       </a>
       <a href="{% url 'fit_score_review' %}" class="btn btn-primary">
-        Review fit score <i class="bi bi-arrow-right"></i>
+        {% translate "Review fit score" %} <i class="bi bi-arrow-right"></i>
       </a>
     </div>
   </div>
@@ -91,8 +91,8 @@
       {% include 'partials/fit_score.html' with scores=scores %}
     {% else %}
       <div class="card">
-        <div class="card-title mb-4">Fit score</div>
-        <p class="text-muted text-sm">Select all five attributes to see your fit score preview.</p>
+        <div class="card-title mb-4">{% translate "Fit score" %}</div>
+        <p class="text-muted text-sm">{% translate "Select all five attributes to see your fit score preview." %}</p>
       </div>
     {% endif %}
 
@@ -102,10 +102,10 @@
 
 <div class="sticky-bottom-bar">
   <a href="{% url 'round_workspace' %}" class="btn btn-secondary">
-    <i class="bi bi-arrow-left"></i> Back
+    <i class="bi bi-arrow-left"></i> {% translate "Back" %}
   </a>
   <a href="{% url 'fit_score_review' %}" class="btn btn-primary">
-    Continue <i class="bi bi-arrow-right"></i>
+    {% translate "Continue" %} <i class="bi bi-arrow-right"></i>
   </a>
 </div>
 {% endblock %}

@@ -1,28 +1,27 @@
 {% extends 'layouts/lecturer_layout.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block page_title %}Audit log{% endblock %}
+{% block page_title %}{% translate "Audit log" %}{% endblock %}
 
 {% block content %}
 <div class="page-header">
-  <h1>Audit log</h1>
-  <p class="page-subtitle">Trace all significant actions across the simulation</p>
+  <h1>{% translate "Audit log" %}</h1>
+  <p class="page-subtitle">{% translate "Trace all significant actions across the simulation" %}</p>
 </div>
 
-<div class="card" x-data="{ tab: 'events' }">
-  <div class="tabs mb-4">
-    <nav class="tabs-nav" role="tablist">
-      <button class="tabs-tab" :class="{ 'tabs-tab-active': tab === 'events' }" @click="tab = 'events'" role="tab">
-        <i class="bi bi-lightning-charge-fill"></i> Domain Events
+  <div class="card" x-data="{ tab: 'events' }">
+    <nav class="pill-bar mb-4">
+      <button class="pill-btn" :class="{ active: tab === 'events' }" @click="tab = 'events'">
+        <i class="bi bi-lightning-charge-fill"></i> {% translate "Domain Events" %}
       </button>
-      <button class="tabs-tab" :class="{ 'tabs-tab-active': tab === 'audit' }" @click="tab = 'audit'" role="tab">
-        <i class="bi bi-journal-text"></i> Audit Log
+      <button class="pill-btn" :class="{ active: tab === 'audit' }" @click="tab = 'audit'">
+        <i class="bi bi-journal-text"></i> {% translate "Audit Log" %}
       </button>
-      <button class="tabs-tab" :class="{ 'tabs-tab-active': tab === 'actions' }" @click="tab = 'actions'" role="tab">
-        <i class="bi bi-person-badge-fill"></i> Facilitator Actions
+      <button class="pill-btn" :class="{ active: tab === 'actions' }" @click="tab = 'actions'">
+        <i class="bi bi-person-badge-fill"></i> {% translate "Facilitator Actions" %}
       </button>
     </nav>
-  </div>
 
   <div x-show="tab === 'events'">
     {% if events %}
@@ -31,12 +30,12 @@
         <table class="table">
           <thead>
             <tr>
-              <th>Event type</th>
-              <th>Aggregate</th>
-              <th>Actor</th>
-              <th>Session</th>
-              <th>Team</th>
-              <th>Occurred at</th>
+              <th>{% translate "Event type" %}</th>
+              <th>{% translate "Aggregate" %}</th>
+              <th>{% translate "Actor" %}</th>
+              <th>{% translate "Session" %}</th>
+              <th>{% translate "Team" %}</th>
+              <th>{% translate "Occurred at" %}</th>
             </tr>
           </thead>
           <tbody>
@@ -44,7 +43,7 @@
               <tr>
                 <td><span class="badge badge-info">{{ event.event_type }}</span></td>
                 <td class="text-sm">{{ event.aggregate_type }} #{{ event.aggregate_id }}</td>
-                <td>{{ event.actor.username|default:event.actor.display_name|default:'System' }}</td>
+                <td>{{ event.actor.username|default:event.actor.display_name|default:_('System') }}</td>
                 <td class="text-muted">{{ event.session.title|default:'—' }}</td>
                 <td class="text-muted">{{ event.team.display_label|default:'—' }}</td>
                 <td class="text-muted text-sm">{{ event.occurred_at|date:"M d, Y H:i:s" }}</td>
@@ -57,8 +56,8 @@
     {% else %}
     <div class="empty-state">
       <div class="empty-state-icon"><i class="bi bi-lightning-charge"></i></div>
-      <h4 class="empty-state-title">No domain events</h4>
-      <p class="empty-state-desc">Domain events will appear as simulation activity occurs.</p>
+      <h4 class="empty-state-title">{% translate "No domain events" %}</h4>
+      <p class="empty-state-desc">{% translate "Domain events will appear as simulation activity occurs." %}</p>
     </div>
     {% endif %}
   </div>
@@ -70,11 +69,11 @@
         <table class="table">
           <thead>
             <tr>
-              <th>Action</th>
-              <th>Target</th>
-              <th>Actor</th>
-              <th>Reason</th>
-              <th>Occurred at</th>
+              <th>{% translate "Action" %}</th>
+              <th>{% translate "Target" %}</th>
+              <th>{% translate "Actor" %}</th>
+              <th>{% translate "Reason" %}</th>
+              <th>{% translate "Occurred at" %}</th>
             </tr>
           </thead>
           <tbody>
@@ -82,7 +81,7 @@
               <tr>
                 <td><span class="badge badge-teal">{{ entry.action }}</span></td>
                 <td class="text-sm">{{ entry.target_type }} #{{ entry.target_id }}</td>
-                <td>{{ entry.actor.username|default:entry.actor.display_name|default:'System' }}</td>
+                <td>{{ entry.actor.username|default:entry.actor.display_name|default:_('System') }}</td>
                 <td class="text-sm text-muted max-w-xs">{{ entry.reason|truncatechars:80 }}</td>
                 <td class="text-muted text-sm">{{ entry.occurred_at|date:"M d, Y H:i:s" }}</td>
               </tr>
@@ -94,8 +93,8 @@
     {% else %}
     <div class="empty-state">
       <div class="empty-state-icon"><i class="bi bi-journal"></i></div>
-      <h4 class="empty-state-title">No audit entries</h4>
-      <p class="empty-state-desc">Audit log entries will appear as users interact with the system.</p>
+      <h4 class="empty-state-title">{% translate "No audit entries" %}</h4>
+      <p class="empty-state-desc">{% translate "Audit log entries will appear as users interact with the system." %}</p>
     </div>
     {% endif %}
   </div>
@@ -107,13 +106,13 @@
         <table class="table">
           <thead>
             <tr>
-              <th>Action type</th>
-              <th>Performed by</th>
-              <th>Session</th>
-              <th>Round</th>
-              <th>Target team</th>
-              <th>Reason</th>
-              <th>Performed at</th>
+              <th>{% translate "Action type" %}</th>
+              <th>{% translate "Performed by" %}</th>
+              <th>{% translate "Session" %}</th>
+              <th>{% translate "Round" %}</th>
+              <th>{% translate "Target team" %}</th>
+              <th>{% translate "Reason" %}</th>
+              <th>{% translate "Performed at" %}</th>
             </tr>
           </thead>
           <tbody>
@@ -135,8 +134,8 @@
     {% else %}
     <div class="empty-state">
       <div class="empty-state-icon"><i class="bi bi-person-badge"></i></div>
-      <h4 class="empty-state-title">No facilitator actions</h4>
-      <p class="empty-state-desc">Facilitator actions will appear as you manage simulations.</p>
+      <h4 class="empty-state-title">{% translate "No facilitator actions" %}</h4>
+      <p class="empty-state-desc">{% translate "Facilitator actions will appear as you manage simulations." %}</p>
     </div>
     {% endif %}
   </div>

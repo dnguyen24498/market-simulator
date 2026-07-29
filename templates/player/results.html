@@ -1,21 +1,21 @@
 {% extends 'layouts/player_layout.html' %}
-{% load static %}
+{% load static i18n %}
 
-{% block page_title %}Results{% endblock %}
+{% block page_title %}{% translate "Results" %}{% endblock %}
 
 {% block content %}
 <div class="page-results">
   <div class="page-header">
-    <h1>Round 1 results</h1>
-    <p class="page-subtitle">{% if submitted_at %}Submitted on {{ submitted_at|date:"F j, Y \a\t H:i" }}{% else %}Review your round 1 outcomes{% endif %}</p>
+    <h1>{% translate "Round 1 results" %}</h1>
+    <p class="page-subtitle">{% if submitted_at %}{% blocktranslate with date=submitted_at|date:"F j, Y \a\t H:i" %}Submitted on {{ date }}{% endblocktranslate %}{% else %}{% translate "Review your round 1 outcomes" %}{% endif %}</p>
   </div>
 
   {% if submitted_at %}
   <div class="alert alert-success mb-6">
     <div class="alert-icon"><i class="bi bi-check-circle-fill"></i></div>
     <div class="alert-body">
-      <div class="alert-title">Round 1 submitted</div>
-      <div>Your decisions have been received. Review the summary below for your product fit scores and financial position.</div>
+      <div class="alert-title">{% translate "Round 1 submitted" %}</div>
+      <div>{% translate "Your decisions have been received. Review the summary below for your product fit scores and financial position." %}</div>
     </div>
   </div>
   {% endif %}
@@ -23,7 +23,7 @@
   <div class="hero-panel mb-6">
     <div class="hero-body">
       <div class="hero-title">{{ request.user.display_name|default:request.user.username }}</div>
-      <div class="hero-subtitle">{{ company_fields.CompanyName|default:'Your Company' }} — Round 1 strategy submitted</div>
+      <div class="hero-subtitle">{% translate "Your Company" as default_company_name %}{% blocktranslate with name=company_fields.CompanyName|default:default_company_name %}{{ name }} — Round 1 strategy submitted{% endblocktranslate %}</div>
       <div class="hero-meta">
         {% if company_fields.CompanyName %}
         <span class="badge badge-teal">
@@ -34,7 +34,7 @@
     </div>
     <div class="hero-action">
       <a href="{% url 'player_dashboard' %}" class="btn btn-primary">
-        <i class="bi bi-grid-1x2-fill"></i> Back to dashboard
+        <i class="bi bi-grid-1x2-fill"></i> {% translate "Back to dashboard" %}
       </a>
     </div>
   </div>
@@ -43,7 +43,7 @@
     {% if best_fit_score %}
     <div class="card text-center">
       <div class="score-panel py-4">
-        <div class="metric-label">Best fit score</div>
+        <div class="metric-label">{% translate "Best fit score" %}</div>
         <div class="score-value">{{ best_fit_score|floatformat:1 }}%</div>
         <div class="score-label">{{ best_fit_segment|default:'—' }}</div>
       </div>
@@ -52,35 +52,35 @@
 
     <div class="card text-center">
       <div class="score-panel py-4">
-        <div class="metric-label">Available cash</div>
+        <div class="metric-label">{% translate "Available cash" %}</div>
         <div class="score-value" style="font-size:36px;">{{ available_cash|default:'420,000,000' }}</div>
-        <div class="score-label">VND</div>
+        <div class="score-label">{% translate "VND" %}</div>
       </div>
     </div>
 
     <div class="card text-center">
       <div class="score-panel py-4">
-        <div class="metric-label">Unit cost</div>
+        <div class="metric-label">{% translate "Unit cost" %}</div>
         <div class="score-value" style="font-size:36px;">{{ unit_cost|default:'—' }}</div>
-        <div class="score-label">VND per unit</div>
+        <div class="score-label">{% translate "VND per unit" %}</div>
       </div>
     </div>
   </div>
 
   {% if best_fit_score %}
   <div class="card mb-6 text-center py-4">
-    <h3 class="card-title mb-4">Fit score gauge</h3>
+    <h3 class="card-title mb-4">{% translate "Fit score gauge" %}</h3>
     <div style="max-width:280px; margin: 0 auto;">
       <canvas id="result-gauge" width="280" height="280" style="width:100%; height:auto;"></canvas>
     </div>
-    <p class="text-muted text-sm mt-3">{{ best_fit_segment }} segment alignment</p>
+    <p class="text-muted text-sm mt-3">{% blocktranslate with segment=best_fit_segment %}{{ segment }} segment alignment{% endblocktranslate %}</p>
   </div>
   {% else %}
   <div class="card mb-6">
     <div class="empty-state">
       <div class="empty-state-icon"><i class="bi bi-hourglass-split"></i></div>
-      <h4 class="empty-state-title">Score calculation pending</h4>
-      <p class="empty-state-desc">Your fit scores are being calculated. Results will appear once the facilitator processes your submission.</p>
+      <h4 class="empty-state-title">{% translate "Score calculation pending" %}</h4>
+      <p class="empty-state-desc">{% translate "Your fit scores are being calculated. Results will appear once the facilitator processes your submission." %}</p>
     </div>
   </div>
   {% endif %}
@@ -89,8 +89,8 @@
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">Product configuration</div>
-          <div class="card-subtitle">Your Round 1 product design</div>
+          <div class="card-title">{% translate "Product configuration" %}</div>
+          <div class="card-subtitle">{% translate "Your Round 1 product design" %}</div>
         </div>
       </div>
       {% if product_fields %}
@@ -106,7 +106,7 @@
       </div>
       {% else %}
       <div class="p-4 text-center">
-        <p class="text-muted">No product configured</p>
+        <p class="text-muted">{% translate "No product configured" %}</p>
       </div>
       {% endif %}
     </div>
@@ -114,8 +114,8 @@
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">Company profile</div>
-          <div class="card-subtitle">Your company identity and strategy</div>
+          <div class="card-title">{% translate "Company profile" %}</div>
+          <div class="card-subtitle">{% translate "Your company identity and strategy" %}</div>
         </div>
       </div>
       {% if company_fields %}
@@ -131,7 +131,7 @@
       </div>
       {% else %}
       <div class="p-4 text-center">
-        <p class="text-muted">No company profile configured</p>
+        <p class="text-muted">{% translate "No company profile configured" %}</p>
       </div>
       {% endif %}
     </div>
@@ -140,28 +140,28 @@
   <div class="card mb-6">
     <div class="card-header">
       <div>
-        <div class="card-title">Financial summary</div>
-        <div class="card-subtitle">Your capital position after Round 1 commitments</div>
+        <div class="card-title">{% translate "Financial summary" %}</div>
+        <div class="card-subtitle">{% translate "Your capital position after Round 1 commitments" %}</div>
       </div>
     </div>
     <div class="financial-summary p-4">
       <div class="financial-row">
-        <span class="financial-label">Opening capital</span>
-        <span class="financial-value">500,000,000 VND</span>
+        <span class="financial-label">{% translate "Opening capital" %}</span>
+        <span class="financial-value">500,000,000 {% translate "VND" %}</span>
       </div>
       <div class="financial-row">
-        <span class="financial-label">Committed costs</span>
-        <span class="financial-value">{% if committed_costs and committed_costs != '0' %}-{{ committed_costs }}{% else %}—{% endif %} VND</span>
+        <span class="financial-label">{% translate "Committed costs" %}</span>
+        <span class="financial-value">{% if committed_costs and committed_costs != '0' %}-{{ committed_costs }}{% else %}—{% endif %} {% translate "VND" %}</span>
       </div>
       {% if unit_cost and unit_cost != '—' %}
       <div class="financial-row">
-        <span class="financial-label">Unit product cost</span>
-        <span class="financial-value">{{ unit_cost }} VND</span>
+        <span class="financial-label">{% translate "Unit product cost" %}</span>
+        <span class="financial-value">{{ unit_cost }} {% translate "VND" %}</span>
       </div>
       {% endif %}
       <div class="financial-row total">
-        <span class="financial-label">Available cash</span>
-        <span class="financial-value">{{ available_cash|default:'420,000,000' }} VND</span>
+        <span class="financial-label">{% translate "Available cash" %}</span>
+        <span class="financial-value">{{ available_cash|default:'420,000,000' }} {% translate "VND" %}</span>
       </div>
     </div>
   </div>
@@ -169,8 +169,8 @@
   <div class="learning-tip">
     <div class="learning-tip-icon"><i class="bi bi-lightbulb-fill"></i></div>
     <div class="learning-tip-body">
-      <h4>Looking ahead</h4>
-      <p>Your remaining capital will be available for production, marketing, and expansion in future rounds. Consider how your product fit score and target segment strategy will evolve as the market dynamics change.</p>
+      <h4>{% translate "Looking ahead" %}</h4>
+      <p>{% translate "Your remaining capital will be available for production, marketing, and expansion in future rounds. Consider how your product fit score and target segment strategy will evolve as the market dynamics change." %}</p>
     </div>
   </div>
 </div>

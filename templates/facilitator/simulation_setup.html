@@ -1,61 +1,62 @@
 {% extends 'layouts/lecturer_layout.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block page_title %}Simulation setup{% endblock %}
+{% block page_title %}{% translate "Simulation setup" %}{% endblock %}
 
 {% block content %}
 <div class="page-header">
-  <h1>Simulation setup</h1>
-  <p class="page-subtitle">Create and configure a new simulation session</p>
+  <h1>{% translate "Simulation setup" %}</h1>
+  <p class="page-subtitle">{% translate "Create and configure a new simulation session" %}</p>
 </div>
 
 <div class="card max-w-xl">
-  <div class="card-title mb-4">Create new simulation</div>
+  <div class="card-title mb-4">{% translate "Create new simulation" %}</div>
   <form>
     <div class="form-group">
-      <label class="form-label">Title <span class="required">*</span></label>
-      <input type="text" class="form-control" placeholder="e.g. Fall 2026 Market Simulation">
-      <div class="form-help">A descriptive name for your simulation session.</div>
+      <label class="form-label">{% translate "Title" %} <span class="required">*</span></label>
+      <input type="text" class="form-control" placeholder="{% translate 'e.g. Fall 2026 Market Simulation' %}">
+      <div class="form-help">{% translate "A descriptive name for your simulation session." %}</div>
     </div>
 
     <div class="form-group">
-      <label class="form-label">Simulation template <span class="required">*</span></label>
+      <label class="form-label">{% translate "Simulation template" %} <span class="required">*</span></label>
       <select class="form-control">
-        <option>Footwear Market Simulation — Round 1</option>
+        <option>{% translate "Footwear Market Simulation — Round 1" %}</option>
       </select>
-      <div class="form-help">Select the simulation template to use for this session.</div>
+      <div class="form-help">{% translate "Select the simulation template to use for this session." %}</div>
     </div>
 
     <div class="form-row">
       <div class="form-group">
-        <label class="form-label">Maximum teams</label>
+        <label class="form-label">{% translate "Maximum teams" %}</label>
         <input type="number" class="form-control" value="8" min="2" max="20">
       </div>
       <div class="form-group">
-        <label class="form-label">Members per team</label>
+        <label class="form-label">{% translate "Members per team" %}</label>
         <input type="number" class="form-control" value="6" min="1" max="10">
       </div>
     </div>
 
     <div class="form-group">
-      <label class="form-label">Dataset version</label>
+      <label class="form-label">{% translate "Dataset version" %}</label>
       <select class="form-control">
-        <option>v1.0 — Default Round 1 Dataset</option>
+        <option>{% translate "v1.0 — Default Round 1 Dataset" %}</option>
       </select>
     </div>
 
     <div class="form-group">
-      <label class="form-label">Ruleset version</label>
+      <label class="form-label">{% translate "Ruleset version" %}</label>
       <select class="form-control">
-        <option>v1.0 — Default Round 1 Rules</option>
+        <option>{% translate "v1.0 — Default Round 1 Rules" %}</option>
       </select>
     </div>
 
     <div class="d-flex gap-3 mt-4">
       <button type="submit" class="btn btn-primary">
-        <i class="bi bi-plus-lg"></i> Create simulation
+        <i class="bi bi-plus-lg"></i> {% translate "Create simulation" %}
       </button>
-      <a href="{% url 'facilitator_simulation_list' %}" class="btn btn-secondary">Cancel</a>
+      <a href="{% url 'facilitator_simulation_list' %}" class="btn btn-secondary">{% translate "Cancel" %}</a>
     </div>
   </form>
 </div>

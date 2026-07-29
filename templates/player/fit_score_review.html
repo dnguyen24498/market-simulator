@@ -1,19 +1,19 @@
 {% extends 'layouts/player_layout.html' %}
-{% load static %}
+{% load static i18n %}
 
-{% block page_title %}Fit score review{% endblock %}
+{% block page_title %}{% translate "Fit score review" %}{% endblock %}
 
 {% block content %}
 <div class="workspace-layout">
   <div class="card card-sm">
-    <div class="card-title mb-4" style="font-size:14px;">Round 1 steps</div>
+    <div class="card-title mb-4" style="font-size:14px;">{% translate "Round 1 steps" %}</div>
     {% include 'components/stepper/step_navigator.html' %}
   </div>
 
   <div class="page-fit-score">
     <div class="page-header">
-      <h1>Fit score review</h1>
-      <p class="page-subtitle">Analyze how well your product design matches each customer segment</p>
+      <h1>{% translate "Fit score review" %}</h1>
+      <p class="page-subtitle">{% translate "Analyze how well your product design matches each customer segment" %}</p>
     </div>
 
     {% include 'partials/autosave_status.html' with saved=saved %}
@@ -22,8 +22,8 @@
       <div class="alert alert-info">
         <div class="alert-icon"><i class="bi bi-info-circle-fill"></i></div>
         <div class="alert-body">
-          <div class="alert-title">How fit scores work</div>
-          <div>Fit scores range from 0.0 to 1.0 and measure how well your product attributes match each segment's preferences. A higher score means better alignment. Your target segment is highlighted.</div>
+          <div class="alert-title">{% translate "How fit scores work" %}</div>
+          <div>{% translate "Fit scores range from 0.0 to 1.0 and measure how well your product attributes match each segment's preferences. A higher score means better alignment. Your target segment is highlighted." %}</div>
         </div>
       </div>
     </div>
@@ -39,7 +39,7 @@
             <div class="progress-bar-fill {% if score.is_target %}teal{% endif %}" style="width:{% widthratio score.display_score 1 100 %}%"></div>
           </div>
           {% if score.is_target %}
-            <span class="badge badge-primary">Target segment</span>
+            <span class="badge badge-primary">{% translate "Target segment" %}</span>
           {% endif %}
         </div>
       {% endfor %}
@@ -47,14 +47,14 @@
 
     {% if fit_scores %}
     <div class="card mb-4">
-      <div class="card-title mb-4">Fit score comparison</div>
+      <div class="card-title mb-4">{% translate "Fit score comparison" %}</div>
       <div style="height:240px;">
         <canvas id="fit-score-chart"></canvas>
       </div>
     </div>
 
     <div class="card mt-4 mb-4">
-      <div class="card-header"><h3 class="card-title">Segment performance radar</h3></div>
+      <div class="card-header"><h3 class="card-title">{% translate "Segment performance radar" %}</h3></div>
       <div style="height: 320px; max-width: 500px; margin: 0 auto; padding: 16px;">
         <canvas id="radar-chart"></canvas>
       </div>
@@ -63,17 +63,17 @@
 
     {% if contribution_rows %}
     <div class="card mb-6">
-      <div class="card-title mb-4">Attribute contribution matrix</div>
+      <div class="card-title mb-4">{% translate "Attribute contribution matrix" %}</div>
       <div class="table-card">
         <div class="table-responsive-wrap">
           <table class="contribution-matrix">
           <thead>
             <tr>
-              <th>Group</th>
-              <th>Option</th>
-              <th>Fashion</th>
-              <th>Sport</th>
-              <th>Budget</th>
+              <th>{% translate "Group" %}</th>
+              <th>{% translate "Option" %}</th>
+              <th>{% translate "Fashion" %}</th>
+              <th>{% translate "Sport" %}</th>
+              <th>{% translate "Budget" %}</th>
             </tr>
           </thead>
           <tbody>
@@ -117,17 +117,17 @@
     <div class="learning-tip mb-6">
       <div class="learning-tip-icon"><i class="bi bi-lightbulb-fill"></i></div>
       <div class="learning-tip-body">
-        <h4>Interpreting your fit score</h4>
-        <p>Each attribute contributes equally to your fit score. A score of 1.0 means perfect alignment. Scores above 0.7 are strong, while scores below 0.4 suggest your product may not appeal to that segment. Focus on your target segment but be aware of cross-segment appeal.</p>
+        <h4>{% translate "Interpreting your fit score" %}</h4>
+        <p>{% translate "Each attribute contributes equally to your fit score. A score of 1.0 means perfect alignment. Scores above 0.7 are strong, while scores below 0.4 suggest your product may not appeal to that segment. Focus on your target segment but be aware of cross-segment appeal." %}</p>
       </div>
     </div>
 
     <div class="d-flex justify-end gap-3">
       <a href="{% url 'product_design' %}" class="btn btn-secondary">
-        <i class="bi bi-arrow-left"></i> Back to design
+        <i class="bi bi-arrow-left"></i> {% translate "Back to design" %}
       </a>
       <a href="{% url 'store_selection' %}" class="btn btn-primary">
-        Continue to store selection <i class="bi bi-arrow-right"></i>
+        {% translate "Continue to store selection" %} <i class="bi bi-arrow-right"></i>
       </a>
     </div>
   </div>

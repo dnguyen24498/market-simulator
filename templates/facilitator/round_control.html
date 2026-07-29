@@ -1,12 +1,13 @@
 {% extends 'layouts/lecturer_layout.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block page_title %}Round control{% endblock %}
+{% block page_title %}{% translate "Round control" %}{% endblock %}
 
 {% block content %}
 <div class="page-header">
-  <h1>Round control</h1>
-  <p class="page-subtitle">Manage the active round state and processing</p>
+  <h1>{% translate "Round control" %}</h1>
+  <p class="page-subtitle">{% translate "Manage the active round state and processing" %}</p>
 </div>
 
 {% if session_rounds %}
@@ -16,11 +17,11 @@
       <table class="table">
         <thead>
           <tr>
-            <th>Session</th>
-            <th>Round</th>
-            <th>Title</th>
-            <th>Status</th>
-            <th>Teams</th>
+            <th>{% translate "Session" %}</th>
+            <th>{% translate "Round" %}</th>
+            <th>{% translate "Title" %}</th>
+            <th>{% translate "Status" %}</th>
+            <th>{% translate "Teams" %}</th>
             <th></th>
           </tr>
         </thead>
@@ -53,23 +54,25 @@
               </td>
               <td>
                 <span class="text-sm">
-                  <span class="text-teal fw-semibold">{{ sr.submitted_teams }}</span> submitted,
-                  <span class="text-muted">{{ sr.open_teams }}</span> open
-                  of {{ sr.total_teams }}
+                  {% blocktranslate with submitted=sr.submitted_teams open=sr.open_teams total=sr.total_teams trimmed %}
+                    <span class="text-teal fw-semibold">{{ submitted }}</span> submitted,
+                    <span class="text-muted">{{ open }}</span> open
+                    of {{ total }}
+                  {% endblocktranslate %}
                 </span>
               </td>
               <td>
                 <div class="d-flex gap-2">
                   {% if sr.status == 'OPEN' %}
-                    <button class="btn btn-secondary btn-sm">Lock</button>
+                    <button class="btn btn-secondary btn-sm">{% translate "Lock" %}</button>
                   {% endif %}
                   {% if sr.status == 'LOCKED' %}
-                    <button class="btn btn-primary btn-sm">Calculate</button>
+                    <button class="btn btn-primary btn-sm">{% translate "Calculate" %}</button>
                   {% endif %}
                   {% if sr.status == 'CALCULATED' %}
-                    <button class="btn btn-teal btn-sm">Publish</button>
+                    <button class="btn btn-teal btn-sm">{% translate "Publish" %}</button>
                   {% endif %}
-                  <button class="btn btn-tertiary btn-sm">View</button>
+                  <button class="btn btn-tertiary btn-sm">{% translate "View" %}</button>
                 </div>
               </td>
             </tr>
@@ -83,9 +86,9 @@
 <div class="card">
   <div class="empty-state">
     <div class="empty-state-icon"><i class="bi bi-play-circle"></i></div>
-    <h4 class="empty-state-title">No rounds configured</h4>
-    <p class="empty-state-desc">Configure rounds for your simulation sessions to get started.</p>
-    <a href="{% url 'facilitator_round_configuration' %}" class="btn btn-primary btn-sm">Configure rounds</a>
+    <h4 class="empty-state-title">{% translate "No rounds configured" %}</h4>
+    <p class="empty-state-desc">{% translate "Configure rounds for your simulation sessions to get started." %}</p>
+    <a href="{% url 'facilitator_round_configuration' %}" class="btn btn-primary btn-sm">{% translate "Configure rounds" %}</a>
   </div>
 </div>
 {% endif %}

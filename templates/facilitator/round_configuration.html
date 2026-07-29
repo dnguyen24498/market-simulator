@@ -1,96 +1,97 @@
 {% extends 'layouts/lecturer_layout.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block page_title %}Round configuration{% endblock %}
+{% block page_title %}{% translate "Round configuration" %}{% endblock %}
 
 {% block content %}
 <div class="page-header">
-  <h1>Round configuration</h1>
-  <p class="page-subtitle">Configure round steps, visibility, and settings</p>
+  <h1>{% translate "Round configuration" %}</h1>
+  <p class="page-subtitle">{% translate "Configure round steps, visibility, and settings" %}</p>
 </div>
 
 <div class="card max-w-xl mb-6">
-  <div class="card-title mb-4">Round settings</div>
+  <div class="card-title mb-4">{% translate "Round settings" %}</div>
   <form>
     <div class="form-group">
-      <label class="form-label">Round status</label>
+      <label class="form-label">{% translate "Round status" %}</label>
       <select class="form-control">
-        <option selected>Open</option>
-        <option>Locked</option>
-        <option>Closed</option>
+        <option selected>{% translate "Open" %}</option>
+        <option>{% translate "Locked" %}</option>
+        <option>{% translate "Closed" %}</option>
       </select>
     </div>
 
     <div class="form-group">
-      <label class="form-label">Submission deadline</label>
+      <label class="form-label">{% translate "Submission deadline" %}</label>
       <input type="datetime-local" class="form-control">
     </div>
 
     <div class="form-group">
       <label class="d-flex items-center gap-2">
-        <input type="checkbox"> Require all steps for submission
+        <input type="checkbox"> {% translate "Require all steps for submission" %}
       </label>
     </div>
 
     <div class="form-group">
       <label class="d-flex items-center gap-2">
-        <input type="checkbox" checked> Enable store location selection
+        <input type="checkbox" checked> {% translate "Enable store location selection" %}
       </label>
     </div>
 
     <div class="d-flex gap-3 mt-4">
-      <button type="submit" class="btn btn-primary">Save configuration</button>
-      <button type="button" class="btn btn-secondary">Reset</button>
+      <button type="submit" class="btn btn-primary">{% translate "Save configuration" %}</button>
+      <button type="button" class="btn btn-secondary">{% translate "Reset" %}</button>
     </div>
   </form>
 </div>
 
 <div class="card max-w-xl">
-  <div class="card-title mb-4">Step ordering</div>
+  <div class="card-title mb-4">{% translate "Step ordering" %}</div>
   <div class="step-nav">
     <div class="step-nav-item completed">
       <div class="step-number"><i class="bi bi-check-lg"></i></div>
-      <div class="step-body"><div class="step-title">Market overview</div></div>
+      <div class="step-body"><div class="step-title">{% translate "Market overview" %}</div></div>
     </div>
     <div class="step-connector"></div>
     <div class="step-nav-item completed">
       <div class="step-number"><i class="bi bi-check-lg"></i></div>
-      <div class="step-body"><div class="step-title">Company identity</div></div>
+      <div class="step-body"><div class="step-title">{% translate "Company identity" %}</div></div>
     </div>
     <div class="step-connector"></div>
     <div class="step-nav-item active">
       <div class="step-number">3</div>
-      <div class="step-body"><div class="step-title">Target segment</div></div>
+      <div class="step-body"><div class="step-title">{% translate "Target segment" %}</div></div>
     </div>
     <div class="step-connector"></div>
     <div class="step-nav-item">
       <div class="step-number">4</div>
-      <div class="step-body"><div class="step-title">Customer needs</div></div>
+      <div class="step-body"><div class="step-title">{% translate "Customer needs" %}</div></div>
     </div>
     <div class="step-connector"></div>
     <div class="step-nav-item">
       <div class="step-number">5</div>
-      <div class="step-body"><div class="step-title">Product design</div></div>
+      <div class="step-body"><div class="step-title">{% translate "Product design" %}</div></div>
     </div>
     <div class="step-connector"></div>
     <div class="step-nav-item">
       <div class="step-number">6</div>
-      <div class="step-body"><div class="step-title">Fit score evaluation</div></div>
+      <div class="step-body"><div class="step-title">{% translate "Fit score evaluation" %}</div></div>
     </div>
     <div class="step-connector"></div>
     <div class="step-nav-item">
       <div class="step-number">7</div>
-      <div class="step-body"><div class="step-title">Sales location</div></div>
+      <div class="step-body"><div class="step-title">{% translate "Sales location" %}</div></div>
     </div>
     <div class="step-connector"></div>
     <div class="step-nav-item">
       <div class="step-number">8</div>
-      <div class="step-body"><div class="step-title">Initial capital</div></div>
+      <div class="step-body"><div class="step-title">{% translate "Initial capital" %}</div></div>
     </div>
     <div class="step-connector"></div>
     <div class="step-nav-item">
       <div class="step-number">9</div>
-      <div class="step-body"><div class="step-title">Review and submit</div></div>
+      <div class="step-body"><div class="step-title">{% translate "Review and submit" %}</div></div>
     </div>
   </div>
 </div>

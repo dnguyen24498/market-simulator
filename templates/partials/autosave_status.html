@@ -1,7 +1,8 @@
+{% load i18n %}
 <div class="autosave-status {% if saved %}saved{% else %}saving{% endif %}" data-save-status>
   {% if saved %}
-    <i class="bi bi-check-lg"></i> Saved
+    <i class="bi bi-check-lg"></i> {% translate "Saved" %}
   {% else %}
-    <i class="bi bi-arrow-repeat"></i> Unsaved changes
+    <i class="bi bi-arrow-repeat"></i> {% translate "Unsaved changes" %}
   {% endif %}
 </div>

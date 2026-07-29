@@ -1,21 +1,22 @@
 {% extends 'layouts/lecturer_layout.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block page_title %}Result review{% endblock %}
+{% block page_title %}{% translate "Result review" %}{% endblock %}
 
 {% block content %}
 <div class="page-header">
   <div class="d-flex justify-between items-center">
     <div>
-      <h1>Result review</h1>
-      <p class="page-subtitle">Review and publish simulation results</p>
+      <h1>{% translate "Result review" %}</h1>
+      <p class="page-subtitle">{% translate "Review and publish simulation results" %}</p>
     </div>
     <div class="d-flex gap-3">
       <button class="btn btn-primary">
-        <i class="bi bi-calculator-fill"></i> Calculate results
+        <i class="bi bi-calculator-fill"></i> {% translate "Calculate results" %}
       </button>
       <button class="btn btn-teal">
-        <i class="bi bi-megaphone-fill"></i> Publish results
+        <i class="bi bi-megaphone-fill"></i> {% translate "Publish results" %}
       </button>
     </div>
   </div>
@@ -28,13 +29,13 @@
       <table class="table">
         <thead>
           <tr>
-            <th>Team</th>
-            <th>Round</th>
-            <th>Revision</th>
-            <th>Status</th>
-            <th>Submitted by</th>
-            <th>Submitted at</th>
-            <th>Best fit score</th>
+            <th>{% translate "Team" %}</th>
+            <th>{% translate "Round" %}</th>
+            <th>{% translate "Revision" %}</th>
+            <th>{% translate "Status" %}</th>
+            <th>{% translate "Submitted by" %}</th>
+            <th>{% translate "Submitted at" %}</th>
+            <th>{% translate "Best fit score" %}</th>
           </tr>
         </thead>
         <tbody>
@@ -64,7 +65,7 @@
                 {% if sub.best_fit is not None %}
                   <span class="tabular-nums fw-semibold">{{ sub.best_fit|floatformat:4 }}</span>
                 {% else %}
-                  <span class="text-muted">—</span>
+                  <span class="text-muted">{% translate "—" %}</span>
                 {% endif %}
               </td>
             </tr>
@@ -78,8 +79,8 @@
 <div class="card">
   <div class="empty-state">
     <div class="empty-state-icon"><i class="bi bi-clipboard-data"></i></div>
-    <h4 class="empty-state-title">No submissions found</h4>
-    <p class="empty-state-desc">Team submissions will appear here once teams submit their round decisions.</p>
+    <h4 class="empty-state-title">{% translate "No submissions found" %}</h4>
+    <p class="empty-state-desc">{% translate "Team submissions will appear here once teams submit their round decisions." %}</p>
   </div>
 </div>
 {% endif %}

@@ -5,4 +5,5 @@ from apps.accounts import views
 urlpatterns = [
     path('login/', views.LoginView.as_view(), name='login'),
     path('logout/', views.LogoutView.as_view(), name='logout'),
+    path('set-language/', views.SetLanguageView.as_view(), name='set_language'),
 ]

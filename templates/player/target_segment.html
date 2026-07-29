@@ -1,19 +1,20 @@
 {% extends 'layouts/player_layout.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block page_title %}Target segment{% endblock %}
+{% block page_title %}{% translate "Target segment" %}{% endblock %}
 
 {% block content %}
 <div class="workspace-layout">
   <div class="card card-sm">
-    <div class="card-title mb-4" style="font-size:14px;">Round 1 steps</div>
+    <div class="card-title mb-4" style="font-size:14px;">{% translate "Round 1 steps" %}</div>
     {% include 'components/stepper/step_navigator.html' %}
   </div>
 
   <div class="page-target-segment">
     <div class="page-header">
-      <h1>Target segment</h1>
-      <p class="page-subtitle">Select the customer segment your company will target</p>
+      <h1>{% translate "Target segment" %}</h1>
+      <p class="page-subtitle">{% translate "Select the customer segment your company will target" %}</p>
     </div>
 
     {% include 'partials/autosave_status.html' with saved=saved %}
@@ -23,8 +24,8 @@
       <div class="alert alert-info">
         <div class="alert-icon"><i class="bi bi-info-circle-fill"></i></div>
         <div class="alert-body">
-          <div class="alert-title">Current selection</div>
-          <div>Your target segment is set to <strong>{{ selected_segment }}</strong>. You can change it below.</div>
+          <div class="alert-title">{% translate "Current selection" %}</div>
+          <div>{% blocktranslate %}Your target segment is set to <strong>{{ selected_segment }}</strong>. You can change it below.{% endblocktranslate %}</div>
         </div>
       </div>
     </div>
@@ -39,8 +40,8 @@
             <i class="bi bi-star-fill"></i>
           </div>
           <div class="choice-card-body">
-            <div class="choice-card-title">Fashion</div>
-            <div class="choice-card-desc">Style-conscious consumers who value design, premium materials, and brand appeal.</div>
+            <div class="choice-card-title">{% translate "Fashion" %}</div>
+            <div class="choice-card-desc">{% translate "Style-conscious consumers who value design, premium materials, and brand appeal." %}</div>
           </div>
           <div class="choice-card-check">
             {% if selected_segment == 'FASHION' %}<i class="bi bi-check-lg"></i>{% endif %}
@@ -53,8 +54,8 @@
             <i class="bi bi-lightning-fill"></i>
           </div>
           <div class="choice-card-body">
-            <div class="choice-card-title">Sport</div>
-            <div class="choice-card-desc">Performance-oriented athletes who prioritize cushioning, durability, and technical features.</div>
+            <div class="choice-card-title">{% translate "Sport" %}</div>
+            <div class="choice-card-desc">{% translate "Performance-oriented athletes who prioritize cushioning, durability, and technical features." %}</div>
           </div>
           <div class="choice-card-check">
             {% if selected_segment == 'SPORT' %}<i class="bi bi-check-lg"></i>{% endif %}
@@ -67,8 +68,8 @@
             <i class="bi bi-wallet-fill"></i>
           </div>
           <div class="choice-card-body">
-            <div class="choice-card-title">Budget</div>
-            <div class="choice-card-desc">Price-sensitive shoppers looking for affordable, practical footwear with good value.</div>
+            <div class="choice-card-title">{% translate "Budget" %}</div>
+            <div class="choice-card-desc">{% translate "Price-sensitive shoppers looking for affordable, practical footwear with good value." %}</div>
           </div>
           <div class="choice-card-check">
             {% if selected_segment == 'BUDGET' %}<i class="bi bi-check-lg"></i>{% endif %}
@@ -80,17 +81,17 @@
     <div class="learning-tip mb-6">
       <div class="learning-tip-icon"><i class="bi bi-lightbulb-fill"></i></div>
       <div class="learning-tip-body">
-        <h4>Choosing your segment</h4>
-        <p>Your target segment determines which customer preferences matter most to your product fit score. Each segment has distinct needs — Fashion customers value aesthetics and premium materials, Sport customers demand performance and durability, and Budget customers seek affordability and value. Align your product design with your chosen segment to maximize your fit score.</p>
+        <h4>{% translate "Choosing your segment" %}</h4>
+        <p>{% translate "Your target segment determines which customer preferences matter most to your product fit score. Each segment has distinct needs — Fashion customers value aesthetics and premium materials, Sport customers demand performance and durability, and Budget customers seek affordability and value. Align your product design with your chosen segment to maximize your fit score." %}</p>
       </div>
     </div>
 
     <div class="d-flex justify-end gap-3">
       <a href="{% url 'company_identity' %}" class="btn btn-secondary">
-        <i class="bi bi-arrow-left"></i> Back
+        <i class="bi bi-arrow-left"></i> {% translate "Back" %}
       </a>
       <a href="{% url 'customer_needs' %}" class="btn btn-primary">
-        Continue <i class="bi bi-arrow-right"></i>
+        {% translate "Continue" %} <i class="bi bi-arrow-right"></i>
       </a>
     </div>
   </div>

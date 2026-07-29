@@ -1,12 +1,13 @@
 {% extends 'layouts/player_layout.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block page_title %}Dashboard{% endblock %}
+{% block page_title %}{% translate "Dashboard" %}{% endblock %}
 
 {% block content %}
 <div class="page-dashboard">
   <div class="page-header">
-    <h1>Good {% if current_hour < 12 %}morning{% elif current_hour < 18 %}afternoon{% else %}evening{% endif %}, {{ request.user.display_name|default:request.user.username }}</h1>
+    <h1>{% translate "Good" %} {% if current_hour < 12 %}{% translate "morning" %}{% elif current_hour < 18 %}{% translate "afternoon" %}{% else %}{% translate "evening" %}{% endif %}, {{ request.user.display_name|default:request.user.username }}</h1>
     <p class="page-subtitle">{{ membership.team.session.title|default:'Market Simulator' }} — {{ team_label }}</p>
   </div>
 
@@ -14,8 +15,8 @@
     <div class="alert alert-success mb-6">
       <div class="alert-icon"><i class="bi bi-check-circle-fill"></i></div>
       <div class="alert-body">
-        <div class="alert-title">Round submitted</div>
-        <div>Your decisions have been submitted and are being reviewed. Submitted by {{ submitted_by }} on {{ submitted_at|date:"M j, Y \a\t H:i" }}.</div>
+        <div class="alert-title">{% translate "Round submitted" %}</div>
+        <div>{% blocktranslate with by=submitted_by at=submitted_at|date:"M j, Y \a\t H:i" %}Your decisions have been submitted and are being reviewed. Submitted by {{ by }} on {{ at }}.{% endblocktranslate %}</div>
       </div>
     </div>
   {% endif %}
@@ -23,7 +24,7 @@
   <div class="hero-panel mb-6">
     <div class="hero-body">
       <div class="hero-title">{{ round_label }}</div>
-      <div class="hero-subtitle">Make strategic decisions for your footwear company — from product design to store selection.</div>
+      <div class="hero-subtitle">{% translate "Make strategic decisions for your footwear company — from product design to store selection." %}</div>
       <div class="hero-meta">
         <span class="badge badge-teal">
           <i class="bi bi-building"></i> {{ company_name }}
@@ -33,7 +34,7 @@
         </span>
         {% if completed_steps and total_steps %}
           <span class="bold badge-amber">
-            <i class="bi bi-list-check"></i> {{ completed_steps }}/{{ total_steps }} steps
+            <i class="bi bi-list-check"></i> {{ completed_steps }}/{{ total_steps }} {% translate "steps" %}
           </span>
         {% endif %}
       </div>
@@ -42,11 +43,11 @@
       {% if not submitted %}
         <a href="{% url 'round_workspace' %}" class="btn btn-primary btn-lg">
           <i class="bi bi-play-fill"></i>
-          {% if completed_steps and completed_steps > 0 %}Continue round{% else %}Start round{% endif %}
+          {% if completed_steps and completed_steps > 0 %}{% translate "Continue round" %}{% else %}{% translate "Start round" %}{% endif %}
         </a>
       {% else %}
         <a href="{% url 'player_results' %}" class="btn btn-primary btn-lg">
-          <i class="bi bi-trophy-fill"></i> View results
+          <i class="bi bi-trophy-fill"></i> {% translate "View results" %}
         </a>
       {% endif %}
     </div>
@@ -54,12 +55,12 @@
 
   {% if completed_steps and total_steps %}
   <div class="card mb-6">
-    <div class="card-title mb-4">Round progress</div>
+    <div class="card-title mb-4">{% translate "Round progress" %}</div>
     <div class="progress-bar mb-3">
       <div class="progress-bar-fill{% if completed_steps == total_steps %} teal{% endif %}" style="width: {% widthratio completed_steps total_steps 100 %}%"></div>
     </div>
     <div class="d-flex justify-between">
-      <span class="text-sm text-muted">{{ completed_steps }} of {{ total_steps }} steps completed</span>
+      <span class="text-sm text-muted">{% blocktranslate with completed=completed_steps total=total_steps %}{{ completed }} of {{ total }} steps completed{% endblocktranslate %}</span>
       <span class="text-sm text-muted tabular-nums">{% widthratio completed_steps total_steps 100 %}%</span>
     </div>
   </div>
@@ -68,21 +69,21 @@
   <div class="grid-4 mb-6">
     <div class="card">
       <div class="metric-card">
-        <span class="metric-label">Available cash</span>
+        <span class="metric-label">{% translate "Available cash" %}</span>
         <span class="metric-value">{{ available_cash|default:'500,000,000' }} VND</span>
       </div>
     </div>
 
     <div class="card">
       <div class="metric-card">
-        <span class="metric-label">Committed costs</span>
+        <span class="metric-label">{% translate "Committed costs" %}</span>
         <span class="metric-value">{{ committed_costs|default:'0' }} VND</span>
       </div>
     </div>
 
     <div class="card">
       <div class="metric-card">
-        <span class="metric-label">Round progress</span>
+        <span class="metric-label">{% translate "Round progress" %}</span>
         <span class="metric-value">{{ completed_steps|default:'0' }}/{{ total_steps|default:'9' }}</span>
       </div>
     </div>
@@ -90,7 +91,7 @@
     {% if best_fit_score %}
     <div class="card">
       <div class="metric-card">
-        <span class="metric-label">Best fit score</span>
+        <span class="metric-label">{% translate "Best fit score" %}</span>
         <span class="metric-value">{{ best_fit_score|floatformat:1 }}%</span>
         <span class="text-sm text-muted">{{ best_fit_segment|default:'—' }}</span>
       </div>
@@ -98,7 +99,7 @@
     {% else %}
     <div class="card">
       <div class="metric-card">
-        <span class="metric-label">Company status</span>
+        <span class="metric-label">{% translate "Company status" %}</span>
         <span class="metric-value" style="font-size:18px;">{{ company_name|default:'—' }}</span>
         <span class="text-sm text-muted">{{ target_segment }}</span>
       </div>
@@ -108,41 +109,41 @@
 
   <div class="grid-2">
     <div class="card">
-      <div class="card-title mb-4">Round tasks</div>
+      <div class="card-title mb-4">{% translate "Round tasks" %}</div>
       <div class="d-flex flex-col gap-3">
         <div class="d-flex items-center gap-3">
           <i class="bi bi-check-circle-fill text-teal" style="font-size:18px;"></i>
           <div>
-            <div class="fw-semibold">Market overview</div>
-            <div class="text-sm text-muted">Review market segments and customer needs</div>
+            <div class="fw-semibold">{% translate "Market overview" %}</div>
+            <div class="text-sm text-muted">{% translate "Review market segments and customer needs" %}</div>
           </div>
         </div>
         <div class="d-flex items-center gap-3">
           <i class="bi bi-{% if completed_steps and completed_steps > 1 %}check-circle-fill text-teal{% else %}circle text-subtle{% endif %}" style="font-size:18px;"></i>
           <div>
-            <div class="fw-semibold">Company identity</div>
-            <div class="text-sm text-muted">Set your company name and target segment</div>
+            <div class="fw-semibold">{% translate "Company identity" %}</div>
+            <div class="text-sm text-muted">{% translate "Set your company name and target segment" %}</div>
           </div>
         </div>
         <div class="d-flex items-center gap-3">
           <i class="bi bi-{% if completed_steps and completed_steps > 3 %}check-circle-fill text-teal{% else %}circle text-subtle{% endif %}" style="font-size:18px;"></i>
           <div>
-            <div class="fw-semibold">Product design</div>
-            <div class="text-sm text-muted">Configure your footwear product</div>
+            <div class="fw-semibold">{% translate "Product design" %}</div>
+            <div class="text-sm text-muted">{% translate "Configure your footwear product" %}</div>
           </div>
         </div>
         <div class="d-flex items-center gap-3">
           <i class="bi bi-{% if completed_steps and completed_steps > 6 %}check-circle-fill text-teal{% else %}circle text-subtle{% endif %}" style="font-size:18px;"></i>
           <div>
-            <div class="fw-semibold">Store selection</div>
-            <div class="text-sm text-muted">Choose your sales location</div>
+            <div class="fw-semibold">{% translate "Store selection" %}</div>
+            <div class="text-sm text-muted">{% translate "Choose your sales location" %}</div>
           </div>
         </div>
         <div class="d-flex items-center gap-3">
           <i class="bi bi-{% if submitted %}check-circle-fill text-teal{% else %}circle text-subtle{% endif %}" style="font-size:18px;"></i>
           <div>
-            <div class="fw-semibold">Review and submit</div>
-            <div class="text-sm text-muted">Final review and submission</div>
+            <div class="fw-semibold">{% translate "Review and submit" %}</div>
+            <div class="text-sm text-muted">{% translate "Final review and submission" %}</div>
           </div>
         </div>
       </div>
@@ -150,23 +151,23 @@
 
     <div>
       <div class="card mb-4">
-        <div class="card-title mb-4">Company overview</div>
+        <div class="card-title mb-4">{% translate "Company overview" %}</div>
         <div class="dl">
           <div class="dl-item">
-            <span class="dl-label">Company name</span>
+            <span class="dl-label">{% translate "Company name" %}</span>
             <span class="dl-value">{{ company_name }}</span>
           </div>
           <div class="dl-item">
-            <span class="dl-label">Target segment</span>
+            <span class="dl-label">{% translate "Target segment" %}</span>
             <span class="dl-value">{{ target_segment }}</span>
           </div>
           <div class="dl-item">
-            <span class="dl-label">Opening capital</span>
+            <span class="dl-label">{% translate "Opening capital" %}</span>
             <span class="dl-value tabular-nums">{{ opening_capital|default:'500,000,000' }} VND</span>
           </div>
           {% if unit_cost %}
           <div class="dl-item">
-            <span class="dl-label">Unit cost</span>
+            <span class="dl-label">{% translate "Unit cost" %}</span>
             <span class="dl-value tabular-nums">{{ unit_cost }} VND</span>
           </div>
           {% endif %}
@@ -178,8 +179,8 @@
           <i class="bi bi-lightbulb-fill"></i>
         </div>
         <div class="learning-tip-body">
-          <h4>Getting started</h4>
-          <p>Review the market overview first, then set your company identity and target segment before designing your product. Each choice affects your fit score.</p>
+          <h4>{% translate "Getting started" %}</h4>
+          <p>{% translate "Review the market overview first, then set your company identity and target segment before designing your product. Each choice affects your fit score." %}</p>
         </div>
       </div>
     </div>

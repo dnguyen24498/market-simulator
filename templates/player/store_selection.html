@@ -1,19 +1,19 @@
 {% extends 'layouts/player_layout.html' %}
-{% load static %}
+{% load static i18n %}
 
-{% block page_title %}Store selection{% endblock %}
+{% block page_title %}{% translate "Store selection" %}{% endblock %}
 
 {% block content %}
 <div class="workspace-layout">
   <div class="card card-sm">
-    <div class="card-title mb-4" style="font-size:14px;">Round 1 steps</div>
+    <div class="card-title mb-4" style="font-size:14px;">{% translate "Round 1 steps" %}</div>
     {% include 'components/stepper/step_navigator.html' %}
   </div>
 
   <div class="page-store-selection">
     <div class="page-header">
-      <h1>Store location</h1>
-      <p class="page-subtitle">Select an initial sales location for your footwear business</p>
+      <h1>{% translate "Store location" %}</h1>
+      <p class="page-subtitle">{% translate "Select an initial sales location for your footwear business" %}</p>
     </div>
 
     {% include 'partials/autosave_status.html' with saved=saved %}
@@ -22,8 +22,8 @@
       <div class="alert alert-info">
         <div class="alert-icon"><i class="bi bi-info-circle-fill"></i></div>
         <div class="alert-body">
-          <div class="alert-title">Instructions</div>
-          <div>Choose one of the available store locations. Each location has different opening costs, recurring costs, and access to customer segments. You may select only one initial location.</div>
+          <div class="alert-title">{% translate "Instructions" %}</div>
+          <div>{% translate "Choose one of the available store locations. Each location has different opening costs, recurring costs, and access to customer segments. You may select only one initial location." %}</div>
         </div>
       </div>
     </div>
@@ -40,15 +40,15 @@
               </div>
               <div class="choice-card-body">
                 <div class="choice-card-title">{{ loc.city }}</div>
-                <div class="choice-card-desc">Reach {{ loc.customers }} potential customers in this market</div>
+                <div class="choice-card-desc">{% blocktranslate with customers=loc.customers %}Reach {{ customers }} potential customers in this market{% endblocktranslate %}</div>
                 <div class="d-flex flex-col gap-1 mt-3">
                   <div class="d-flex justify-between text-sm">
-                    <span class="text-muted">Opening cost</span>
-                    <span class="fw-semibold tabular-nums">{{ loc.opening_cost }} VND</span>
+                    <span class="text-muted">{% translate "Opening cost" %}</span>
+                    <span class="fw-semibold tabular-nums">{{ loc.opening_cost }} {% translate "VND" %}</span>
                   </div>
                   <div class="d-flex justify-between text-sm">
-                    <span class="text-muted">Monthly cost</span>
-                    <span class="fw-semibold tabular-nums">{{ loc.recurring_cost }} VND</span>
+                    <span class="text-muted">{% translate "Monthly cost" %}</span>
+                    <span class="fw-semibold tabular-nums">{{ loc.recurring_cost }} {% translate "VND" %}</span>
                   </div>
                 </div>
               </div>
@@ -59,7 +59,7 @@
           </label>
         {% empty %}
           <div class="card col-span-full">
-            <p class="text-muted">No store locations available.</p>
+            <p class="text-muted">{% translate "No store locations available." %}</p>
           </div>
         {% endfor %}
       </div>
@@ -68,17 +68,17 @@
     <div class="learning-tip mb-6">
       <div class="learning-tip-icon"><i class="bi bi-lightbulb-fill"></i></div>
       <div class="learning-tip-body">
-        <h4>Location strategy</h4>
-        <p>Consider the trade-off between opening cost and market access. Larger cities offer more customers but require higher investment. Your remaining capital will be used for production and other expenses in future rounds.</p>
+        <h4>{% translate "Location strategy" %}</h4>
+        <p>{% translate "Consider the trade-off between opening cost and market access. Larger cities offer more customers but require higher investment. Your remaining capital will be used for production and other expenses in future rounds." %}</p>
       </div>
     </div>
 
     <div class="d-flex justify-end gap-3">
       <a href="{% url 'product_design' %}" class="btn btn-secondary">
-        <i class="bi bi-arrow-left"></i> Back
+        <i class="bi bi-arrow-left"></i> {% translate "Back" %}
       </a>
       <a href="{% url 'fit_score_review' %}" class="btn btn-primary">
-        Continue to fit score <i class="bi bi-arrow-right"></i>
+        {% translate "Continue to fit score" %} <i class="bi bi-arrow-right"></i>
       </a>
     </div>
   </div>
@@ -90,10 +90,10 @@
 
 <div class="sticky-bottom-bar">
   <a href="{% url 'round_workspace' %}" class="btn btn-secondary">
-    <i class="bi bi-arrow-left"></i> Back
+    <i class="bi bi-arrow-left"></i> {% translate "Back" %}
   </a>
   <a href="{% url 'fit_score_review' %}" class="btn btn-primary">
-    Continue <i class="bi bi-arrow-right"></i>
+    {% translate "Continue" %} <i class="bi bi-arrow-right"></i>
   </a>
 </div>
 {% endblock %}
