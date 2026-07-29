@@ -1,0 +1,13 @@
+<div id="product-sidebar">
+  {% if scores %}
+    {% include 'partials/fit_score.html' with scores=scores %}
+  {% else %}
+    <div class="card">
+      <div class="card-title mb-4">Fit score</div>
+      <p class="text-muted text-sm">Select all five attributes to see your fit score preview.</p>
+    </div>
+  {% endif %}
+  <div class="mt-4">
+    {% include 'partials/financial_summary.html' %}
+  </div>
+</div>

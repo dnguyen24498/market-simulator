@@ -9,59 +9,136 @@
   <p class="page-subtitle">Trace all significant actions across the simulation</p>
 </div>
 
-<div class="card">
-  <div class="table-card">
-    <div class="table-responsive-wrap">
-      <table class="table">
-      <thead>
-        <tr>
-          <th>Timestamp</th>
-          <th>Action</th>
-          <th>Actor</th>
-          <th>Team</th>
-          <th>Details</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="text-muted text-sm">Jul 28, 2026 14:30</td>
-          <td><span class="badge badge-teal">Session created</span></td>
-          <td>admin</td>
-          <td class="text-muted">—</td>
-          <td class="text-sm text-muted">Demo Simulation — Q3 2026</td>
-        </tr>
-        <tr>
-          <td class="text-muted text-sm">Jul 28, 2026 14:31</td>
-          <td><span class="badge badge-primary">Team enrolled</span></td>
-          <td>player1</td>
-          <td>Team Alpha</td>
-          <td class="text-sm text-muted">Joined as Team Lead</td>
-        </tr>
-        <tr>
-          <td class="text-muted text-sm">Jul 28, 2026 14:45</td>
-          <td><span class="badge badge-success">Decision saved</span></td>
-          <td>player1</td>
-          <td>Team Alpha</td>
-          <td class="text-sm text-muted">Product design updated</td>
-        </tr>
-        <tr>
-          <td class="text-muted text-sm">Jul 28, 2026 15:00</td>
-          <td><span class="badge badge-success">Round submitted</span></td>
-          <td>player3</td>
-          <td>Team Gamma</td>
-          <td class="text-sm text-muted">Round 1 submission accepted</td>
-        </tr>
-      </tbody>
-    </table>
-    </div>
+<div class="card" x-data="{ tab: 'events' }">
+  <div class="tabs mb-4">
+    <nav class="tabs-nav" role="tablist">
+      <button class="tabs-tab" :class="{ 'tabs-tab-active': tab === 'events' }" @click="tab = 'events'" role="tab">
+        <i class="bi bi-lightning-charge-fill"></i> Domain Events
+      </button>
+      <button class="tabs-tab" :class="{ 'tabs-tab-active': tab === 'audit' }" @click="tab = 'audit'" role="tab">
+        <i class="bi bi-journal-text"></i> Audit Log
+      </button>
+      <button class="tabs-tab" :class="{ 'tabs-tab-active': tab === 'actions' }" @click="tab = 'actions'" role="tab">
+        <i class="bi bi-person-badge-fill"></i> Facilitator Actions
+      </button>
+    </nav>
   </div>
 
-  <div class="d-flex items-center justify-between mt-4">
-    <span class="text-sm text-muted">Showing 4 of 42 entries</span>
-    <div class="d-flex gap-2">
-      <button class="btn btn-secondary btn-sm" disabled>Previous</button>
-      <button class="btn btn-secondary btn-sm">Next</button>
+  <div x-show="tab === 'events'">
+    {% if events %}
+    <div class="table-card">
+      <div class="table-responsive-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Event type</th>
+              <th>Aggregate</th>
+              <th>Actor</th>
+              <th>Session</th>
+              <th>Team</th>
+              <th>Occurred at</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for event in events %}
+              <tr>
+                <td><span class="badge badge-info">{{ event.event_type }}</span></td>
+                <td class="text-sm">{{ event.aggregate_type }} #{{ event.aggregate_id }}</td>
+                <td>{{ event.actor.username|default:event.actor.display_name|default:'System' }}</td>
+                <td class="text-muted">{{ event.session.title|default:'—' }}</td>
+                <td class="text-muted">{{ event.team.display_label|default:'—' }}</td>
+                <td class="text-muted text-sm">{{ event.occurred_at|date:"M d, Y H:i:s" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-state-icon"><i class="bi bi-lightning-charge"></i></div>
+      <h4 class="empty-state-title">No domain events</h4>
+      <p class="empty-state-desc">Domain events will appear as simulation activity occurs.</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div x-show="tab === 'audit'">
+    {% if audit_entries %}
+    <div class="table-card">
+      <div class="table-responsive-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Action</th>
+              <th>Target</th>
+              <th>Actor</th>
+              <th>Reason</th>
+              <th>Occurred at</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for entry in audit_entries %}
+              <tr>
+                <td><span class="badge badge-teal">{{ entry.action }}</span></td>
+                <td class="text-sm">{{ entry.target_type }} #{{ entry.target_id }}</td>
+                <td>{{ entry.actor.username|default:entry.actor.display_name|default:'System' }}</td>
+                <td class="text-sm text-muted max-w-xs">{{ entry.reason|truncatechars:80 }}</td>
+                <td class="text-muted text-sm">{{ entry.occurred_at|date:"M d, Y H:i:s" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-state-icon"><i class="bi bi-journal"></i></div>
+      <h4 class="empty-state-title">No audit entries</h4>
+      <p class="empty-state-desc">Audit log entries will appear as users interact with the system.</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div x-show="tab === 'actions'">
+    {% if facilitator_actions %}
+    <div class="table-card">
+      <div class="table-responsive-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Action type</th>
+              <th>Performed by</th>
+              <th>Session</th>
+              <th>Round</th>
+              <th>Target team</th>
+              <th>Reason</th>
+              <th>Performed at</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for action in facilitator_actions %}
+              <tr>
+                <td><span class="badge badge-amber">{{ action.action_type }}</span></td>
+                <td>{{ action.performed_by.display_name }}</td>
+                <td class="text-muted">{{ action.session.title }}</td>
+                <td class="text-muted">{{ action.session_round.round_definition.title|default:'—' }}</td>
+                <td class="text-muted">{{ action.target_team.display_label|default:'—' }}</td>
+                <td class="text-sm text-muted max-w-xs">{{ action.reason|truncatechars:80 }}</td>
+                <td class="text-muted text-sm">{{ action.performed_at|date:"M d, Y H:i:s" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-state-icon"><i class="bi bi-person-badge"></i></div>
+      <h4 class="empty-state-title">No facilitator actions</h4>
+      <p class="empty-state-desc">Facilitator actions will appear as you manage simulations.</p>
+    </div>
+    {% endif %}
   </div>
 </div>
 {% endblock %}

@@ -3,6 +3,7 @@ from django.db import models
 
 class PlatformRole(models.TextChoices):
     PLATFORM_ADMIN = 'PLATFORM_ADMIN', 'Platform Admin'
+    MANAGER = 'MANAGER', 'Manager'
     FACILITATOR = 'FACILITATOR', 'Facilitator'
     OBSERVER = 'OBSERVER', 'Observer'
 

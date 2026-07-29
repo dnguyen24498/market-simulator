@@ -52,6 +52,13 @@
         <canvas id="fit-score-chart"></canvas>
       </div>
     </div>
+
+    <div class="card mt-4 mb-4">
+      <div class="card-header"><h3 class="card-title">Segment performance radar</h3></div>
+      <div style="height: 320px; max-width: 500px; margin: 0 auto; padding: 16px;">
+        <canvas id="radar-chart"></canvas>
+      </div>
+    </div>
     {% endif %}
 
     {% if contribution_rows %}
@@ -74,12 +81,11 @@
               <tr>
                 <td class="fw-semibold">{{ row.group }}</td>
                 <td class="text-muted">{{ row.option }}</td>
-                {% for seg in row.fashion|default:0|add:0|stringformat:".3f"|slice:":0" %}{% endfor %}
                 <td>
                   <div class="d-flex items-center gap-2">
                     <span class="tabular-nums text-sm">{{ row.fashion|floatformat:3 }}</span>
                     <div class="contribution-bar flex-1">
-                      <div class="contribution-bar-fill" style="width:{{ row.fashion|floatformat:0 }}%"></div>
+                      <div class="contribution-bar-fill" style="width:{% widthratio row.fashion 1 100 %}%"></div>
                     </div>
                   </div>
                 </td>
@@ -87,7 +93,7 @@
                   <div class="d-flex items-center gap-2">
                     <span class="tabular-nums text-sm">{{ row.sport|floatformat:3 }}</span>
                     <div class="contribution-bar flex-1">
-                      <div class="contribution-bar-fill" style="width:{{ row.sport|floatformat:0 }}%"></div>
+                      <div class="contribution-bar-fill" style="width:{% widthratio row.sport 1 100 %}%"></div>
                     </div>
                   </div>
                 </td>
@@ -95,7 +101,7 @@
                   <div class="d-flex items-center gap-2">
                     <span class="tabular-nums text-sm">{{ row.budget|floatformat:3 }}</span>
                     <div class="contribution-bar flex-1">
-                      <div class="contribution-bar-fill" style="width:{{ row.budget|floatformat:0 }}%"></div>
+                      <div class="contribution-bar-fill" style="width:{% widthratio row.budget 1 100 %}%"></div>
                     </div>
                   </div>
                 </td>
@@ -133,11 +139,13 @@
 {% endblock %}
 
 {% block extra_scripts %}
+{{ fit_scores|json_script:"fit-scores-data" }}
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    const fitScores = {{ fit_scores|safe|default:'[]' }};
+    const fitScores = JSON.parse(document.getElementById('fit-scores-data').textContent);
     if (fitScores.length) {
       initFitScoreChart('fit-score-chart', fitScores);
+      initResultsRadarChart('radar-chart', fitScores);
     }
   });
 </script>

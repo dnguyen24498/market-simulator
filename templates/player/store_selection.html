@@ -87,4 +87,13 @@
     {% include 'partials/financial_summary.html' %}
   </div>
 </div>
+
+<div class="sticky-bottom-bar">
+  <a href="{% url 'round_workspace' %}" class="btn btn-secondary">
+    <i class="bi bi-arrow-left"></i> Back
+  </a>
+  <a href="{% url 'fit_score_review' %}" class="btn btn-primary">
+    Continue <i class="bi bi-arrow-right"></i>
+  </a>
+</div>
 {% endblock %}

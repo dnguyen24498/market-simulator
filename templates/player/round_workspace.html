@@ -88,6 +88,17 @@
       </div>
     {% endif %}
 
+    {% if regions %}
+    <div class="card mb-4">
+      <div class="card-header">
+        <h3 class="card-title">Market composition chart</h3>
+      </div>
+      <div style="height: 320px;">
+        <canvas id="market-chart"></canvas>
+      </div>
+    </div>
+    {% endif %}
+
     <div class="learning-tip mb-6">
       <div class="learning-tip-icon"><i class="bi bi-lightbulb-fill"></i></div>
       <div class="learning-tip-body">
@@ -107,4 +118,35 @@
     {% include 'partials/financial_summary.html' %}
   </div>
 </div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  const segments = [
+    {% for seg in segments %}
+      {name: "{{ seg.display_name }}", code: "{{ seg.code }}"}{% if not forloop.last %},{% endif %}
+    {% endfor %}
+  ];
+  const regionNames = [...new Set([
+    {% for r in regions %}
+      "{{ r.region.display_name }}"{% if not forloop.last %},{% endif %}
+    {% endfor %}
+  ])];
+
+  const regionData = regionNames.map(name => ({
+    name: name,
+    values: segments.map(s => {
+      {% for r in regions %}
+        if ("{{ r.region.display_name }}" === name && "{{ r.segment.code }}" === s.code) return {{ r.customer_quantity }};
+      {% endfor %}
+      return 0;
+    })
+  }));
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (segments.length && regionData.length) {
+      initMarketChart('market-chart', segments, regionData);
+    }
+  });
+</script>
 {% endblock %}

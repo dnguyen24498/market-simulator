@@ -16,34 +16,63 @@
   </div>
 </div>
 
+{% if sessions %}
 <div class="card">
   <div class="table-card">
     <div class="table-responsive-wrap">
       <table class="table">
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Status</th>
-          <th>Teams</th>
-          <th>Current round</th>
-          <th>Created</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="fw-semibold">Demo Simulation — Q3 2026</td>
-          <td><span class="badge badge-teal">Running</span></td>
-          <td>5</td>
-          <td>Round 1</td>
-          <td class="text-muted">Jul 2026</td>
-          <td>
-            <a href="{% url 'facilitator_round_control' %}" class="btn btn-tertiary btn-sm">Manage</a>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Join code</th>
+            <th>Teams</th>
+            <th>Rounds</th>
+            <th>Facilitator</th>
+            <th>Created</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in sessions %}
+            <tr>
+              <td class="fw-semibold">{{ s.title }}</td>
+              <td>
+                {% if s.status == 'RUNNING' %}
+                  <span class="badge badge-teal">{{ s.status_display }}</span>
+                {% elif s.status == 'DRAFT' %}
+                  <span class="badge badge-muted">{{ s.status_display }}</span>
+                {% elif s.status == 'COMPLETED' %}
+                  <span class="badge badge-success">{{ s.status_display }}</span>
+                {% elif s.status == 'CANCELLED' %}
+                  <span class="badge badge-danger">{{ s.status_display }}</span>
+                {% else %}
+                  <span class="badge badge-info">{{ s.status_display }}</span>
+                {% endif %}
+              </td>
+              <td><span class="badge badge-muted">{{ s.join_code }}</span></td>
+              <td>{{ s.teams }}</td>
+              <td>{{ s.rounds }}</td>
+              <td class="text-muted">{{ s.facilitator }}</td>
+              <td class="text-muted">{{ s.created_at|date:"M d, Y" }}</td>
+              <td>
+                <a href="{% url 'facilitator_round_control' %}" class="btn btn-tertiary btn-sm">Manage</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
   </div>
 </div>
+{% else %}
+<div class="card">
+  <div class="empty-state">
+    <div class="empty-state-icon"><i class="bi bi-collection"></i></div>
+    <h4 class="empty-state-title">No simulations found</h4>
+    <p class="empty-state-desc">Create your first simulation session to get started.</p>
+    <a href="{% url 'facilitator_simulation_setup' %}" class="btn btn-primary btn-sm">Create new session</a>
+  </div>
+</div>
+{% endif %}
 {% endblock %}

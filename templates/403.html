@@ -1,0 +1,301 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block title %}Access Denied — Market Simulator{% endblock %}
+
+{% block body %}
+<div class="forbidden-page">
+  <div class="forbidden-bg-shapes">
+    <div class="forbidden-bg-circle forbidden-bg-circle-1"></div>
+    <div class="forbidden-bg-circle forbidden-bg-circle-2"></div>
+    <div class="forbidden-bg-circle forbidden-bg-circle-3"></div>
+  </div>
+
+  <div class="forbidden-card">
+    <div class="forbidden-icon-wrapper">
+      <div class="forbidden-icon-ring"></div>
+      <div class="forbidden-icon">
+        <i class="bi bi-shield-lock-fill"></i>
+      </div>
+      <div class="forbidden-icon-pulse"></div>
+    </div>
+
+    <div class="forbidden-code">403</div>
+    <h1 class="forbidden-title">Access denied</h1>
+    <p class="forbidden-message">
+      You do not have permission to access this area. The facilitator workspace is restricted to <strong>Manager</strong>, <strong>Facilitator</strong>, and <strong>Platform Admin</strong> roles only.
+    </p>
+
+    <div class="forbidden-divider"></div>
+
+    <div class="forbidden-info">
+      <div class="forbidden-info-icon">
+        <i class="bi bi-info-circle-fill"></i>
+      </div>
+      <p>If you believe this is a mistake, please contact your simulation administrator or facilitator for access.</p>
+    </div>
+
+    <div class="forbidden-actions">
+      <a href="{% url 'player_dashboard' %}" class="btn btn-primary btn-lg forbidden-btn-primary">
+        <i class="bi bi-rocket-takeoff-fill"></i> Go to Player Dashboard
+      </a>
+      <a href="{% url 'home' %}" class="btn btn-tertiary forbidden-btn-secondary">
+        <i class="bi bi-house-fill"></i> Back to Home
+      </a>
+    </div>
+
+    <div class="forbidden-footer">
+      <span class="forbidden-footer-text">Market Simulator</span>
+      <span class="forbidden-footer-sep">&middot;</span>
+      <span class="forbidden-footer-text">Error 403</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .forbidden-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #f6f8fc 0%, #edf0f9 30%, #e4e9f6 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+  }
+
+  .forbidden-bg-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .forbidden-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+
+  .forbidden-bg-circle-1 {
+    width: 500px;
+    height: 500px;
+    background: var(--color-primary-700);
+    top: -150px;
+    right: -120px;
+  }
+
+  .forbidden-bg-circle-2 {
+    width: 320px;
+    height: 320px;
+    background: var(--color-teal-600);
+    bottom: -120px;
+    left: -80px;
+  }
+
+  .forbidden-bg-circle-3 {
+    width: 200px;
+    height: 200px;
+    background: var(--color-amber-500);
+    top: 40%;
+    left: 60%;
+  }
+
+  .forbidden-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 520px;
+    background: var(--color-surface);
+    border-radius: 24px;
+    padding: 48px 44px;
+    box-shadow:
+      0 24px 64px rgba(30, 41, 59, 0.10),
+      0 4px 8px rgba(30, 41, 59, 0.04),
+      0 0 0 1px rgba(15, 23, 42, 0.04);
+    text-align: center;
+    animation: forbidden-card-in 500ms ease-out;
+  }
+
+  @keyframes forbidden-card-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .forbidden-icon-wrapper {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 28px;
+  }
+
+  .forbidden-icon-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid var(--color-error-border);
+    opacity: 0.6;
+  }
+
+  .forbidden-icon {
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: var(--color-error-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: var(--color-error-strong);
+  }
+
+  .forbidden-icon-pulse {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 2px solid var(--color-error-border);
+    opacity: 0;
+    animation: forbidden-pulse 2.5s ease-out infinite;
+  }
+
+  @keyframes forbidden-pulse {
+    0%   { transform: scale(0.9); opacity: 0.5; }
+    60%  { transform: scale(1.15); opacity: 0; }
+    100% { transform: scale(1.15); opacity: 0; }
+  }
+
+  .forbidden-code {
+    font-size: 72px;
+    font-weight: 800;
+    color: var(--color-heading);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+
+  .forbidden-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: 12px;
+  }
+
+  .forbidden-message {
+    font-size: 15px;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+    margin-bottom: 0;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .forbidden-message strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .forbidden-divider {
+    width: 48px;
+    height: 3px;
+    background: var(--color-border-strong);
+    border-radius: 2px;
+    margin: 28px auto;
+  }
+
+  .forbidden-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--color-info-bg);
+    border: 1px solid var(--color-info-border);
+    border-radius: var(--radius-control);
+    text-align: left;
+    margin-bottom: 32px;
+  }
+
+  .forbidden-info-icon {
+    flex-shrink: 0;
+    color: var(--color-info-strong);
+    font-size: 18px;
+    margin-top: 1px;
+  }
+
+  .forbidden-info p {
+    font-size: 13px;
+    color: var(--color-info-strong);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .forbidden-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .forbidden-btn-primary {
+    min-width: 260px;
+  }
+
+  .forbidden-btn-secondary {
+    color: var(--color-text-muted);
+    font-size: 14px;
+  }
+
+  .forbidden-footer {
+    margin-top: 36px;
+    font-size: 12px;
+    color: var(--color-text-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .forbidden-footer-sep {
+    opacity: 0.4;
+  }
+
+  @media (max-width: 575.98px) {
+    .forbidden-page {
+      padding: 16px;
+    }
+
+    .forbidden-card {
+      padding: 36px 24px;
+      border-radius: 20px;
+    }
+
+    .forbidden-code {
+      font-size: 56px;
+    }
+
+    .forbidden-title {
+      font-size: 20px;
+    }
+
+    .forbidden-message {
+      font-size: 14px;
+    }
+
+    .forbidden-icon-wrapper {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 24px;
+    }
+
+    .forbidden-icon {
+      font-size: 30px;
+    }
+  }
+</style>
+{% endblock %}

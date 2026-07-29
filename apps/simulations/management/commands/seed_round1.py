@@ -46,6 +46,8 @@ from apps.products.models import (
     OptionSegmentAffinity,
     ProductAttributeGroup,
     ProductAttributeOption,
+    ProductDesignDraft,
+    ProductDesignSelection,
 )
 from apps.rounds.models import (
     RoundDefinition,
@@ -100,8 +102,136 @@ class Command(BaseCommand):
         team_rounds = self._create_team_rounds(teams, session_round)
         self._create_team_step_progress(team_rounds, step_defs)
         self._create_initial_capital(teams, session)
+
+        # Financial accounts and initial capital ledger entries for all teams
+        from apps.finance.models import FinancialAccount, LedgerTransaction, LedgerEntry
+
+        account_types = ['CASH', 'CAPITAL']
+        for team in teams.values():
+            for acct_type in account_types:
+                FinancialAccount.objects.get_or_create(
+                    team=team,
+                    account_type=acct_type,
+                    defaults={
+                        'name': acct_type.replace('_', ' ').title(),
+                        'code': f'{acct_type}_{team.display_label.upper().replace(" ", "_")}',
+                    },
+                )
+
+        for team in teams.values():
+            cash_account = FinancialAccount.objects.get(team=team, account_type='CASH')
+            capital_account = FinancialAccount.objects.get(team=team, account_type='CAPITAL')
+            
+            txn = LedgerTransaction.objects.get_or_create(
+                team=team,
+                transaction_type='INITIAL_CAPITAL',
+                source_object_type='Team',
+                source_object_id=team.id,
+                idempotency_key=f'seed_initial_capital_{team.id}',
+                defaults={
+                    'description': 'Initial capital allocation - Round 1',
+                },
+            )[0]
+            LedgerEntry.objects.create(
+                transaction=txn,
+                account=cash_account,
+                debit_amount=500_000_000,
+                credit_amount=0,
+            )
+            LedgerEntry.objects.create(
+                transaction=txn,
+                account=capital_account,
+                debit_amount=0,
+                credit_amount=500_000_000,
+            )
+
+        self.stdout.write(self.style.SUCCESS('Seeded FinancialAccount and LedgerTransaction for all teams'))
+
         self._create_sample_decisions(team_rounds, step_defs, segments)
+
+        # ProductDesignDraft for Alpha Shoes (submitted team)
+        alpha_team_round = team_rounds['Alpha Shoes']
+        alpha_design = ProductDesignDraft.objects.create(
+            team_round=alpha_team_round,
+            name='Alpha Round 1 Design',
+            revision=1,
+            state='SUBMITTED',
+            unit_cost=0,
+        )
+        # Alpha product selections
+        alpha_options = [
+            ('MATERIAL', 'MAT_CANVAS'),
+            ('SOLE', 'SOL_RUBBER'),
+            ('CUSHIONING', 'CUS_GEL'),
+            ('COLLAR', 'COL_LOW'),
+            ('COLOR', 'CLR_BLACK'),
+        ]
+        total_cost = 0
+        for group_code, option_code in alpha_options:
+            group = ProductAttributeGroup.objects.get(dataset_version=dataset, code=group_code)
+            option = ProductAttributeOption.objects.get(attribute_group=group, code=option_code)
+            total_cost += option.unit_cost
+            ProductDesignSelection.objects.create(
+                design=alpha_design,
+                attribute_group=group,
+                selected_option=option,
+            )
+        alpha_design.unit_cost = total_cost
+        alpha_design.save()
+
+        self.stdout.write(self.style.SUCCESS('Seeded ProductDesignDraft for Alpha Shoes'))
+
         self._create_sample_submissions(team_rounds, segments, dataset, ruleset, step_defs)
+
+        # Audit events
+        from apps.audit.models import DomainEvent, AuditLogEntry
+
+        alpha_submission = RoundSubmission.objects.get(team_round=team_rounds['Alpha Shoes'], revision=1)
+        calc_run = CalculationRun.objects.get(idempotency_key='alpha-round1-sub1-calc1')
+
+        DomainEvent.objects.create(
+            event_type='SESSION_CREATED',
+            aggregate_type='SimulationSession',
+            aggregate_id=str(session.id),
+            actor=admin,
+            occurred_at=session.created_at,
+            payload={'session_title': session.title, 'join_code': session.join_code},
+        )
+        DomainEvent.objects.create(
+            event_type='ROUND_OPENED',
+            aggregate_type='SessionRound',
+            aggregate_id=str(session_round.id),
+            actor=admin,
+            occurred_at=timezone.now(),
+            payload={'round': 'Round 1', 'status': 'OPEN'},
+        )
+        DomainEvent.objects.create(
+            event_type='ROUND_SUBMITTED',
+            aggregate_type='RoundSubmission',
+            aggregate_id=str(alpha_submission.id),
+            actor=admin,
+            occurred_at=alpha_submission.submitted_at,
+            payload={'team': 'Alpha Shoes', 'revision': 1},
+        )
+        DomainEvent.objects.create(
+            event_type='CALCULATION_COMPLETED',
+            aggregate_type='CalculationRun',
+            aggregate_id=str(calc_run.id),
+            actor=admin,
+            occurred_at=calc_run.execution_completed_at or timezone.now(),
+            payload={'calculator': 'fit_score.v1', 'status': 'SUCCEEDED'},
+        )
+
+        AuditLogEntry.objects.create(
+            actor=admin,
+            action='CREATE_SESSION',
+            target_type='SimulationSession',
+            target_id=str(session.id),
+            after_state={'title': 'Demo Session 2026', 'status': 'RUNNING'},
+            ip_address='127.0.0.1',
+        )
+
+        self.stdout.write(self.style.SUCCESS('Seeded DomainEvent and AuditLogEntry records'))
 
         self.stdout.write(self.style.SUCCESS(
             f'\nDone. Seeded:\n'

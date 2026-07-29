@@ -16,73 +16,76 @@
   </div>
 </div>
 
+{% if teams %}
 <div class="card">
   <div class="table-card">
     <div class="table-responsive-wrap">
       <table class="table">
-      <thead>
-        <tr>
-          <th>Team name</th>
-          <th>Status</th>
-          <th>Members</th>
-          <th>Target segment</th>
-          <th>Round progress</th>
-          <th>Submission</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="fw-semibold">Team Alpha</td>
-          <td><span class="badge badge-teal">Active</span></td>
-          <td>5</td>
-          <td>Fashion</td>
-          <td>
-            <div class="d-flex items-center gap-2">
-              <div class="progress-bar" style="width:80px;"><div class="progress-bar-fill" style="width:78%;"></div></div>
-              <span class="text-sm text-muted">7/9</span>
-            </div>
-          </td>
-          <td><span class="badge badge-muted">Draft</span></td>
-          <td>
-            <button class="btn btn-tertiary btn-sm">View</button>
-          </td>
-        </tr>
-        <tr>
-          <td class="fw-semibold">Team Beta</td>
-          <td><span class="badge badge-teal">Active</span></td>
-          <td>4</td>
-          <td>Sport</td>
-          <td>
-            <div class="d-flex items-center gap-2">
-              <div class="progress-bar" style="width:80px;"><div class="progress-bar-fill" style="width:56%;"></div></div>
-              <span class="text-sm text-muted">5/9</span>
-            </div>
-          </td>
-          <td><span class="badge badge-muted">Draft</span></td>
-          <td>
-            <button class="btn btn-tertiary btn-sm">View</button>
-          </td>
-        </tr>
-        <tr>
-          <td class="fw-semibold">Team Gamma</td>
-          <td><span class="badge badge-teal">Active</span></td>
-          <td>6</td>
-          <td>Budget</td>
-          <td>
-            <div class="d-flex items-center gap-2">
-              <div class="progress-bar" style="width:80px;"><div class="progress-bar-fill" style="width:100%;"></div></div>
-              <span class="text-sm text-muted">9/9</span>
-            </div>
-          </td>
-          <td><span class="badge badge-success">Submitted</span></td>
-          <td>
-            <button class="btn btn-tertiary btn-sm">View</button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Session</th>
+            <th>Company name</th>
+            <th>Target segment</th>
+            <th>Current round</th>
+            <th>Progress</th>
+            <th>Submitted</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in teams %}
+            <tr>
+              <td class="fw-semibold">{{ t.label }}</td>
+              <td class="text-muted">{{ t.session }}</td>
+              <td>{{ t.company_name }}</td>
+              <td>{{ t.target_segment }}</td>
+              <td>{{ t.round }}</td>
+              <td>
+                <div class="d-flex items-center gap-2">
+                  <div class="progress-bar" style="width:80px;">
+                    <div class="progress-bar-fill" style="width:{{ t.progress }}%;"></div>
+                  </div>
+                  <span class="text-sm text-muted">{{ t.progress }}%</span>
+                </div>
+              </td>
+              <td>
+                {% if t.submitted %}
+                  <span class="badge badge-success">Submitted</span>
+                {% else %}
+                  <span class="badge badge-muted">Draft</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if t.status == 'ACTIVE' %}
+                  <span class="badge badge-teal">{{ t.status_display }}</span>
+                {% elif t.status == 'FORMING' %}
+                  <span class="badge badge-amber">{{ t.status_display }}</span>
+                {% elif t.status == 'COMPLETED' %}
+                  <span class="badge badge-success">{{ t.status_display }}</span>
+                {% elif t.status == 'DISQUALIFIED' %}
+                  <span class="badge badge-danger">{{ t.status_display }}</span>
+                {% elif t.status == 'WITHDRAWN' %}
+                  <span class="badge badge-muted">{{ t.status_display }}</span>
+                {% else %}
+                  <span class="badge badge-info">{{ t.status_display }}</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
   </div>
 </div>
+{% else %}
+<div class="card">
+  <div class="empty-state">
+    <div class="empty-state-icon"><i class="bi bi-people"></i></div>
+    <h4 class="empty-state-title">No teams enrolled</h4>
+    <p class="empty-state-desc">Teams will appear here once they join a simulation session.</p>
+    <button class="btn btn-primary btn-sm">Add team</button>
+  </div>
+</div>
+{% endif %}
 {% endblock %}

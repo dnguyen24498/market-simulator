@@ -15,6 +15,8 @@ from apps.decisions.models import (
 )
 from apps.finance.models import InitialCapitalAllocation
 from apps.market_data.models import (
+    CustomerNeed,
+    CustomerNeedPreference,
     CustomerSegment,
     RegionalMarketPotential,
     StoreLocationOption,
@@ -106,13 +108,13 @@ class SessionContextMixin(LoginRequiredMixin):
         steps = []
         url_map = {
             'R1_MARKET_OVERVIEW': 'round_workspace',
-            'R1_COMPANY_IDENTITY': 'round_workspace',
-            'R1_TARGET_SEGMENT': 'round_workspace',
-            'R1_CUSTOMER_NEEDS': 'round_workspace',
+            'R1_COMPANY_IDENTITY': 'company_identity',
+            'R1_TARGET_SEGMENT': 'target_segment',
+            'R1_CUSTOMER_NEEDS': 'customer_needs',
             'R1_PRODUCT_DESIGN': 'product_design',
             'R1_PRODUCT_EVALUATION': 'fit_score_review',
             'R1_SALES_LOCATION': 'store_selection',
-            'R1_INITIAL_CAPITAL': 'round_workspace',
+            'R1_INITIAL_CAPITAL': 'initial_capital',
             'R1_REVIEW_SUBMIT': 'decision_review',
         }
 
@@ -206,6 +208,18 @@ class SimulationOverviewView(SessionContextMixin, TemplateView):
 
 class RoundWorkspaceView(SessionContextMixin, TemplateView):
     template_name = 'player/round_workspace.html'
+
+    def dispatch(self, request, *args, **kwargs):
+        step_code = kwargs.get('step_code')
+        if step_code in ('R1_COMPANY_IDENTITY',):
+            return redirect('company_identity')
+        if step_code in ('R1_TARGET_SEGMENT',):
+            return redirect('target_segment')
+        if step_code in ('R1_CUSTOMER_NEEDS',):
+            return redirect('customer_needs')
+        if step_code in ('R1_INITIAL_CAPITAL',):
+            return redirect('initial_capital')
+        return super().dispatch(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
@@ -648,7 +662,36 @@ class SelectProductOptionView(SessionContextMixin, View):
         design.unit_cost = total
         design.save()
 
+        if request.META.get('HTTP_HX_REQUEST'):
+            team = self.get_team()
+            tr = self.get_team_round()
+            ctx = {'scores': self._get_fit_scores(tr)}
+            cap = InitialCapitalAllocation.objects.filter(team=team).first()
+            ctx['opening_capital'] = f'{cap.opening_capital:,}' if cap else '500,000,000'
+            ctx['available_cash'] = f'{cap.available_cash:,}' if cap else '500,000,000'
+            ctx['committed_costs'] = f'{cap.committed_opening_costs:,}' if cap else '0'
+            design = ProductDesignDraft.objects.filter(team_round=tr).first()
+            if design and design.unit_cost:
+                ctx['unit_cost'] = f'{design.unit_cost:,}'
+            return render(request, 'partials/product_sidebar.html', ctx)
         return redirect('product_design')
+
+    def _get_fit_scores(self, team_round):
+        if not team_round:
+            return []
+        results = FitScoreResult.objects.filter(
+            calculation_run__submission__team_round=team_round,
+        ).select_related('segment').order_by('-display_score')
+        team = self.get_team()
+        target = team.company_profile.target_segment if team and team.company_profile else None
+        scores = []
+        for r in results:
+            scores.append({
+                'segment_name': r.segment.display_name,
+                'display_score': float(r.display_score),
+                'is_target': r.segment.code == target,
+            })
+        return scores
 
 
 class SelectLocationView(SessionContextMixin, View):
@@ -657,6 +700,172 @@ class SelectLocationView(SessionContextMixin, View):
         dataset = self.get_dataset()
         if not team_round or not dataset:
             return redirect('store_selection')
+
+        location_id = request.POST.get('location_id', '')
+        location = get_object_or_404(StoreLocationOption, id=location_id, dataset_version=dataset)
+
+        draft, _ = StoreOpeningDecisionDraft.objects.get_or_create(
+            team_round=team_round,
+            defaults={'state': 'DRAFT'},
+        )
+
+        StoreOpeningSelectionDraft.objects.filter(store_decision=draft).update(selected=False)
+        StoreOpeningSelectionDraft.objects.update_or_create(
+            store_decision=draft,
+            location=location,
+            defaults={'selected': True},
+        )
+
+        draft.estimated_one_time_cost = location.opening_cost
+        draft.estimated_recurring_cost = location.recurring_cost
+        draft.save()
+
+        if request.META.get('HTTP_HX_REQUEST'):
+            team = self.get_team()
+            cap = InitialCapitalAllocation.objects.filter(team=team).first()
+            ctx = {
+                'opening_capital': f'{cap.opening_capital:,}' if cap else '500,000,000',
+                'available_cash': f'{cap.available_cash:,}' if cap else '500,000,000',
+                'committed_costs': f'{cap.committed_opening_costs:,}' if cap else '0',
+            }
+            return render(request, 'partials/store_sidebar.html', ctx)
+        return redirect('store_selection')
+
+
+class CompanyIdentityView(SessionContextMixin, TemplateView):
+    template_name = 'player/company_identity.html'
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        team = self.get_team()
+        team_round = self.get_team_round()
+        session_round = self.get_session_round()
+        ctx['team_label'] = team.display_label if team else 'My Team'
+        ctx['round_label'] = f'Round {session_round.round_definition.ordinal}' if session_round else 'Round 1'
+        ctx['steps'] = self.get_steps_context()
+        ctx['saved'] = True
+        identity = CompanyIdentityDecisionDraft.objects.filter(team_round=team_round).first()
+        ctx['company_name'] = identity.proposed_company_name if identity else ''
+        cap = InitialCapitalAllocation.objects.filter(team=team).first()
+        ctx['opening_capital'] = f'{cap.opening_capital:,}' if cap else '500,000,000'
+        ctx['available_cash'] = f'{cap.available_cash:,}' if cap else '500,000,000'
+        ctx['committed_costs'] = f'{cap.committed_opening_costs:,}' if cap else '0'
+        return ctx
+
+
+class SaveCompanyIdentityView(SessionContextMixin, View):
+    def post(self, request):
+        team_round = self.get_team_round()
+        company_name = request.POST.get('company_name', '').strip()
+        if company_name and team_round:
+            CompanyIdentityDecisionDraft.objects.update_or_create(
+                team_round=team_round,
+                defaults={'proposed_company_name': company_name},
+            )
+            TeamStepProgress.objects.update_or_create(
+                team_round=team_round,
+                step_definition=RoundStepDefinition.objects.filter(code='R1_COMPANY_IDENTITY').first(),
+                defaults={'state': 'VALID' if len(company_name) >= 2 else 'IN_PROGRESS'},
+            )
+        return redirect('company_identity')
+
+
+class TargetSegmentView(SessionContextMixin, TemplateView):
+    template_name = 'player/target_segment.html'
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        team = self.get_team()
+        team_round = self.get_team_round()
+        session_round = self.get_session_round()
+        ctx['team_label'] = team.display_label if team else 'My Team'
+        ctx['round_label'] = f'Round {session_round.round_definition.ordinal}' if session_round else 'Round 1'
+        ctx['steps'] = self.get_steps_context()
+        ctx['saved'] = True
+        target = TargetSegmentDecisionDraft.objects.filter(team_round=team_round).first()
+        ctx['selected_segment'] = target.selected_segment if target else ''
+        cap = InitialCapitalAllocation.objects.filter(team=team).first()
+        ctx['opening_capital'] = f'{cap.opening_capital:,}' if cap else '500,000,000'
+        ctx['available_cash'] = f'{cap.available_cash:,}' if cap else '500,000,000'
+        ctx['committed_costs'] = f'{cap.committed_opening_costs:,}' if cap else '0'
+        return ctx
+
+
+class SaveTargetSegmentView(SessionContextMixin, View):
+    def post(self, request):
+        team_round = self.get_team_round()
+        segment = request.POST.get('segment', '')
+        if segment and team_round:
+            TargetSegmentDecisionDraft.objects.update_or_create(
+                team_round=team_round,
+                defaults={'selected_segment': segment},
+            )
+            TeamStepProgress.objects.update_or_create(
+                team_round=team_round,
+                step_definition=RoundStepDefinition.objects.filter(code='R1_TARGET_SEGMENT').first(),
+                defaults={'state': 'VALID'},
+            )
+        return redirect('target_segment')
+
+
+class CustomerNeedsView(SessionContextMixin, TemplateView):
+    template_name = 'player/customer_needs.html'
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        team = self.get_team()
+        team_round = self.get_team_round()
+        session_round = self.get_session_round()
+        dataset = self.get_dataset()
+        ctx['team_label'] = team.display_label if team else 'My Team'
+        ctx['round_label'] = f'Round {session_round.round_definition.ordinal}' if session_round else 'Round 1'
+        ctx['steps'] = self.get_steps_context()
+        ctx['saved'] = True
+        cap = InitialCapitalAllocation.objects.filter(team=team).first()
+        ctx['opening_capital'] = f'{cap.opening_capital:,}' if cap else '500,000,000'
+        ctx['available_cash'] = f'{cap.available_cash:,}' if cap else '500,000,000'
+        ctx['committed_costs'] = f'{cap.committed_opening_costs:,}' if cap else '0'
+
+        need_preferences = []
+        if dataset:
+            needs = CustomerNeed.objects.filter(dataset_version=dataset).order_by('display_order')
+            for need in needs:
+                prefs = CustomerNeedPreference.objects.filter(
+                    need=need, need__dataset_version=dataset,
+                ).select_related('segment')
+                row = {'need_name': need.name_en, 'need_code': need.code}
+                max_score = 0
+                for pref in prefs:
+                    seg_key = pref.segment.code.lower()
+                    row[f'{seg_key}_score'] = float(pref.importance_score)
+                    row[f'{seg_key}_primary'] = pref.is_primary
+                    if float(pref.importance_score) > max_score:
+                        max_score = float(pref.importance_score)
+                row['max_score'] = max_score
+                need_preferences.append(row)
+        ctx['need_preferences'] = need_preferences
+        return ctx
+
+
+class InitialCapitalView(SessionContextMixin, TemplateView):
+    template_name = 'player/initial_capital.html'
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        team = self.get_team()
+        team_round = self.get_team_round()
+        session_round = self.get_session_round()
+        ctx['team_label'] = team.display_label if team else 'My Team'
+        ctx['round_label'] = f'Round {session_round.round_definition.ordinal}' if session_round else 'Round 1'
+        ctx['steps'] = self.get_steps_context()
+        ctx['saved'] = True
+        cap = InitialCapitalAllocation.objects.filter(team=team).first()
+        ctx['opening_capital'] = f'{cap.opening_capital:,}' if cap else '500,000,000'
+        ctx['available_cash'] = f'{cap.available_cash:,}' if cap else '500,000,000'
+        ctx['committed_costs'] = f'{cap.committed_opening_costs:,}' if cap else '0'
+        design = ProductDesignDraft.objects.filter(team_round=team_round).first()
+        ctx['unit_cost'] = f'{design.unit_cost:,}' if design and design.unit_cost else '\u2014'
+        return ctx
 
         location_id = request.POST.get('location_id', '')
         location = get_object_or_404(StoreLocationOption, id=location_id, dataset_version=dataset)

@@ -1,0 +1,102 @@
+{% extends 'layouts/player_layout.html' %}
+{% load static %}
+
+{% block page_title %}Target segment{% endblock %}
+
+{% block content %}
+<div class="workspace-layout">
+  <div class="card card-sm">
+    <div class="card-title mb-4" style="font-size:14px;">Round 1 steps</div>
+    {% include 'components/stepper/step_navigator.html' %}
+  </div>
+
+  <div class="page-target-segment">
+    <div class="page-header">
+      <h1>Target segment</h1>
+      <p class="page-subtitle">Select the customer segment your company will target</p>
+    </div>
+
+    {% include 'partials/autosave_status.html' with saved=saved %}
+
+    {% if selected_segment %}
+    <div class="mb-4">
+      <div class="alert alert-info">
+        <div class="alert-icon"><i class="bi bi-info-circle-fill"></i></div>
+        <div class="alert-body">
+          <div class="alert-title">Current selection</div>
+          <div>Your target segment is set to <strong>{{ selected_segment }}</strong>. You can change it below.</div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'save_target_segment' %}" class="mb-4">
+      {% csrf_token %}
+      <div class="choice-card-grid">
+        <label class="choice-card {% if selected_segment == 'FASHION' %}selected{% endif %}" style="cursor:pointer;">
+          <input type="radio" name="target_segment" value="FASHION" {% if selected_segment == 'FASHION' %}checked{% endif %} class="d-none" onchange="this.closest('form').submit()">
+          <div class="choice-card-icon" style="background:var(--color-teal-50);color:var(--color-teal-700);">
+            <i class="bi bi-star-fill"></i>
+          </div>
+          <div class="choice-card-body">
+            <div class="choice-card-title">Fashion</div>
+            <div class="choice-card-desc">Style-conscious consumers who value design, premium materials, and brand appeal.</div>
+          </div>
+          <div class="choice-card-check">
+            {% if selected_segment == 'FASHION' %}<i class="bi bi-check-lg"></i>{% endif %}
+          </div>
+        </label>
+
+        <label class="choice-card {% if selected_segment == 'SPORT' %}selected{% endif %}" style="cursor:pointer;">
+          <input type="radio" name="target_segment" value="SPORT" {% if selected_segment == 'SPORT' %}checked{% endif %} class="d-none" onchange="this.closest('form').submit()">
+          <div class="choice-card-icon" style="background:var(--color-amber-50);color:var(--color-amber-700);">
+            <i class="bi bi-lightning-fill"></i>
+          </div>
+          <div class="choice-card-body">
+            <div class="choice-card-title">Sport</div>
+            <div class="choice-card-desc">Performance-oriented athletes who prioritize cushioning, durability, and technical features.</div>
+          </div>
+          <div class="choice-card-check">
+            {% if selected_segment == 'SPORT' %}<i class="bi bi-check-lg"></i>{% endif %}
+          </div>
+        </label>
+
+        <label class="choice-card {% if selected_segment == 'BUDGET' %}selected{% endif %}" style="cursor:pointer;">
+          <input type="radio" name="target_segment" value="BUDGET" {% if selected_segment == 'BUDGET' %}checked{% endif %} class="d-none" onchange="this.closest('form').submit()">
+          <div class="choice-card-icon" style="background:var(--color-primary-50);color:var(--color-primary-700);">
+            <i class="bi bi-wallet-fill"></i>
+          </div>
+          <div class="choice-card-body">
+            <div class="choice-card-title">Budget</div>
+            <div class="choice-card-desc">Price-sensitive shoppers looking for affordable, practical footwear with good value.</div>
+          </div>
+          <div class="choice-card-check">
+            {% if selected_segment == 'BUDGET' %}<i class="bi bi-check-lg"></i>{% endif %}
+          </div>
+        </label>
+      </div>
+    </form>
+
+    <div class="learning-tip mb-6">
+      <div class="learning-tip-icon"><i class="bi bi-lightbulb-fill"></i></div>
+      <div class="learning-tip-body">
+        <h4>Choosing your segment</h4>
+        <p>Your target segment determines which customer preferences matter most to your product fit score. Each segment has distinct needs — Fashion customers value aesthetics and premium materials, Sport customers demand performance and durability, and Budget customers seek affordability and value. Align your product design with your chosen segment to maximize your fit score.</p>
+      </div>
+    </div>
+
+    <div class="d-flex justify-end gap-3">
+      <a href="{% url 'company_identity' %}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back
+      </a>
+      <a href="{% url 'customer_needs' %}" class="btn btn-primary">
+        Continue <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="sticky-top">
+    {% include 'partials/financial_summary.html' %}
+  </div>
+</div>
+{% endblock %}
