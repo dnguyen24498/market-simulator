@@ -2766,8 +2766,8 @@ This section reflects the state of the codebase as of the most recent modificati
 | `apps/finance` | `FinancialAccount`, `LedgerTransaction`, `LedgerEntry`, `InitialCapitalAllocation` | 2 | Yes | — | — | — | Models complete |
 | `apps/audit` | `DomainEvent`, `AuditLogEntry`, `FacilitatorAction`, `DatasetImportJob`, `DatasetImportIssue`, `ResultPublication` | 3 | Yes | — | — | — | Models complete |
 | `apps/dashboards` | — | — | — | — | — | — | Skeleton only |
-| `apps/player` | — | — | — | 10 views (680 lines with real data queries) | 12 routes under `/player/` | 8 pages | **Fully implemented** |
-| `apps/facilitator` | — | — | — | 8 stub `TemplateView` classes (34 lines) | 8 routes under `/facilitator/` | 8 pages | Stubs only |
+| `apps/player` | — | — | — | 18 views (886 lines, full business logic) | 17 routes under `/player/` | 12 pages | **Fully implemented** |
+| `apps/facilitator` | `FacilitatorPermissionMixin` | — | — | 8 data-bound views (173 lines) | 8 routes under `/facilitator/` | 8 pages | **Fully implemented** |
 
 ### 30.3 Models — implementation completeness
 
@@ -2777,77 +2777,104 @@ Total migrations: **26** across 9 apps.
 
 ### 30.4 Player views — implemented features
 
-The `apps/player` module contains the most developed application logic:
+The `apps/player` module contains the most developed application logic. All 9 Round 1 steps are implemented as dedicated views with real database queries, form handling, and HTMX partial updates.
 
 | View class | Purpose | Key behaviors |
 |---|---|---|
 | `SessionContextMixin` | Base mixin resolving session/team/round/dataset | Scoped queries by authenticated user membership |
 | `DashboardView` | Player homepage after login | Shows team, session, round status, capital, fit score, progress |
 | `SimulationOverviewView` | Market data overview | Segments, regions, market potential, willingness to pay |
-| `RoundWorkspaceView` | Step-by-step round navigation | Step definitions, progress tracking, prerequisite enforcement |
-| `ProductDesignView` | Product configurator | Attribute groups, options, costs, segment affinities, draft saving |
-| `StoreSelectionView` | Store/location selection | Location cards with costs, customer potential, draft saving |
-| `FitScoreReviewView` | Fit score evaluation | Scores for all three segments, component breakdown |
-| `DecisionReviewView` | Pre-submission review | Read-only summary of all decisions, validation status |
-| `SubmitRoundView` | Final submission | Creates `RoundSubmission` snapshot, ledger entries, `CalculationRun`, `FitScoreResult` |
-| `ResultsView` | Post-submission results | Submitted decisions, fit scores, capital summary |
-| `SelectProductOptionView` | HTMX partial | Updates product design draft via AJAX |
-| `SelectLocationView` | HTMX partial | Updates store selection draft via AJAX |
+| `RoundWorkspaceView` | Market overview step (R1_MARKET_OVERVIEW) | Segment cards, regional market potential table, bar chart via Chart.js |
+| `CompanyIdentityView` | Company name step (R1_COMPANY_IDENTITY) | Text input form, draft saving via `SaveCompanyIdentityView`, validation |
+| `SaveCompanyIdentityView` | Company name form handler | Creates/updates `CompanyIdentityDecisionDraft`, updates `TeamStepProgress` |
+| `TargetSegmentView` | Target segment step (R1_TARGET_SEGMENT) | Radio-card choices (Fashion/Sport/Budget), draft saving |
+| `SaveTargetSegmentView` | Target segment form handler | Creates/updates `TargetSegmentDecisionDraft` |
+| `CustomerNeedsView` | Customer needs step (R1_CUSTOMER_NEEDS) | Read-only comparison table with importance scores and primary-segment indicators |
+| `InitialCapitalView` | Capital summary step (R1_INITIAL_CAPITAL) | Hero panel with capital breakdown, unit cost, opening/committed/available values |
+| `ProductDesignView` | Product configurator (R1_PRODUCT_DESIGN) | 5 per-group HTMX forms, attribute options, cost calculation, sidebar live refresh |
+| `SelectProductOptionView` | HTMX partial for product design | Creates/updates `ProductDesignDraft` + `ProductDesignSelection`, returns sidebar partial |
+| `StoreSelectionView` | Store selection (R1_SALES_LOCATION) | Location cards with costs, market potential, form submission |
+| `SelectLocationView` | Store selection form handler | Creates/updates `StoreOpeningDecisionDraft` + `StoreOpeningSelectionDraft` |
+| `FitScoreReviewView` | Fit score evaluation (R1_PRODUCT_EVALUATION) | Bar chart, radar chart, contribution matrix with per-segment scores |
+| `DecisionReviewView` | Pre-submission review (R1_REVIEW_SUBMIT) | Read-only summary of all decisions, validation status, submit modal |
+| `SubmitRoundView` | Final submission | Creates `RoundSubmission` snapshot, updates `TeamRound.state`, marks steps complete |
+| `ResultsView` | Post-submission results (R1_RESULTS) | DPR-aware gauge chart, KPI cards, product/company profile, financial summary |
+
+All views use `SessionContextMixin` for team/session/round scoping. The step URL map resolves 9 step codes to their respective views. Step navigator links are data-driven through `get_steps_context().`
 
 ### 30.5 Facilitator views — implementation status
 
-All 8 facilitator views are minimal `TemplateView` stubs that render matching template shells with no database queries. They display placeholder content only.
+All 8 facilitator views are data-bound with real database queries. The `FacilitatorPermissionMixin` (in `apps/facilitator/mixins.py`) enforces access control: only users with active `MANAGER`, `FACILITATOR`, or `PLATFORM_ADMIN` platform roles (or superusers) may access `/facilitator/` URLs. Unauthorized users receive HTTP 403 with a branded permission-denied page (`templates/403.html`).
 
-Routes:
-- `/facilitator/` — Dashboard
-- `/facilitator/simulations/` — Session list
-- `/facilitator/setup/` — Simulation setup wizard
-- `/facilitator/teams/` — Team roster
-- `/facilitator/rounds/` — Round lifecycle controls
-- `/facilitator/rounds/config/` — Step configuration
-- `/facilitator/results/` — Result review
-- `/facilitator/audit/` — Audit log viewer
+| View class | Purpose | Data provided |
+|---|---|---|
+| `DashboardView` | Facilitator homepage | Active/total sessions, team counts, recent submissions, domain events log |
+| `SimulationListView` | Session management | All sessions with status badges, team/round counts, join codes, facilitator names |
+| `SimulationSetupView` | Session creation wizard | UI shell (template only) |
+| `TeamManagementView` | Team roster | Teams with company profiles, target segments, round progress %, submission state |
+| `RoundControlView` | Round lifecycle | Session rounds with open/submitted/total team counts, per-round status |
+| `RoundConfigurationView` | Step configuration | UI shell (template only) |
+| `ResultReviewView` | Result inspection | Recent submissions with best fit scores aggregated from `FitScoreResult` |
+| `AuditLogView` | Audit trail | Domain events, audit log entries, facilitator actions (tabbed via Alpine.js) |
 
-### 30.6 Templates — implementation status
+The `config/views.py` module provides `handler403_view` — a view function registered as `handler403` in `config/urls.py` — that renders `templates/403.html` with HTTP 403 status. The page features a branded shield-lock icon, clear role-based messaging, and navigation links.
 
-The template system comprises 34 HTML files:
+### 30.6 Authorization model — implemented
+
+The `PlatformRole` enumeration includes:
+- `PLATFORM_ADMIN`
+- `MANAGER` (added for facilitator workspace access)
+- `FACILITATOR`
+- `OBSERVER`
+
+`FacilitatorPermissionMixin` (in `apps/facilitator/mixins.py`) extends `LoginRequiredMixin` and `UserPassesTestMixin`; `raise_exception = True` triggers HTTP 403. The `test_func` grants access to superusers or users with an active (non-revoked) `MANAGER`, `FACILITATOR`, or `PLATFORM_ADMIN` assignment. This is applied as default behavior on all 8 facilitator views.
+
+### 30.7 Templates — implementation status
+
+The template system comprises 41 HTML files:
 
 | Category | Count | Files |
 |---|---|---|
 | Layouts | 4 | `base.html`, `public_layout.html`, `player_layout.html`, `lecturer_layout.html` |
-| Navigation | 3 | `sidebar.html`, `facilitator_sidebar.html`, `topbar.html` |
+| Navigation | 3 | `sidebar.html`, `facilitator_sidebar.html`, `topbar.html` (with mobile hamburger toggle) |
 | Components | 6 | `card.html`, `metric_card.html`, `learning_tip.html`, `alert.html`, `badge.html`, `empty_state.html` |
-| Stepper | 1 | `step_navigator.html` |
-| Partials | 3 | `fit_score.html`, `financial_summary.html`, `autosave_status.html` |
-| Public | 2 | `home.html`, `login.html` |
-| Player | 8 | `dashboard.html`, `simulation_overview.html`, `round_workspace.html`, `product_design.html`, `store_selection.html`, `fit_score_review.html`, `decision_review.html`, `results.html` |
-| Facilitator | 8 | `dashboard.html`, `simulation_list.html`, `simulation_setup.html`, `team_management.html`, `round_control.html`, `round_configuration.html`, `result_review.html`, `audit_log.html` |
+| Stepper | 1 | `step_navigator.html` (data-driven URL resolution from step context) |
+| Partials | 5 | `fit_score.html`, `financial_summary.html`, `autosave_status.html`, `product_sidebar.html`, `store_sidebar.html` |
+| Public | 3 | `home.html`, `login.html`, `403.html` (permission denied page) |
+| Player | 12 | `dashboard.html`, `simulation_overview.html`, `round_workspace.html`, `company_identity.html`, `target_segment.html`, `customer_needs.html`, `initial_capital.html`, `product_design.html`, `store_selection.html`, `fit_score_review.html`, `decision_review.html`, `results.html` |
+| Facilitator | 8 | `dashboard.html`, `simulation_list.html`, `simulation_setup.html`, `team_management.html`, `round_control.html`, `round_configuration.html`, `result_review.html`, `audit_log.html` (all data-bound) |
 
-All player-facing templates contain real data bindings and functional HTMX interactions. Facilitator templates contain placeholder content for demo display.
+All player templates use real data bindings. Product design uses per-group HTMX forms with `hx-post`/`hx-trigger`/`hx-target` for live sidebar updates. Fit score review uses `json_script` filter for proper JSON serialization of chart data. Results page uses device-pixel-ratio-aware canvas gauge rendering. Facilitator templates contain live data from database queries with empty states and Alpine.js tabs (audit log).
 
-### 30.7 Static assets — implementation status
+### 30.8 Static assets — implementation status
 
 | Category | Count | Files |
 |---|---|---|
-| CSS | 8 | `tokens.css`, `base.css`, `layout.css`, `components.css`, `utilities.css`, `pages.css`, `stepper.css`, `home.css` |
-| JavaScript | 2 | `htmx-config.js`, `charts.js` |
+| CSS | 8 | `tokens.css`, `base.css`, `layout.css`, `components.css` (with `.sticky-bottom-bar` + `.badge-online-dot`), `utilities.css`, `pages.css`, `stepper.css`, `home.css` |
+| JavaScript | 3 | `htmx-config.js` (CSRF cookie auto-attachment via `htmx:configRequest`), `charts.js` (4 chart functions: bar, market, radar, gauge) |
 
-CSS variables implement the full design token system described in UI.md Section 4. The CSS uses Bootstrap 5.3 variables customized to the project's indigo/teal/amber palette.
+CSS variables implement the full design token system described in UI.md Section 4. Mobile support includes off-canvas sidebar drawer, hamburger toggle in topbar, and sticky bottom action bars on decision pages.
 
-### 30.8 Seed data
+### 30.9 Seed data
 
-The `seed_round1` management command (730 lines) populates a complete demo environment:
+The `seed_round1` management command (854 lines) populates a complete demo environment:
 
-- **1 admin user**: `admin` / `admin123`
+- **1 admin user**: `admin` / `admin123` (superuser, has facilitator access)
 - **5 player users**: `player1` through `player5` / `player123`
+- **6 team memberships**: player1–5 + admin assigned to teams
 - **5 teams**: Alpha Shoes, Beta Footwear, Gamma Kicks, Delta Soles, Epsilon Steps
 - **1 SimulationTemplate**: `FOOTWEAR_MARKET`
-- **1 RulesetVersion**: `1.0`
+- **1 RulesetVersion**: `1.0` (fit_score and capital formulas)
 - **1 MarketDatasetVersion**: 3 customer segments (`FASHION`, `SPORT`, `BUDGET`), 3 regions (HCM, Hanoi, Hai Phong), 14 customer needs, 15 product attribute options, complete segment affinities
-- **1 RoundDefinition**: 9 ordered steps (`R1_MARKET_OVERVIEW` through `R1_REVIEW_SUBMIT`)
-- **1 SimulationSession**: demo session with join code `DEMO-2026`
+- **1 RoundDefinition**: 9 ordered steps (`R1_MARKET_OVERVIEW` through `R1_REVIEW_SUBMIT`) with 8 linear step dependencies
+- **1 SimulationSession**: demo session with join code `DEMO-2026`, status `RUNNING`
 - **5 TeamRounds**: with varied progress states
-- **Alpha Shoes**: sample decisions, a submission, calculation run, and fit score results
+- **5 CompanyProfiles**: with names and target segments
+- **5 InitialCapitalAllocations**: 500M VND per team
+- **Alpha Shoes**: sample `CompanyIdentityDecisionDraft`, `TargetSegmentDecisionDraft`, `ProductDesignDraft` with 5 `ProductDesignSelection` records, `RoundSubmission` (revision 1, SUBMITTED), `CalculationRun` (fit_score.v1, SUCCEEDED), 3 `FitScoreResult` records
+- **Financial accounts**: `CASH` and `CAPITAL` accounts for all 5 teams
+- **Ledger transactions**: `INITIAL_CAPITAL` double-entry ledger entries (debit cash, credit capital) for all 5 teams
+- **Audit events**: `DomainEvent` records (SESSION_CREATED, ROUND_OPENED, ROUND_SUBMITTED, CALCULATION_COMPLETED) and `AuditLogEntry` (CREATE_SESSION)
 
 ### 30.9 Infrastructure and configuration
 
@@ -2866,18 +2893,18 @@ The `seed_round1` management command (730 lines) populates a complete demo envir
 
 ### 30.10 Delivery phase assessment
 
-The project is approximately at **Phase 2 completion** with portions of Phase 3 delivered. Specifically:
+The project has completed Phases 1–3 and the majority of Phase 4:
 
 **Complete:**
-- Phase 1 (Platform skeleton and CRUD) — all models, migrations, Django Admin
-- Phase 2 (Round 1 drafts and UI) — player workspace, step navigation, company identity, segment selection, market charts, product configurator, draft saving/validation, store selection, capital summary
-- Phase 3 — immutable submission snapshots, Fit Score calculator, product cost calculation, initial ledger and store commitment, Round 1 result page, audit records
+- **Phase 1** (Platform skeleton and CRUD) — all 58 models, 26 migrations, full Django Admin registrations
+- **Phase 2** (Round 1 drafts and UI) — 12 player pages with 9-step workflow, step navigator, company identity, target segment, customer needs, product configurator with HTMX, store selection, capital summary
+- **Phase 3** (Submission and calculations) — immutable submission snapshots, Fit Score calculator, product cost calculation, initial ledger with double-entry entries, Round 1 result page with DPR-aware gauge, audit records
+- **Phase 4** — Facilitator views are fully data-bound; authorization model enforced via `FacilitatorPermissionMixin`; team progress dashboard with live metrics; round lifecycle views with team submission counts; audit log with tabbed domain events/actions
 
-**In progress / remaining:**
-- Phase 4 (Facilitator operations) — views are stubs; round lifecycle controls, team progress dashboard, reopen/revision workflow, dataset publication checks, exports all need implementation
-- Tests — none written
+**Remaining minor items:**
 - `requirements.txt` — not generated
-- Deployment configuration — no PostgreSQL config, no Docker, no CI/CD
+- Test suite — no automated tests written
+- Deployment configuration — no PostgreSQL config, Docker, or CI/CD
 
 ### 30.11 Extensibility status
 

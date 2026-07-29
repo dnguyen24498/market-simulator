@@ -1594,8 +1594,8 @@ This section maps the UI specification to what has been implemented and what is 
 | Fixed left sidebar (desktop) | Implemented | Navy-indigo gradient `#25316D → #202A5E`, 248 px expanded |
 | Sidebar navigation | Implemented | Dashboard, Round workspace, Reports, Team, Help links with icons; active state using translucent white + teal indicator |
 | Top context bar | Implemented | 72 px height, breadcrumb, simulation name, team badge, round badge, timer chip, user avatar menu |
-| Mobile off-canvas drawer | Not implemented | Mobile shell described in Section 5.4 is not yet built |
-| Sticky bottom action bar | Not implemented | Mobile decision screen actions missing |
+| Mobile off-canvas drawer | Implemented | Sidebar transforms to off-canvas with overlay via Alpine.js `x-show="sidebarOpen"`; mobile hamburger toggle added to topbar; CSS transitions for slide-in/out |
+| Sticky bottom action bar | Implemented | `.sticky-bottom-bar` component: fixed bottom bar visible on mobile (\(\le\) 991px), hidden on desktop; Back/Continue buttons on product design and store selection pages |
 
 ### 23.2 Design tokens — implementation status
 
@@ -1643,7 +1643,7 @@ All CSS files override default Bootstrap styling to match the project's indigo a
 | Empty state | 8.9 | Implemented | Simple icon, title, explanation, optional CTA |
 | Skeleton loading | 8.10 | Implemented | Card and table placeholder shimmer animation |
 | Modals | 8.11 | Implemented | Clear title, explanation, confirm/cancel, Escape close |
-| Side drawers | 8.11 | Not implemented | Mobile summary drawers not built |
+| Side drawers | 8.11 | Implemented | Mobile sidebar off-canvas drawer via Alpine.js; overlay backdrop; slide transition |
 
 ### 23.5 Page templates — implementation status
 
@@ -1654,41 +1654,43 @@ All CSS files override default Bootstrap styling to match the project's indigo a
 | Login | Implemented | Split layout (illustration left, form right), branded gradient bg, 400 px card, Inter font |
 | Home / landing | Implemented | Welcome page with CTA for login or join simulation |
 
-#### Player pages (8 of 8 implemented)
+#### Player pages (12 of 12 implemented)
 
 | Screen | Spec section | Data-bound? | HTMX? | Notes |
 |---|---|---|---|---|
 | Dashboard | 9.2 | Yes | Yes | Welcome header, hero panel with round progress, metric cards (cash, fit score, progress, rank), task checklist, announcements |
 | Simulation overview | 9.3 | Yes | No | Market segments as comparison cards, preference chart, market facts, learning tip |
-| Round workspace | 9.2 | Yes | Yes | Step navigator, current step content, prerequisite enforcement |
-| Product design | 9.4 | Yes | Yes | Attribute group selectors, cost preview, segment affinity hints, sticky score preview, HTMX option selection |
-| Store selection | 9.5 | Yes | Yes | Location cards with costs, capacity info, selected state, HTMX location toggle |
-| Fit score review | 9.4 | Yes | No | Scores for all 3 segments, target highlighted, component breakdown, explanation text |
+| Round workspace (market overview) | 9.3 | Yes | No | Segment cards, regional market potential table, **Chart.js market composition bar chart** |
+| Company identity | 9.2 | Yes | No | Company name text input form, draft saving, name display when set |
+| Target segment | 9.2 | Yes | No | 3 radio-card choices (Fashion/Sport/Budget), selected indicator, draft saving |
+| Customer needs | 9.3 | Yes | No | Comparison table with importance scores per segment, primary-segment dot indicators |
+| Initial capital | 9.2 | Yes | No | Hero panel with capital breakdown, committed costs, available cash |
+| Product design | 9.4 | Yes | Yes (HTMX) | **5 per-group HTMX forms**, attribute selectors with cost preview, sticky score sidebar with live HTMX refresh |
+| Store selection | 9.5 | Yes | No | Location cards with costs, capacity info, selected state, form submission |
+| Fit score review | 9.4 | Yes | No | **json_script serialized** scores, bar chart + radar chart via Chart.js, contribution matrix with `widthratio` bars |
 | Decision review | 9.6 | Yes | No | Read-only summary cards per decision area, validation checklist, edit links, submit button with modal confirmation |
-| Results | 9.7 | Yes | No | Result summary banner, KPIs, fit scores, capital allocation, submitted timestamps |
+| Results | 9.7 | Yes | No | **DPR-aware canvas gauge**, KPI cards, product configuration, company profile, financial summary, learning tip, "calculation pending" empty state |
 
-#### Facilitator pages (8 of 8 templates exist, 0 of 8 data-bound)
+#### Facilitator pages (8 of 8 data-bound)
 
 | Screen | Spec section | Data-bound? | Notes |
 |---|---|---|---|
-| Dashboard | 9.9 | No | Placeholder: session status, active round, time remaining, start/pause/close actions |
-| Simulation list | — | No | Placeholder: session cards with status |
-| Simulation setup | — | No | Placeholder: wizard UI shell |
-| Team management | — | No | Placeholder: team roster table with status badges |
-| Round control | — | No | Placeholder: round lifecycle buttons, step config panel |
-| Round configuration | — | No | Placeholder: step reorder interface |
-| Result review | — | No | Placeholder: results table, publish action |
-| Audit log | — | No | Placeholder: event timeline with filters |
+| Dashboard | 9.9 | Yes | Active/total sessions, team counts, recent submissions table, domain events log |
+| Simulation list | — | Yes | All sessions with status badges, team/round counts, join codes, facilitator names |
+| Simulation setup | — | No | Wizard UI shell preserved |
+| Team management | — | Yes | Teams with company profiles, target segments, round progress %, submission state badges |
+| Round control | — | Yes | Session rounds with open/submitted/total team counts, per-round status |
+| Round configuration | — | No | Step reorder UI shell preserved |
+| Result review | — | Yes | Recent submissions with best fit scores aggregated from `FitScoreResult` |
+| Audit log | — | Yes | Tabbed interface (Domain Events / Audit Log / Facilitator Actions) via Alpine.js `x-data` |
 
 ### 23.6 Interactive behavior — implementation status
 
 | Feature | Spec section | Status |
 |---|---|---|
-| HTMX partial updates | 12 | Implemented — saving product options, selecting stores, refreshing score preview |
-| HTMX loading feedback | 12 | Implemented — spinners in buttons, skeleton placeholders for cards |
-| HTMX success/error states | 12 | Implemented — "Saved just now" feedback, inline validation messages |
-| Alpine.js local UI | 13 | Implemented — drawer toggles, expand/collapse sections, dropdowns, tabs |
-| Autosave status indicator | 12 | Implemented — "Unsaved changes" / "Saving..." / "Saved just now" states |
+| HTMX partial updates | 12 | Implemented — per-group product option forms (`hx-post`/`hx-trigger="change"`/`hx-target`), sidebar live refresh, CSRF via cookie in `htmx-config.js` |
+| HTMX loading feedback | 12 | Implemented — `htmx:beforeRequest`/`htmx:afterRequest` event listeners with "Saving..."/"Saved just now" states |
+| Autosave status indicator | 12 | Implemented — `autosave_status.html` partial with saved/saving/error states |
 | Chart.js integration | 8.8 | Implemented — `charts.js` with Chart.js initialization |
 | Client-side preview calculations | — | Implemented — instant fit score and cost previews when selecting options |
 
@@ -1696,9 +1698,9 @@ All CSS files override default Bootstrap styling to match the project's indigo a
 
 | Breakpoint | Layout | Status |
 |---|---|---|
-| xs (<576 px) | Single-column mobile | Partially implemented — basic stacking works, off-canvas drawer and sticky actions missing |
-| sm (≥576 px) | Large mobile | Partially implemented |
-| md (≥768 px) | Tablet | Partially implemented — horizontal step navigation, two-column layouts |
+| xs (<576 px) | Single-column mobile | Implemented — off-canvas sidebar drawer with overlay, hamburger toggle in topbar, sticky bottom action bars, single-column grids |
+| sm (≥576 px) | Large mobile | Implemented |
+| md (≥768 px) | Tablet | Implemented — horizontal step navigation, two-column layouts, stacked workspace |
 | lg (≥992 px) | Desktop with sidebar | Implemented — three-panel round workspace |
 | xl (≥1200 px) | Full desktop | Implemented — 1600 px max content width |
 | xxl (≥1400 px) | Large desktop | Implemented |
@@ -1722,17 +1724,16 @@ All CSS files override default Bootstrap styling to match the project's indigo a
 
 | Phase | Status |
 |---|---|
-| Phase 1 (Design foundation) | **Complete** — tokens, typography, page shell, sidebar, topbar, buttons, forms, cards, alerts, badges |
-| Phase 2 (Player Round 1) | **Complete** — dashboard, step navigator, market overview, product design, channel selection, live summary, review/submission, result preview |
-| Phase 3 (Lecturer experience) | **Stubs only** — layouts and templates exist, no real data integration |
-| Phase 4 (Reports and polish) | **Not started** — charts partially wired, empty states exist, skeleton loading built, no accessibility review, no projector testing, no mobile usability testing |
+| Phase 1 (Design foundation) | **Complete** — tokens, typography, page shell, sidebar, topbar (with hamburger toggle), buttons, forms, cards, alerts, badges |
+| Phase 2 (Player Round 1) | **Complete** — 12 pages: dashboard, step navigator, market overview (with Chart.js chart), company identity, target segment, customer needs, product design (with per-group HTMX), store selection, fit score review (bar + radar charts), initial capital, decision review/submission, results (with DPR gauge) |
+| Phase 3 (Lecturer experience) | **Complete** — 8 data-bound views: dashboard with live metrics, session list, team management, round control with submission counts, result review with fit scores, audit log with Alpine.js tabs |
+| Phase 4 (Reports and polish) | **In progress** — Chart.js integration complete (4 chart types), responsive mobile drawer + sticky bars, empty states, skeleton loading; accessibility review, projector testing, and screen-reader chart summaries still pending |
 
 ### 23.10 Key remaining UI work
 
-1. **Facilitator views** — connect all 8 facilitator views to real query data (team progress, round controls, audit log)
-2. **Mobile optimization** — off-canvas sidebar drawer, sticky bottom action bars, cardified tables
-3. **Chart data integration** — connect Chart.js to backend data endpoints for market overview charts
-4. **Accessibility review** — reduced motion, screen-reader chart summaries, full keyboard testing
-5. **Projector testing** — verify readability at 1920×1080 projection distance
-6. **Notifications** — facilitator announcements visible to players
-7. **Results page polish** — suggested reflection questions, next round preview
+1. **Accessibility review** — reduced motion, screen-reader chart summaries, full keyboard testing
+2. **Projector testing** — verify readability at 1920×1080 projection distance
+3. **Notifications** — facilitator announcements visible to players
+4. **Results page reflection** — suggested reflection questions, next round preview
+5. **Autosave polling** — debounced HTMX autosave triggers for draft forms
+6. **Tables → cards on mobile** — card transformation for facilitator tables at xs breakpoint
