@@ -1,0 +1,225 @@
+.home-page {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #f6f8fc 0%, #edf0f9 30%, #e4e9f6 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-bg-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.home-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.06;
+}
+.home-bg-circle-1 {
+  width: 600px;
+  height: 600px;
+  background: var(--color-primary-700);
+  top: -200px;
+  right: -150px;
+}
+.home-bg-circle-2 {
+  width: 400px;
+  height: 400px;
+  background: var(--color-teal-600);
+  bottom: -150px;
+  left: -100px;
+}
+.home-bg-circle-3 {
+  width: 250px;
+  height: 250px;
+  background: var(--color-amber-500);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 40px;
+  position: relative;
+  z-index: 2;
+}
+.home-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.home-logo-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--color-primary-700);
+  color: #fff;
+  border-radius: var(--radius-control);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+.home-logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+.home-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-hero {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 48px 24px 32px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.home-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: var(--radius-badge);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+  margin-bottom: 20px;
+}
+.home-hero h1 {
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--color-heading);
+  line-height: 1.15;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+.home-hero p {
+  font-size: 18px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.home-routes {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 0 40px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.route-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  padding: 32px 28px;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.route-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-300);
+}
+.route-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+.route-card-accent.primary { background: var(--color-primary-700); }
+.route-card-accent.teal { background: var(--color-teal-600); }
+.route-card-accent.amber { background: var(--color-amber-500); }
+
+.route-card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.route-card-icon.primary {
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+}
+.route-card-icon.teal {
+  background: var(--color-teal-50);
+  color: var(--color-teal-700);
+}
+.route-card-icon.amber {
+  background: var(--color-amber-50);
+  color: var(--color-amber-700);
+}
+
+.route-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin: 0;
+}
+.route-card p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  margin: 0;
+  flex: 1;
+}
+.route-card-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary-700);
+  margin-top: auto;
+}
+
+.home-footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 24px 16px 40px;
+  font-size: 13px;
+  color: var(--color-text-subtle);
+}
+
+@media (max-width: 767.98px) {
+  .home-header {
+    padding: 16px 20px;
+  }
+  .home-hero {
+    padding: 32px 20px 24px;
+  }
+  .home-hero h1 {
+    font-size: 32px;
+  }
+  .home-hero p {
+    font-size: 16px;
+  }
+  .home-routes {
+    padding: 0 20px 32px;
+    grid-template-columns: 1fr;
+  }
+}

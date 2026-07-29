@@ -1,0 +1,67 @@
+{% extends 'layouts/lecturer_layout.html' %}
+{% load static %}
+
+{% block page_title %}Audit log{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Audit log</h1>
+  <p class="page-subtitle">Trace all significant actions across the simulation</p>
+</div>
+
+<div class="card">
+  <div class="table-card">
+    <div class="table-responsive-wrap">
+      <table class="table">
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>Action</th>
+          <th>Actor</th>
+          <th>Team</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="text-muted text-sm">Jul 28, 2026 14:30</td>
+          <td><span class="badge badge-teal">Session created</span></td>
+          <td>admin</td>
+          <td class="text-muted">—</td>
+          <td class="text-sm text-muted">Demo Simulation — Q3 2026</td>
+        </tr>
+        <tr>
+          <td class="text-muted text-sm">Jul 28, 2026 14:31</td>
+          <td><span class="badge badge-primary">Team enrolled</span></td>
+          <td>player1</td>
+          <td>Team Alpha</td>
+          <td class="text-sm text-muted">Joined as Team Lead</td>
+        </tr>
+        <tr>
+          <td class="text-muted text-sm">Jul 28, 2026 14:45</td>
+          <td><span class="badge badge-success">Decision saved</span></td>
+          <td>player1</td>
+          <td>Team Alpha</td>
+          <td class="text-sm text-muted">Product design updated</td>
+        </tr>
+        <tr>
+          <td class="text-muted text-sm">Jul 28, 2026 15:00</td>
+          <td><span class="badge badge-success">Round submitted</span></td>
+          <td>player3</td>
+          <td>Team Gamma</td>
+          <td class="text-sm text-muted">Round 1 submission accepted</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="d-flex items-center justify-between mt-4">
+    <span class="text-sm text-muted">Showing 4 of 42 entries</span>
+    <div class="d-flex gap-2">
+      <button class="btn btn-secondary btn-sm" disabled>Previous</button>
+      <button class="btn btn-secondary btn-sm">Next</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

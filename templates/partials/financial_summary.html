@@ -1,0 +1,23 @@
+<div class="card">
+  <div class="card-title mb-4">Financial summary</div>
+  <div class="financial-summary">
+    <div class="financial-row">
+      <span class="financial-label">Opening capital</span>
+      <span class="financial-value">{{ opening_capital|default:'500,000,000' }} VND</span>
+    </div>
+    <div class="financial-row">
+      <span class="financial-label">Committed costs</span>
+      <span class="financial-value">-{{ committed_costs|default:'0' }} VND</span>
+    </div>
+    {% if unit_cost and unit_cost != '—' %}
+    <div class="financial-row">
+      <span class="financial-label">Unit product cost</span>
+      <span class="financial-value">{{ unit_cost }} VND</span>
+    </div>
+    {% endif %}
+    <div class="financial-row total">
+      <span class="financial-label">Available cash</span>
+      <span class="financial-value">{{ available_cash|default:'500,000,000' }} VND</span>
+    </div>
+  </div>
+</div>

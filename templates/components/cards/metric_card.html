@@ -1,0 +1,19 @@
+<div class="metric-card">
+  {% if icon and icon_color %}
+    <div class="d-flex justify-between items-center">
+      <span class="metric-label">{{ label }}</span>
+      <div class="d-flex items-center justify-center" style="width:40px;height:40px;border-radius:10px;background:var(--color-{{ icon_color }}-50);color:var(--color-{{ icon_color }}-700);font-size:20px;">
+        <i class="bi bi-{{ icon }}"></i>
+      </div>
+    </div>
+  {% else %}
+    <span class="metric-label">{{ label }}</span>
+  {% endif %}
+  <span class="metric-value">{{ value }}</span>
+  {% if change %}
+    <span class="metric-change {% if change_positive %}positive{% else %}negative{% endif %}">
+      <i class="bi bi-arrow-{% if change_positive %}up{% else %}down{% endif %}"></i>
+      {{ change }}
+    </span>
+  {% endif %}
+</div>

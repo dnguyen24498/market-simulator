@@ -1,0 +1,161 @@
+{% extends 'layouts/player_layout.html' %}
+{% load static %}
+
+{% block page_title %}Review and submit{% endblock %}
+
+{% block content %}
+<div class="workspace-layout">
+  <div class="card card-sm">
+    <div class="card-title mb-4" style="font-size:14px;">Round 1 steps</div>
+    {% include 'components/stepper/step_navigator.html' %}
+  </div>
+
+  <div class="page-decision-review">
+    <div class="page-header">
+      <h1>Review and submit</h1>
+      <p class="page-subtitle">Review all your decisions before final submission</p>
+    </div>
+
+    {% include 'partials/autosave_status.html' with saved=saved %}
+
+    {% if submitted %}
+      <div class="alert alert-success mb-6">
+        <div class="alert-icon"><i class="bi bi-check-circle-fill"></i></div>
+        <div class="alert-body">
+          <div class="alert-title">Round submitted</div>
+          <div>Your decisions have been submitted successfully. Results will be available once the facilitator processes them.</div>
+        </div>
+      </div>
+    {% else %}
+      <div class="alert alert-warning mb-6">
+        <div class="alert-icon"><i class="bi bi-exclamation-circle-fill"></i></div>
+        <div class="alert-body">
+          <div class="alert-title">Important</div>
+          <div>Once submitted, your decisions become locked and cannot be changed unless the facilitator reopens the round. Please verify all values carefully.</div>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="review-section">
+      <div class="review-section-header">
+        <div class="review-section-title">
+          <i class="bi bi-building text-primary"></i> Company identity
+        </div>
+        <span class="badge badge-teal">Complete</span>
+      </div>
+      <div class="review-section-body">
+        <div class="dl">
+          {% for label, value in company_fields.items %}
+            <div class="dl-item">
+              <span class="dl-label">{{ label }}</span>
+              <span class="dl-value">{{ value }}</span>
+            </div>
+          {% endfor %}
+        </div>
+        <a href="{% url 'round_workspace' %}" class="btn btn-tertiary btn-sm mt-3">
+          <i class="bi bi-pencil"></i> Edit
+        </a>
+      </div>
+    </div>
+
+    <div class="review-section">
+      <div class="review-section-header">
+        <div class="review-section-title">
+          <i class="bi bi-bullseye text-primary"></i> Target segment
+        </div>
+        <span class="badge badge-teal">Complete</span>
+      </div>
+      <div class="review-section-body">
+        <div class="dl">
+          {% for label, value in segment_fields.items %}
+            <div class="dl-item">
+              <span class="dl-label">{{ label }}</span>
+              <span class="dl-value">{{ value }}</span>
+            </div>
+          {% endfor %}
+        </div>
+        <a href="{% url 'round_workspace' %}" class="btn btn-tertiary btn-sm mt-3">
+          <i class="bi bi-pencil"></i> Edit
+        </a>
+      </div>
+    </div>
+
+    <div class="review-section">
+      <div class="review-section-header">
+        <div class="review-section-title">
+          <i class="bi bi-box2-fill text-primary"></i> Product design
+        </div>
+        <span class="badge badge-teal">Complete</span>
+      </div>
+      <div class="review-section-body">
+        <div class="dl">
+          {% for label, value in product_fields.items %}
+            <div class="dl-item">
+              <span class="dl-label">{{ label }}</span>
+              <span class="dl-value tabular-nums">{{ value }}</span>
+            </div>
+          {% endfor %}
+        </div>
+        <a href="{% url 'product_design' %}" class="btn btn-tertiary btn-sm mt-3">
+          <i class="bi bi-pencil"></i> Edit product
+        </a>
+      </div>
+    </div>
+
+    <div class="review-section">
+      <div class="review-section-header">
+        <div class="review-section-title">
+          <i class="bi bi-geo-alt-fill text-primary"></i> Store location
+        </div>
+        <span class="badge badge-teal">Complete</span>
+      </div>
+      <div class="review-section-body">
+        <div class="dl">
+          {% for label, value in location_fields.items %}
+            <div class="dl-item">
+              <span class="dl-label">{{ label }}</span>
+              <span class="dl-value tabular-nums">{{ value }}</span>
+            </div>
+          {% endfor %}
+        </div>
+        <a href="{% url 'store_selection' %}" class="btn btn-tertiary btn-sm mt-3">
+          <i class="bi bi-pencil"></i> Edit location
+        </a>
+      </div>
+    </div>
+
+    <div class="card mb-6">
+      <div class="card-header">
+        <div class="card-title">Financial overview</div>
+      </div>
+      <div class="financial-summary">
+        <div class="financial-row">
+          <span class="financial-label">Opening capital</span>
+          <span class="financial-value">{{ opening_capital|default:'500,000,000' }} VND</span>
+        </div>
+        <div class="financial-row">
+          <span class="financial-label">Committed costs</span>
+          <span class="financial-value">-{{ committed_costs|default:'0' }} VND</span>
+        </div>
+        <div class="financial-row total">
+          <span class="financial-label">Available cash</span>
+          <span class="financial-value">{{ available_cash|default:'500,000,000' }} VND</span>
+        </div>
+      </div>
+    </div>
+
+    {% if not submitted %}
+      <form method="post" action="{% url 'submit_round' %}" class="d-flex justify-end gap-3">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary btn-lg" onclick="return confirm('Are you sure you want to submit your decisions? Once submitted, they cannot be changed.')">
+          <i class="bi bi-check2-circle"></i> Submit round decisions
+        </button>
+      </form>
+    {% endif %}
+  </div>
+
+  <div class="sticky-top d-flex flex-col gap-4">
+    {% include 'partials/financial_summary.html' %}
+  </div>
+</div>
+{% endblock %}

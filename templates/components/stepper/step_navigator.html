@@ -1,0 +1,39 @@
+<div class="step-nav">
+  {% for step in steps %}
+    {% if step.url and step.url != '#' %}
+      <a href="{% url step.url %}" class="step-nav-item
+        {% if step.is_active %}active{% endif %}
+        {% if step.is_completed %}completed{% endif %}
+        {% if step.has_warning %}warning{% endif %}
+      ">
+    {% else %}
+      <div class="step-nav-item
+        {% if step.is_active %}active{% endif %}
+        {% if step.is_completed %}completed{% endif %}
+        {% if step.has_warning %}warning{% endif %}
+      ">
+    {% endif %}
+      <div class="step-number">
+        {% if step.is_completed %}
+          <i class="bi bi-check-lg"></i>
+        {% else %}
+          {{ forloop.counter }}
+        {% endif %}
+      </div>
+      <div class="step-body">
+        <div class="step-title">{{ step.title }}</div>
+        <div class="step-status-tag">
+          {% if step.is_completed %}Completed{% elif step.has_warning %}In progress{% elif step.is_active %}Active{% else %}—{% endif %}
+        </div>
+      </div>
+    {% if step.url and step.url != '#' %}
+      </a>
+    {% else %}
+      </div>
+    {% endif %}
+
+    {% if not forloop.last %}
+      <div class="step-connector"></div>
+    {% endif %}
+  {% endfor %}
+</div>

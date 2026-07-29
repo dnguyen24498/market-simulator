@@ -1,0 +1,84 @@
+{% extends 'layouts/lecturer_layout.html' %}
+{% load static %}
+
+{% block page_title %}Facilitator dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Facilitator dashboard</h1>
+  <p class="page-subtitle">Manage your simulation sessions and monitor team progress</p>
+</div>
+
+<div class="grid-4 mb-6">
+  <div class="card">
+    <div class="metric-card">
+      <span class="metric-label">Active simulations</span>
+      <span class="metric-value">1</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="metric-card">
+      <span class="metric-label">Active teams</span>
+      <span class="metric-value">5</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="metric-card">
+      <span class="metric-label">Submitted teams</span>
+      <span class="metric-value">0</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="metric-card">
+      <span class="metric-label">Current round</span>
+      <span class="metric-value">Round 1</span>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title mb-4">Active simulation</div>
+    <div class="dl">
+      <div class="dl-item">
+        <span class="dl-label">Title</span>
+        <span class="dl-value">Demo Simulation — Q3 2026</span>
+      </div>
+      <div class="dl-item">
+        <span class="dl-label">Status</span>
+        <span class="dl-value"><span class="badge badge-teal">Running</span></span>
+      </div>
+      <div class="dl-item">
+        <span class="dl-label">Teams enrolled</span>
+        <span class="dl-value">5</span>
+      </div>
+      <div class="dl-item">
+        <span class="dl-label">Current round</span>
+        <span class="dl-value">Round 1 — Foundation</span>
+      </div>
+    </div>
+    <div class="d-flex gap-3 mt-4">
+      <a href="{% url 'facilitator_round_control' %}" class="btn btn-primary btn-sm">Round control</a>
+      <a href="{% url 'facilitator_team_management' %}" class="btn btn-secondary btn-sm">View teams</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title mb-4">Quick actions</div>
+    <div class="d-flex flex-col gap-3">
+      <a href="{% url 'facilitator_round_control' %}" class="btn btn-primary">
+        <i class="bi bi-play-circle"></i> Manage round
+      </a>
+      <a href="{% url 'facilitator_team_management' %}" class="btn btn-secondary">
+        <i class="bi bi-people-fill"></i> Manage teams
+      </a>
+      <a href="{% url 'facilitator_result_review' %}" class="btn btn-secondary">
+        <i class="bi bi-clipboard-data-fill"></i> Review results
+      </a>
+      <a href="{% url 'facilitator_audit_log' %}" class="btn btn-tertiary">
+        <i class="bi bi-journal-text"></i> Audit log
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

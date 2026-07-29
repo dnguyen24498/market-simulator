@@ -1,0 +1,18 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="app-shell" x-data="{ sidebarOpen: false }">
+  <div class="sidebar-overlay" x-show="sidebarOpen" @click="sidebarOpen = false" x-transition.opacity.duration.200ms></div>
+
+  {% include 'components/navigation/sidebar.html' with nav_items=nav_items %}
+
+  <main class="app-main" @click.away="sidebarOpen = false">
+    {% include 'components/navigation/topbar.html' %}
+
+    <div class="app-content">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'layouts/lecturer_layout.html' %}
+{% load static %}
+
+{% block page_title %}Simulations{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="d-flex justify-between items-center">
+    <div>
+      <h1>Simulations</h1>
+      <p class="page-subtitle">Manage your simulation sessions</p>
+    </div>
+    <a href="{% url 'facilitator_simulation_setup' %}" class="btn btn-primary">
+      <i class="bi bi-plus-lg"></i> New simulation
+    </a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-card">
+    <div class="table-responsive-wrap">
+      <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Teams</th>
+          <th>Current round</th>
+          <th>Created</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="fw-semibold">Demo Simulation — Q3 2026</td>
+          <td><span class="badge badge-teal">Running</span></td>
+          <td>5</td>
+          <td>Round 1</td>
+          <td class="text-muted">Jul 2026</td>
+          <td>
+            <a href="{% url 'facilitator_round_control' %}" class="btn btn-tertiary btn-sm">Manage</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

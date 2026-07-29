@@ -1,0 +1,10 @@
+<div class="empty-state">
+  <div class="empty-state-icon">
+    <i class="bi bi-{{ icon|default:'inbox' }}"></i>
+  </div>
+  <div class="empty-state-title">{{ title }}</div>
+  <div class="empty-state-desc">{{ description }}</div>
+  {% if action_url and action_label %}
+    <a href="{{ action_url }}" class="btn btn-primary">{{ action_label }}</a>
+  {% endif %}
+</div>

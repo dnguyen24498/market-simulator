@@ -1,0 +1,58 @@
+{% extends 'layouts/player_layout.html' %}
+{% load static %}
+
+{% block page_title %}Simulation overview{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Simulation overview</h1>
+  <p class="page-subtitle">{{ membership.team.session.title|default:'Market Simulator' }} — {{ team_label }}</p>
+</div>
+
+<div class="grid-2 mb-6">
+  <div class="card">
+    <div class="card-title mb-4">Session details</div>
+    <div class="dl">
+      <div class="dl-item">
+        <span class="dl-label">Simulation</span>
+        <span class="dl-value">{{ membership.team.session.title|default:'Demo Simulation' }}</span>
+      </div>
+      <div class="dl-item">
+        <span class="dl-label">Status</span>
+        <span class="dl-value"><span class="badge badge-teal">{{ membership.team.session.get_status_display|default:'Active' }}</span></span>
+      </div>
+      <div class="dl-item">
+        <span class="dl-label">Your team</span>
+        <span class="dl-value">{{ team_label }}</span>
+      </div>
+      <div class="dl-item">
+        <span class="dl-label">Current round</span>
+        <span class="dl-value">{{ round_label }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title mb-4">Quick actions</div>
+    <div class="d-flex flex-col gap-3">
+      <a href="{% url 'round_workspace' %}" class="btn btn-primary">
+        <i class="bi bi-gear-wide-connected"></i> Round workspace
+      </a>
+      <a href="{% url 'product_design' %}" class="btn btn-secondary">
+        <i class="bi bi-box2-fill"></i> Product design
+      </a>
+      <a href="{% url 'player_dashboard' %}" class="btn btn-tertiary">
+        <i class="bi bi-grid-1x2-fill"></i> Dashboard
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="learning-tip">
+  <div class="learning-tip-icon"><i class="bi bi-lightbulb-fill"></i></div>
+  <div class="learning-tip-body">
+    <h4>About this simulation</h4>
+    <p>You are participating in a competitive footwear market simulation. Work through each round's steps carefully — your decisions will impact your company's performance in future rounds.</p>
+  </div>
+</div>
+{% endblock %}

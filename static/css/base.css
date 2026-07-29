@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-text);
+  background-color: var(--color-page);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  color: var(--color-heading);
+  line-height: 1.3;
+}
+
+h1 { font-size: 30px; font-weight: 700; line-height: 1.2; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 17px; font-weight: 650; line-height: 1.35; }
+h4 { font-size: 14px; font-weight: 600; }
+
+p {
+  margin: 0 0 12px;
+}
+
+a {
+  color: var(--color-primary-700);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-primary-600);
+}
+
+img, svg {
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+.text-muted { color: var(--color-text-muted) !important; }
+.text-subtle { color: var(--color-text-subtle) !important; }
+.text-heading { color: var(--color-heading) !important; }
+.text-primary { color: var(--color-primary-700) !important; }
+.text-teal { color: var(--color-teal-700) !important; }
+.text-amber { color: var(--color-amber-700) !important; }
+.text-success { color: var(--color-success-strong) !important; }
+.text-error { color: var(--color-error-strong) !important; }
+
+.fw-medium { font-weight: 500; }
+.fw-semibold { font-weight: 600; }
+.fw-bold { font-weight: 700; }
+
+.text-sm { font-size: 12px; line-height: 1.4; }
+.text-xs { font-size: 11px; line-height: 1.35; }
+.text-lg { font-size: 16px; line-height: 1.6; }
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,12 @@
+<div class="alert alert-{{ type|default:'info' }}">
+  <div class="alert-icon">
+    {% if type == 'success' %}<i class="bi bi-check-circle-fill"></i>
+    {% elif type == 'error' %}<i class="bi bi-exclamation-triangle-fill"></i>
+    {% elif type == 'warning' %}<i class="bi bi-exclamation-circle-fill"></i>
+    {% else %}<i class="bi bi-info-circle-fill"></i>{% endif %}
+  </div>
+  <div class="alert-body">
+    {% if title %}<div class="alert-title">{{ title }}</div>{% endif %}
+    <div>{{ content }}</div>
+  </div>
+</div>

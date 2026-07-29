@@ -1,0 +1,63 @@
+<aside class="app-sidebar" id="app-sidebar" :class="{ open: sidebarOpen }">
+  <a href="{% url 'home' %}" class="sidebar-brand">
+    <div class="sidebar-brand-icon">
+      <i class="bi bi-building"></i>
+    </div>
+    <span class="sidebar-brand-text">Market Simulator</span>
+  </a>
+
+  <nav class="sidebar-nav" @click="sidebarOpen = false">
+    <div class="sidebar-nav-group-label">Simulation</div>
+
+    <a href="{% url 'player_dashboard' %}" class="sidebar-nav-item {% if request.resolver_match.url_name == 'player_dashboard' %}active{% endif %}">
+      <i class="bi bi-grid-1x2-fill"></i>
+      Dashboard
+    </a>
+
+    <a href="{% url 'round_workspace' %}" class="sidebar-nav-item {% if request.resolver_match.url_name == 'round_workspace' %}active{% endif %}">
+      <i class="bi bi-gear-wide-connected"></i>
+      Round workspace
+    </a>
+
+    <div class="sidebar-nav-group-label">Decisions</div>
+
+    <a href="{% url 'product_design' %}" class="sidebar-nav-item {% if request.resolver_match.url_name == 'product_design' %}active{% endif %}">
+      <i class="bi bi-box2-fill"></i>
+      Product design
+    </a>
+
+    <a href="{% url 'store_selection' %}" class="sidebar-nav-item {% if request.resolver_match.url_name == 'store_selection' %}active{% endif %}">
+      <i class="bi bi-geo-alt-fill"></i>
+      Store selection
+    </a>
+
+    <a href="{% url 'fit_score_review' %}" class="sidebar-nav-item {% if request.resolver_match.url_name == 'fit_score_review' %}active{% endif %}">
+      <i class="bi bi-graph-up-arrow"></i>
+      Fit score review
+    </a>
+
+    <a href="{% url 'decision_review' %}" class="sidebar-nav-item {% if request.resolver_match.url_name == 'decision_review' %}active{% endif %}">
+      <i class="bi bi-check2-circle"></i>
+      Review & submit
+    </a>
+
+    <div class="sidebar-nav-group-label">Results</div>
+
+    <a href="{% url 'player_results' %}" class="sidebar-nav-item {% if request.resolver_match.url_name == 'player_results' %}active{% endif %}">
+      <i class="bi bi-trophy-fill"></i>
+      Results
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-footer-card">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">{{ request.user.display_name|default:request.user.username|slice:":2"|upper }}</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">{{ request.user.display_name|default:request.user.username }}</div>
+          <div class="sidebar-user-role">{{ team_label|default:'Player' }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>

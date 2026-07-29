@@ -1,0 +1,21 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block body %}
+<main class="login-page">
+  <div class="login-illustration">
+    <div class="login-illustration-content">
+      <div class="login-illustration-icon">
+        <i class="bi bi-building"></i>
+      </div>
+      <h2>Market Simulator</h2>
+      <p>Experience strategic decision-making in a competitive footwear market. Build your company, design products, and compete with other teams.</p>
+    </div>
+  </div>
+  <div class="login-form-container">
+    <div class="login-card">
+      {% block auth_content %}{% endblock %}
+    </div>
+  </div>
+</main>
+{% endblock %}

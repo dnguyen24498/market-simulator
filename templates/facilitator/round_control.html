@@ -1,0 +1,97 @@
+{% extends 'layouts/lecturer_layout.html' %}
+{% load static %}
+
+{% block page_title %}Round control{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Round control</h1>
+  <p class="page-subtitle">Manage the active round state and processing</p>
+</div>
+
+<div class="grid-2 mb-6">
+  <div class="card">
+    <div class="card-title mb-4">Current round status</div>
+    <div class="dl">
+      <div class="dl-item">
+        <span class="dl-label">Round</span>
+        <span class="dl-value">Round 1 — Foundation</span>
+      </div>
+      <div class="dl-item">
+        <span class="dl-label">Status</span>
+        <span class="dl-value"><span class="badge badge-teal">Open</span></span>
+      </div>
+      <div class="dl-item">
+        <span class="dl-label">Teams submitted</span>
+        <span class="dl-value">0 / 5</span>
+      </div>
+      <div class="dl-item">
+        <span class="dl-label">Time remaining</span>
+        <span class="dl-value">No time limit</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title mb-4">Round actions</div>
+    <div class="d-flex flex-col gap-3">
+      <button class="btn btn-secondary w-full">
+        <i class="bi bi-lock-fill"></i> Lock submissions
+      </button>
+      <button class="btn btn-secondary w-full">
+        <i class="bi bi-calculator-fill"></i> Calculate results
+      </button>
+      <button class="btn btn-primary w-full">
+        <i class="bi bi-megaphone-fill"></i> Publish results
+      </button>
+      <button class="btn btn-teal w-full">
+        <i class="bi bi-play-fill"></i> Open next round
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">Team submission status</div>
+  </div>
+  <div class="table-card">
+    <div class="table-responsive-wrap">
+      <table class="table">
+      <thead>
+        <tr>
+          <th>Team</th>
+          <th>Status</th>
+          <th>Steps complete</th>
+          <th>Submitted at</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="fw-semibold">Team Alpha</td>
+          <td><span class="badge badge-muted">Draft</span></td>
+          <td>7/9</td>
+          <td class="text-muted">—</td>
+          <td><button class="btn btn-tertiary btn-sm">View submission</button></td>
+        </tr>
+        <tr>
+          <td class="fw-semibold">Team Beta</td>
+          <td><span class="badge badge-muted">Draft</span></td>
+          <td>5/9</td>
+          <td class="text-muted">—</td>
+          <td><button class="btn btn-tertiary btn-sm">View submission</button></td>
+        </tr>
+        <tr>
+          <td class="fw-semibold">Team Gamma</td>
+          <td><span class="badge badge-success">Submitted</span></td>
+          <td>9/9</td>
+          <td class="text-muted">Jul 28, 2026</td>
+          <td><button class="btn btn-tertiary btn-sm">View submission</button></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

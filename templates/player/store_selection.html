@@ -1,0 +1,90 @@
+{% extends 'layouts/player_layout.html' %}
+{% load static %}
+
+{% block page_title %}Store selection{% endblock %}
+
+{% block content %}
+<div class="workspace-layout">
+  <div class="card card-sm">
+    <div class="card-title mb-4" style="font-size:14px;">Round 1 steps</div>
+    {% include 'components/stepper/step_navigator.html' %}
+  </div>
+
+  <div class="page-store-selection">
+    <div class="page-header">
+      <h1>Store location</h1>
+      <p class="page-subtitle">Select an initial sales location for your footwear business</p>
+    </div>
+
+    {% include 'partials/autosave_status.html' with saved=saved %}
+
+    <div class="mb-4">
+      <div class="alert alert-info">
+        <div class="alert-icon"><i class="bi bi-info-circle-fill"></i></div>
+        <div class="alert-body">
+          <div class="alert-title">Instructions</div>
+          <div>Choose one of the available store locations. Each location has different opening costs, recurring costs, and access to customer segments. You may select only one initial location.</div>
+        </div>
+      </div>
+    </div>
+
+    <form method="post" action="{% url 'select_location' %}">
+      {% csrf_token %}
+      <div class="grid-3 mb-4">
+        {% for loc in locations %}
+          <label class="choice-card {% if loc.selected %}selected{% endif %} d-flex flex-col" style="cursor:pointer;">
+            <input type="radio" name="location_id" value="{{ loc.id }}" {% if loc.selected %}checked{% endif %} class="d-none" onchange="this.closest('form').submit()">
+            <div class="d-flex items-start gap-3 w-full">
+              <div class="choice-card-icon" style="background:var(--color-teal-50);color:var(--color-teal-700);">
+                <i class="bi bi-geo-alt-fill"></i>
+              </div>
+              <div class="choice-card-body">
+                <div class="choice-card-title">{{ loc.city }}</div>
+                <div class="choice-card-desc">Reach {{ loc.customers }} potential customers in this market</div>
+                <div class="d-flex flex-col gap-1 mt-3">
+                  <div class="d-flex justify-between text-sm">
+                    <span class="text-muted">Opening cost</span>
+                    <span class="fw-semibold tabular-nums">{{ loc.opening_cost }} VND</span>
+                  </div>
+                  <div class="d-flex justify-between text-sm">
+                    <span class="text-muted">Monthly cost</span>
+                    <span class="fw-semibold tabular-nums">{{ loc.recurring_cost }} VND</span>
+                  </div>
+                </div>
+              </div>
+              <div class="choice-card-check">
+                {% if loc.selected %}<i class="bi bi-check-lg"></i>{% endif %}
+              </div>
+            </div>
+          </label>
+        {% empty %}
+          <div class="card col-span-full">
+            <p class="text-muted">No store locations available.</p>
+          </div>
+        {% endfor %}
+      </div>
+    </form>
+
+    <div class="learning-tip mb-6">
+      <div class="learning-tip-icon"><i class="bi bi-lightbulb-fill"></i></div>
+      <div class="learning-tip-body">
+        <h4>Location strategy</h4>
+        <p>Consider the trade-off between opening cost and market access. Larger cities offer more customers but require higher investment. Your remaining capital will be used for production and other expenses in future rounds.</p>
+      </div>
+    </div>
+
+    <div class="d-flex justify-end gap-3">
+      <a href="{% url 'product_design' %}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back
+      </a>
+      <a href="{% url 'fit_score_review' %}" class="btn btn-primary">
+        Continue to fit score <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="sticky-top">
+    {% include 'partials/financial_summary.html' %}
+  </div>
+</div>
+{% endblock %}

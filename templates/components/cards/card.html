@@ -1,0 +1,17 @@
+<div class="card">
+  {% if title %}
+    <div class="card-header">
+      <div>
+        <div class="card-title">{{ title }}</div>
+        {% if subtitle %}<div class="card-subtitle">{{ subtitle }}</div>{% endif %}
+      </div>
+      {% if action %}<div class="card-action">{{ action }}</div>{% endif %}
+    </div>
+  {% endif %}
+  <div class="card-body">
+    {{ children|safe }}
+  </div>
+  {% if footer %}
+    <div class="card-footer">{{ footer }}</div>
+  {% endif %}
+</div>

@@ -1,0 +1,41 @@
+<header class="app-topbar">
+  <div class="topbar-left">
+    <button class="mobile-menu-toggle" @click.stop="sidebarOpen = !sidebarOpen" aria-label="Toggle menu">
+      <i class="bi bi-list"></i>
+    </button>
+    <div>
+      <div class="topbar-title">{% block page_title %}{% endblock %}</div>
+      {% if round_label %}<div class="topbar-subtitle">{{ round_label }}</div>{% endif %}
+    </div>
+  </div>
+
+  <div class="topbar-right">
+    <span class="topbar-badge topbar-badge-mobile">
+      <i class="bi bi-people-fill"></i>
+      <span>{% if team_label %}{{ team_label }}{% endif %}</span>
+    </span>
+
+    <span class="topbar-badge teal topbar-badge-mobile">
+      <i class="bi bi-clock-fill"></i>
+      <span>{% if round_label %}{{ round_label }}{% endif %}</span>
+    </span>
+
+    {% if submitted %}
+      <span class="badge badge-success topbar-badge-mobile">
+        <i class="bi bi-check-circle-fill"></i> <span>Submitted</span>
+      </span>
+    {% endif %}
+
+    <div class="topbar-divider topbar-divider-mobile"></div>
+
+    <span class="topbar-user-label">
+      <i class="bi bi-person-circle"></i>
+      {{ request.user.display_name|default:request.user.username }}
+    </span>
+
+    <a href="{% url 'logout' %}" class="topbar-logout-btn" title="Sign out">
+      <i class="bi bi-box-arrow-right"></i>
+      <span class="topbar-logout-text">Sign out</span>
+    </a>
+  </div>
+</header>

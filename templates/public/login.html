@@ -1,0 +1,47 @@
+{% extends 'layouts/public_layout.html' %}
+{% load static %}
+
+{% block title %}Sign in — Market Simulator{% endblock %}
+
+{% block auth_content %}
+<div class="login-card-header">
+  <div class="login-card-logo">
+    <i class="bi bi-building"></i>
+  </div>
+  <h1>Welcome back</h1>
+  <p class="login-desc">Sign in to continue your simulation</p>
+</div>
+
+{% if form.errors %}
+  <div class="alert alert-error mb-4">
+    <div class="alert-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+    <div class="alert-body">
+      <div class="alert-title">Sign in failed</div>
+      <div>The email or password you entered is incorrect. Please try again.</div>
+    </div>
+  </div>
+{% endif %}
+
+<form method="post" action="{% url 'login' %}">
+  {% csrf_token %}
+
+  <div class="form-group">
+    <label for="id_username" class="form-label">Email or username <span class="required">*</span></label>
+    <input type="text" name="username" id="id_username" class="form-control" placeholder="Enter your email or username" autocomplete="username" required autofocus>
+  </div>
+
+  <div class="form-group">
+    <label for="id_password" class="form-label">Password <span class="required">*</span></label>
+    <input type="password" name="password" id="id_password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+  </div>
+
+  <button type="submit" class="btn btn-primary">
+    <i class="bi bi-box-arrow-in-right"></i> Sign in
+  </button>
+</form>
+
+<div class="login-links">
+  <a href="#">Forgot your password?</a>
+  <span>Need access? Contact your instructor for an invitation.</span>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'layouts/lecturer_layout.html' %}
+{% load static %}
+
+{% block page_title %}Result review{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Result review</h1>
+  <p class="page-subtitle">Review and publish simulation results</p>
+</div>
+
+<div class="card mb-6">
+  <div class="table-card">
+    <div class="table-responsive-wrap">
+      <table class="table">
+      <thead>
+        <tr>
+          <th>Team</th>
+          <th>Target segment</th>
+          <th>Best fit score</th>
+          <th>Store location</th>
+          <th>Available cash</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="fw-semibold">Team Alpha</td>
+          <td>Fashion</td>
+          <td class="tabular-nums">0.780</td>
+          <td>Ho Chi Minh City</td>
+          <td class="tabular-nums">432,000,000 VND</td>
+          <td><span class="badge badge-muted">Draft</span></td>
+        </tr>
+        <tr>
+          <td class="fw-semibold">Team Beta</td>
+          <td>Sport</td>
+          <td class="tabular-nums">0.650</td>
+          <td>Hanoi</td>
+          <td class="tabular-nums">450,000,000 VND</td>
+          <td><span class="badge badge-muted">Draft</span></td>
+        </tr>
+        <tr>
+          <td class="fw-semibold">Team Gamma</td>
+          <td>Budget</td>
+          <td class="tabular-nums">0.820</td>
+          <td>Hai Phong</td>
+          <td class="tabular-nums">478,000,000 VND</td>
+          <td><span class="badge badge-success">Submitted</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<div class="d-flex gap-3">
+  <button class="btn btn-primary">
+    <i class="bi bi-calculator-fill"></i> Calculate all results
+  </button>
+  <button class="btn btn-teal">
+    <i class="bi bi-megaphone-fill"></i> Publish results
+  </button>
+</div>
+{% endblock %}

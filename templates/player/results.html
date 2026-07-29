@@ -1,0 +1,135 @@
+{% extends 'layouts/player_layout.html' %}
+{% load static %}
+
+{% block page_title %}Results{% endblock %}
+
+{% block content %}
+<div class="page-results">
+  <div class="page-header">
+    <h1>Round 1 results</h1>
+    <p class="page-subtitle">{% if submitted_at %}Submitted on {{ submitted_at|date:"F j, Y \a\t H:i" }}{% else %}Review your round 1 outcomes{% endif %}</p>
+  </div>
+
+  <div class="alert alert-success mb-6">
+    <div class="alert-icon"><i class="bi bi-check-circle-fill"></i></div>
+    <div class="alert-body">
+      <div class="alert-title">Round 1 complete</div>
+      <div>Your decisions have been received and processed. Review the summary below for your product fit scores and financial position.</div>
+    </div>
+  </div>
+
+  <div class="hero-panel mb-6">
+    <div class="hero-body">
+      <div class="hero-title">Congratulations, {{ request.user.display_name|default:request.user.username }}</div>
+      <div class="hero-subtitle">Your company strategy has been submitted for Round 1. Here's a summary of your performance.</div>
+      <div class="hero-meta">
+        <span class="badge badge-teal">
+          <i class="bi bi-building"></i> {{ company_fields.CompanyName|default:'—' }}
+        </span>
+      </div>
+    </div>
+    <div class="hero-action">
+      <a href="{% url 'player_dashboard' %}" class="btn btn-primary btn-lg">
+        <i class="bi bi-grid-1x2-fill"></i> Dashboard
+      </a>
+    </div>
+  </div>
+
+  <div class="grid-3 mb-6">
+    <div class="card">
+      <div class="metric-card">
+        <span class="metric-label">Available cash</span>
+        <span class="metric-value">{{ available_cash|default:'420,000,000' }} VND</span>
+      </div>
+    </div>
+
+    {% if best_fit_score %}
+    <div class="card">
+      <div class="metric-card">
+        <span class="metric-label">Best fit score</span>
+        <span class="metric-value">{{ best_fit_score|floatformat:1 }}%</span>
+        <span class="text-sm text-muted">{{ best_fit_segment|default:'—' }}</span>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="card">
+      <div class="metric-card">
+        <span class="metric-label">Unit cost</span>
+        <span class="metric-value">{{ unit_cost|default:'—' }} VND</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2 mb-6">
+    <div class="card">
+      <div class="card-title mb-4">Product configuration</div>
+      <div class="dl">
+        {% for label, value in product_fields.items %}
+          <div class="dl-item">
+            <span class="dl-label">{{ label }}</span>
+            <span class="dl-value tabular-nums">{{ value }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title mb-4">Company profile</div>
+      <div class="dl">
+        {% for label, value in company_fields.items %}
+          <div class="dl-item">
+            <span class="dl-label">{{ label }}</span>
+            <span class="dl-value">{{ value }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-6">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Financial summary</div>
+        <div class="card-subtitle">Your capital position after Round 1 commitments</div>
+      </div>
+    </div>
+    <div class="financial-summary">
+      <div class="financial-row">
+        <span class="financial-label">Opening capital</span>
+        <span class="financial-value">500,000,000 VND</span>
+      </div>
+      <div class="financial-row">
+        <span class="financial-label">Committed costs</span>
+        <span class="financial-value">— VND</span>
+      </div>
+      <div class="financial-row total">
+        <span class="financial-label">Available cash</span>
+        <span class="financial-value">{{ available_cash|default:'420,000,000' }} VND</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="learning-tip">
+    <div class="learning-tip-icon"><i class="bi bi-lightbulb-fill"></i></div>
+    <div class="learning-tip-body">
+      <h4>Looking ahead</h4>
+      <p>Your remaining capital will be available for production, marketing, and expansion in future rounds. Consider how your product fit score and target segment strategy will evolve as the market dynamics change.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const bestScore = {{ best_fit_score|default:'0' }};
+    if (bestScore > 0 && document.getElementById('result-gauge')) {
+      const canvas = document.getElementById('result-gauge');
+      canvas.width = 200;
+      canvas.height = 200;
+      initScoreGauge('result-gauge', bestScore, 'Best fit score');
+    }
+  });
+</script>
+{% endblock %}
